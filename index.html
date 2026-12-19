@@ -2,59 +2,259 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
-<title>XScout 每日 X 精選｜AI 日報存檔</title>
-<style>
-:root{--paper:#FAF7F2;--card:#FFFFFF;--stone:#E8E2D9;--head:#2C2825;--body:#3D3834;--muted:#78716C;--amber:#D97706;--linen:#FEF6EC;--linen-line:#F1DFC6}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;color-scheme:light}
-body{margin:0;background:var(--paper);color:var(--body);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:16px;line-height:1.75}
-.wrap{max-width:760px;margin:0 auto;padding:28px 18px 56px}
-header.top{position:relative;background:var(--card);border:1px solid var(--stone);border-radius:16px;padding:26px 26px 22px;margin-bottom:22px;overflow:hidden;box-shadow:0 1px 2px rgba(80,60,40,.04),0 6px 18px rgba(80,60,40,.05)}
-.sunrise{position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#F6C177 0%,#F2A65A 35%,#E98A5B 70%,#D97706 100%)}
-.brand{font-size:12.5px;letter-spacing:.14em;color:var(--amber);font-weight:700;text-transform:uppercase;margin-top:4px}
-h1{font-size:30px;line-height:1.25;margin:8px 0 6px;color:var(--head)}
-.sub{color:var(--muted);font-size:15px;margin:0}
-a.cta{display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--linen);border:1px solid var(--linen-line);border-left:5px solid var(--amber);border-radius:14px;padding:18px 22px;margin:0 0 30px;text-decoration:none;color:var(--head);box-shadow:0 1px 2px rgba(80,60,40,.04)}
-a.cta:hover{background:#FDF0DE}
-.cta .lbl{font-size:12.5px;font-weight:700;letter-spacing:.08em;color:var(--amber)}
-.cta .ttl{font-size:20px;font-weight:700;line-height:1.4;margin-top:2px}
-.cta .arrow{flex:0 0 auto;display:inline-flex;align-items:center;min-height:42px;padding:6px 16px;border-radius:10px;background:var(--amber);color:#fff;font-weight:700;font-size:15px}
-h2{font-size:20px;color:var(--head);margin:0 0 12px}
-ul.archive{list-style:none;margin:0;padding:0}
-ul.archive li{margin:0 0 12px}
-a.row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;background:var(--card);border:1px solid var(--stone);border-radius:14px;padding:16px 20px;text-decoration:none;color:var(--head);min-height:56px;box-shadow:0 1px 2px rgba(80,60,40,.04),0 4px 14px rgba(80,60,40,.04)}
-a.row:hover{border-color:#D9CFC2}
-a.row .date{font-size:17px;font-weight:700}
-a.row .count{font-size:13px;font-weight:600;color:#7A4A12;background:var(--linen);border:1px solid var(--linen-line);border-radius:999px;padding:1px 10px}
-a.row .go{margin-left:auto;font-size:14px;font-weight:600;color:var(--amber)}
-footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--stone);color:var(--muted);font-size:12.5px;text-align:center}
-@media (max-width:480px){.wrap{padding:18px 12px 40px}header.top{padding:22px 18px 18px}h1{font-size:25px}a.cta{flex-direction:column;align-items:flex-start;padding:16px 16px}.cta .ttl{font-size:18px}}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0A1114">
+<meta name="description" content="每天清晨整理 17 個 AI 相關 X 帳號的重點，依日期保存。">
+<title>XScout 每日 X AI 情報｜日報存檔</title>
+<link rel="stylesheet" href="./styles.css">
+<script src="./app.js" defer></script>
 </head>
-<body>
-<div class="wrap">
+<body id="top" class="page-home">
+<a class="skip" href="#main">跳到主要內容</a>
 <header class="top">
-  <div class="sunrise" aria-hidden="true"></div>
-  <div class="brand">XSCOUT · 每日 X 精選</div>
-  <h1>AI 日報存檔</h1>
-  <p class="sub">每天整理 17 個 AI 相關 X 帳號的重點，依日期保存，隨時可以回來翻閱。</p>
+  <div class="top-in">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>XSCOUT</a>
+    <nav class="menu" aria-label="主選單">
+      <a href="./2026-12-20.html">最新一期</a>
+      <a href="#archive">存檔</a>
+      <a href="#voices">帳號</a>
+    </nav>
+  </div>
 </header>
 
-<a class="cta" href="./2026-12-19.html">
-  <span><span class="lbl">最新日報</span><span class="ttl" style="display:block">閱讀最新日報：2026-12-19（六）</span></span>
-  <span class="arrow">開始閱讀 →</span>
-</a>
-
-<section>
-  <h2>所有日報</h2>
-  <ul class="archive">
-    <li><a class="row" href="./2026-12-19.html"><span class="date">2026-12-19（六）</span><span class="count">18 則精選</span><span class="go">閱讀 ↗</span></a></li>
-  </ul>
+<main id="main">
+<section class="cover" aria-labelledby="cover-title">
+  <div class="cover-art" aria-hidden="true"><svg viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" aria-hidden="true"><defs><filter id="nd1-1"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"></feTurbulence><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.08 0"></feColorMatrix></filter><linearGradient id="kd1-1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A1418"></stop><stop offset="0.7" stop-color="#12262C"></stop><stop offset="1" stop-color="#3B3A2E"></stop></linearGradient><filter id="bd1-1" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"></feGaussianBlur></filter></defs><rect width="1200" height="560" fill="url(#kd1-1)"></rect><ellipse cx="600" cy="560" rx="520" ry="90" fill="#C2A36B" opacity="0.28" filter="url(#bd1-1)"></ellipse><path d="M140 150L230 90" stroke="#C2A36B" stroke-opacity="0.38" stroke-width="1"></path><path d="M230 90L330 140" stroke="#C2A36B" stroke-opacity="0.38" stroke-width="1"></path><path d="M330 140L420 70" stroke="#C2A36B" stroke-opacity="0.38" stroke-width="1"></path><path d="M420 70L520 120" stroke="#C2A36B" stroke-opacity="0.38" stroke-width="1"></path><path d="M520 120L610 60" stroke="#C2A36B" stroke-opacity="0.38" stroke-width="1"></path><path d="M610 60L700 130" stroke="#C2A36B" stroke-opacity="0.38" stroke-width="1"></path><path d="M700 130L790 80" stroke="#C2A36B" stroke-opacity="0.38" stroke-width="1"></path><path d="M790 80L880 150" stroke="#C2A36B" stroke-opacity="0.38" stroke-width="1"></path><path d="M880 150L960 90" stroke="#C2A36B" stroke-opacity="0.38" stroke-width="1"></path><path d="M960 90L1050 140" stroke="#C2A36B" stroke-opacity="0.38" stroke-width="1"></path><path d="M330 140L300 230" stroke="#C2A36B" stroke-opacity="0.38" stroke-width="1"></path><path d="M520 120L470 210" stroke="#C2A36B" stroke-opacity="0.38" stroke-width="1"></path><path d="M700 130L640 230" stroke="#C2A36B" stroke-opacity="0.38" stroke-width="1"></path><path d="M880 150L820 220" stroke="#C2A36B" stroke-opacity="0.38" stroke-width="1"></path><path d="M1050 140L980 230" stroke="#C2A36B" stroke-opacity="0.38" stroke-width="1"></path><path d="M470 210L560 300" stroke="#C2A36B" stroke-opacity="0.38" stroke-width="1"></path><path d="M640 230L560 300" stroke="#C2A36B" stroke-opacity="0.38" stroke-width="1"></path><circle class="tw" cx="140" cy="150" r="3.2" fill="#E9D7A8" style="animation-delay: 0.0s"></circle><circle class="tw" cx="230" cy="90" r="2.2" fill="#E9D7A8" style="animation-delay: 0.37s"></circle><circle class="tw" cx="330" cy="140" r="2.2" fill="#E9D7A8" style="animation-delay: 0.74s"></circle><circle class="tw" cx="420" cy="70" r="2.2" fill="#E9D7A8" style="animation-delay: 1.11s"></circle><circle class="tw" cx="520" cy="120" r="3.2" fill="#E9D7A8" style="animation-delay: 1.48s"></circle><circle class="tw" cx="610" cy="60" r="2.2" fill="#E9D7A8" style="animation-delay: 1.85s"></circle><circle class="tw" cx="700" cy="130" r="2.2" fill="#E9D7A8" style="animation-delay: 2.22s"></circle><circle class="tw" cx="790" cy="80" r="2.2" fill="#E9D7A8" style="animation-delay: 0.19s"></circle><circle class="tw" cx="880" cy="150" r="3.2" fill="#E9D7A8" style="animation-delay: 0.56s"></circle><circle class="tw" cx="960" cy="90" r="2.2" fill="#E9D7A8" style="animation-delay: 0.93s"></circle><circle class="tw" cx="1050" cy="140" r="2.2" fill="#E9D7A8" style="animation-delay: 1.3s"></circle><circle class="tw" cx="300" cy="230" r="2.2" fill="#E9D7A8" style="animation-delay: 1.67s"></circle><circle class="tw" cx="470" cy="210" r="3.2" fill="#E9D7A8" style="animation-delay: 2.04s"></circle><circle class="tw" cx="640" cy="230" r="2.2" fill="#E9D7A8" style="animation-delay: 0.01s"></circle><circle class="tw" cx="820" cy="220" r="2.2" fill="#E9D7A8" style="animation-delay: 0.38s"></circle><circle class="tw" cx="980" cy="230" r="2.2" fill="#E9D7A8" style="animation-delay: 0.75s"></circle><circle class="tw" cx="560" cy="300" r="3.2" fill="#E9D7A8" style="animation-delay: 1.12s"></circle><path d="M0 470C160 430 260 452 400 470S640 420 800 452S1040 440 1200 420V560H0Z" fill="#0B181C"></path><path d="M0 510C200 480 380 500 560 514S900 480 1200 500V560H0Z" fill="#070D10"></path><rect width="100%" height="100%" filter="url(#nd1-1)"></rect></svg></div>
+  <div class="cover-veil" aria-hidden="true"></div>
+  <span class="script">issue no. 02<span class="desk-only"> · sunday edition</span></span>
+  <h1 id="cover-title">每日 X AI 情報</h1>
+  <p class="meta">2026.12.20 週日 · 第 02 期<br>從 17 個帳號過去一天的貼文中，精選 10 則。</p>
+  <a class="btn" href="./2026-12-20.html">閱讀最新一期</a>
 </section>
-
-<footer>XScout 每日 X 精選 · 時間皆為台北時間（UTC+8）</footer>
+<div class="stats" role="list" aria-label="本期數字">
+  <div class="stat" role="listitem"><b data-count="10">10</b><span>則精選貼文</span></div>
+  <div class="stat" role="listitem"><b data-count="17">17</b><span>個觀察帳號</span></div>
+  <div class="stat" role="listitem"><b data-count="2">2</b><span>個主題</span></div>
 </div>
+
+<div class="wrap home-lower">
+  <section class="archive" id="archive" aria-labelledby="archive-title">
+    <div class="kicker">
+      <span class="script" data-rv="write">archive</span>
+      <h2 class="h2" id="archive-title" data-rv="rise">日期存檔</h2>
+    </div>
+    <div class="arch-list">
+  <a class="arch-row" data-rv="rise" href="./2026-12-20.html">
+    <span class="lbl">No. 02 · <span class="desk-only">2026.</span>12.20 週日</span>
+    <span class="leader" data-rv="grow" aria-hidden="true"></span>
+    <span class="cnt">10 則</span>
+  </a>
+  <a class="arch-row" data-rv="rise" href="./2026-12-19.html">
+    <span class="lbl">No. 01 · <span class="desk-only">2026.</span>12.19 週六</span>
+    <span class="leader" data-rv="grow" aria-hidden="true"></span>
+    <span class="cnt">18 則</span>
+  </a>
+    </div>
+    <p class="small">目前收錄 2 期，之後每天清晨新增一期。</p>
+  </section>
+  <section class="voices" id="voices" aria-labelledby="voices-title">
+    <div class="kicker">
+      <span class="script" data-rv="write">seventeen voices</span>
+      <h2 class="h2" id="voices-title" data-rv="rise">17 個觀察帳號</h2>
+    </div>
+    <p class="lead-note">不熟悉這些名字也沒關係。點任一名字，看看他是誰、平常寫些什麼。</p>
+    <div class="groups">
+  <div class="grp" data-rv="rise">
+    <div class="grp-head">
+      <h3>AI Agent 開發</h3>
+      <span class="leader" data-rv="grow" aria-hidden="true"></span>
+      <span class="cnt">7 位</span>
+    </div>
+    <div class="acct">
+      <button type="button" class="acct-btn" aria-expanded="false" aria-controls="bio-poteto">
+        <span class="nm">Lauren Tan</span><span class="hd">@poteto</span><span class="sign" aria-hidden="true">+</span>
+      </button>
+      <div class="acct-panel" id="bio-poteto"><div><div class="acct-in">
+        <p class="tbd">簡介待確認（待實作方確認）</p>
+        <a class="btn btn-sm" href="https://x.com/poteto" target="_blank" rel="noopener noreferrer">在 X 查看<span style="margin-left:8px">@poteto</span></a>
+      </div></div></div>
+    </div>
+    <div class="acct">
+      <button type="button" class="acct-btn" aria-expanded="false" aria-controls="bio-bcherny">
+        <span class="nm">Boris Cherny</span><span class="hd">@bcherny</span><span class="sign" aria-hidden="true">+</span>
+      </button>
+      <div class="acct-panel" id="bio-bcherny"><div><div class="acct-in">
+        <p class="tbd">簡介待確認（待實作方確認）</p>
+        <a class="btn btn-sm" href="https://x.com/bcherny" target="_blank" rel="noopener noreferrer">在 X 查看<span style="margin-left:8px">@bcherny</span></a>
+      </div></div></div>
+    </div>
+    <div class="acct">
+      <button type="button" class="acct-btn" aria-expanded="false" aria-controls="bio-addyosmani">
+        <span class="nm">Addy Osmani</span><span class="hd">@addyosmani</span><span class="sign" aria-hidden="true">+</span>
+      </button>
+      <div class="acct-panel" id="bio-addyosmani"><div><div class="acct-in">
+        <p>Google 工程主管，長期撰寫前端工程與網頁效能。常寫 AI 程式開發 Agent 的工作方法，例如測試、驗證與工程效率。</p>
+        <a class="btn btn-sm" href="https://x.com/addyosmani" target="_blank" rel="noopener noreferrer">在 X 查看<span style="margin-left:8px">@addyosmani</span></a>
+      </div></div></div>
+    </div>
+    <div class="acct">
+      <button type="button" class="acct-btn" aria-expanded="false" aria-controls="bio-embirico">
+        <span class="nm">Alexander Embiricos</span><span class="hd">@embirico</span><span class="sign" aria-hidden="true">+</span>
+      </button>
+      <div class="acct-panel" id="bio-embirico"><div><div class="acct-in">
+        <p class="tbd">簡介待確認（待實作方確認）</p>
+        <a class="btn btn-sm" href="https://x.com/embirico" target="_blank" rel="noopener noreferrer">在 X 查看<span style="margin-left:8px">@embirico</span></a>
+      </div></div></div>
+    </div>
+    <div class="acct">
+      <button type="button" class="acct-btn" aria-expanded="false" aria-controls="bio-thorstenball">
+        <span class="nm">Thorsten Ball</span><span class="hd">@thorstenball</span><span class="sign" aria-hidden="true">+</span>
+      </button>
+      <div class="acct-panel" id="bio-thorstenball"><div><div class="acct-in">
+        <p class="tbd">簡介待確認（待實作方確認）</p>
+        <a class="btn btn-sm" href="https://x.com/thorstenball" target="_blank" rel="noopener noreferrer">在 X 查看<span style="margin-left:8px">@thorstenball</span></a>
+      </div></div></div>
+    </div>
+    <div class="acct">
+      <button type="button" class="acct-btn" aria-expanded="false" aria-controls="bio-mitsuhiko">
+        <span class="nm">Armin Ronacher</span><span class="hd">@mitsuhiko</span><span class="sign" aria-hidden="true">+</span>
+      </button>
+      <div class="acct-panel" id="bio-mitsuhiko"><div><div class="acct-in">
+        <p class="tbd">簡介待確認（待實作方確認）</p>
+        <a class="btn btn-sm" href="https://x.com/mitsuhiko" target="_blank" rel="noopener noreferrer">在 X 查看<span style="margin-left:8px">@mitsuhiko</span></a>
+      </div></div></div>
+    </div>
+    <div class="acct">
+      <button type="button" class="acct-btn" aria-expanded="false" aria-controls="bio-dexhorthy">
+        <span class="nm">Dex Horthy</span><span class="hd">@dexhorthy</span><span class="sign" aria-hidden="true">+</span>
+      </button>
+      <div class="acct-panel" id="bio-dexhorthy"><div><div class="acct-in">
+        <p class="tbd">不確定／待實作方確認</p>
+        <a class="btn btn-sm" href="https://x.com/dexhorthy" target="_blank" rel="noopener noreferrer">在 X 查看<span style="margin-left:8px">@dexhorthy</span></a>
+      </div></div></div>
+    </div>
+  </div>
+  <div class="grp" data-rv="rise">
+    <div class="grp-head">
+      <h3>LLM 新模型技術研究</h3>
+      <span class="leader" data-rv="grow" aria-hidden="true"></span>
+      <span class="cnt">2 位</span>
+    </div>
+    <div class="acct">
+      <button type="button" class="acct-btn" aria-expanded="false" aria-controls="bio-karpathy">
+        <span class="nm">Andrej Karpathy</span><span class="hd">@karpathy</span><span class="sign" aria-hidden="true">+</span>
+      </button>
+      <div class="acct-panel" id="bio-karpathy"><div><div class="acct-in">
+        <p class="tbd">簡介待確認（待實作方確認）</p>
+        <a class="btn btn-sm" href="https://x.com/karpathy" target="_blank" rel="noopener noreferrer">在 X 查看<span style="margin-left:8px">@karpathy</span></a>
+      </div></div></div>
+    </div>
+    <div class="acct">
+      <button type="button" class="acct-btn" aria-expanded="false" aria-controls="bio-demishassabis">
+        <span class="nm">Demis Hassabis</span><span class="hd">@demishassabis</span><span class="sign" aria-hidden="true">+</span>
+      </button>
+      <div class="acct-panel" id="bio-demishassabis"><div><div class="acct-in">
+        <p class="tbd">簡介待確認（待實作方確認）</p>
+        <a class="btn btn-sm" href="https://x.com/demishassabis" target="_blank" rel="noopener noreferrer">在 X 查看<span style="margin-left:8px">@demishassabis</span></a>
+      </div></div></div>
+    </div>
+  </div>
+  <div class="grp" data-rv="rise">
+    <div class="grp-head">
+      <h3>各大模型商新產品發布</h3>
+      <span class="leader" data-rv="grow" aria-hidden="true"></span>
+      <span class="cnt">5 位</span>
+    </div>
+    <div class="acct">
+      <button type="button" class="acct-btn" aria-expanded="false" aria-controls="bio-openai">
+        <span class="nm">OpenAI</span><span class="hd">@OpenAI</span><span class="sign" aria-hidden="true">+</span>
+      </button>
+      <div class="acct-panel" id="bio-openai"><div><div class="acct-in">
+        <p class="tbd">簡介待確認（待實作方確認）</p>
+        <a class="btn btn-sm" href="https://x.com/OpenAI" target="_blank" rel="noopener noreferrer">在 X 查看<span style="margin-left:8px">@OpenAI</span></a>
+      </div></div></div>
+    </div>
+    <div class="acct">
+      <button type="button" class="acct-btn" aria-expanded="false" aria-controls="bio-anthropicai">
+        <span class="nm">Anthropic</span><span class="hd">@AnthropicAI</span><span class="sign" aria-hidden="true">+</span>
+      </button>
+      <div class="acct-panel" id="bio-anthropicai"><div><div class="acct-in">
+        <p class="tbd">簡介待確認（待實作方確認）</p>
+        <a class="btn btn-sm" href="https://x.com/AnthropicAI" target="_blank" rel="noopener noreferrer">在 X 查看<span style="margin-left:8px">@AnthropicAI</span></a>
+      </div></div></div>
+    </div>
+    <div class="acct">
+      <button type="button" class="acct-btn" aria-expanded="false" aria-controls="bio-googledeepmind">
+        <span class="nm">Google DeepMind</span><span class="hd">@GoogleDeepMind</span><span class="sign" aria-hidden="true">+</span>
+      </button>
+      <div class="acct-panel" id="bio-googledeepmind"><div><div class="acct-in">
+        <p class="tbd">簡介待確認（待實作方確認）</p>
+        <a class="btn btn-sm" href="https://x.com/GoogleDeepMind" target="_blank" rel="noopener noreferrer">在 X 查看<span style="margin-left:8px">@GoogleDeepMind</span></a>
+      </div></div></div>
+    </div>
+    <div class="acct">
+      <button type="button" class="acct-btn" aria-expanded="false" aria-controls="bio-aiatmeta">
+        <span class="nm">AI at Meta</span><span class="hd">@AIatMeta</span><span class="sign" aria-hidden="true">+</span>
+      </button>
+      <div class="acct-panel" id="bio-aiatmeta"><div><div class="acct-in">
+        <p class="tbd">簡介待確認（待實作方確認）</p>
+        <a class="btn btn-sm" href="https://x.com/AIatMeta" target="_blank" rel="noopener noreferrer">在 X 查看<span style="margin-left:8px">@AIatMeta</span></a>
+      </div></div></div>
+    </div>
+    <div class="acct">
+      <button type="button" class="acct-btn" aria-expanded="false" aria-controls="bio-spacexsi">
+        <span class="nm">SpaceX Super Intelligence</span><span class="hd">@SpaceXSI</span><span class="sign" aria-hidden="true">+</span>
+      </button>
+      <div class="acct-panel" id="bio-spacexsi"><div><div class="acct-in">
+        <p class="tbd">不確定／待實作方確認</p>
+        <a class="btn btn-sm" href="https://x.com/SpaceXSI" target="_blank" rel="noopener noreferrer">在 X 查看<span style="margin-left:8px">@SpaceXSI</span></a>
+      </div></div></div>
+    </div>
+  </div>
+  <div class="grp" data-rv="rise">
+    <div class="grp-head">
+      <h3>AI 應用與趨勢實測</h3>
+      <span class="leader" data-rv="grow" aria-hidden="true"></span>
+      <span class="cnt">3 位</span>
+    </div>
+    <div class="acct">
+      <button type="button" class="acct-btn" aria-expanded="false" aria-controls="bio-simonw">
+        <span class="nm">Simon Willison</span><span class="hd">@simonw</span><span class="sign" aria-hidden="true">+</span>
+      </button>
+      <div class="acct-panel" id="bio-simonw"><div><div class="acct-in">
+        <p class="tbd">簡介待確認（待實作方確認）</p>
+        <a class="btn btn-sm" href="https://x.com/simonw" target="_blank" rel="noopener noreferrer">在 X 查看<span style="margin-left:8px">@simonw</span></a>
+      </div></div></div>
+    </div>
+    <div class="acct">
+      <button type="button" class="acct-btn" aria-expanded="false" aria-controls="bio-swyx">
+        <span class="nm">swyx</span><span class="hd">@swyx</span><span class="sign" aria-hidden="true">+</span>
+      </button>
+      <div class="acct-panel" id="bio-swyx"><div><div class="acct-in">
+        <p class="tbd">簡介待確認（待實作方確認）</p>
+        <a class="btn btn-sm" href="https://x.com/swyx" target="_blank" rel="noopener noreferrer">在 X 查看<span style="margin-left:8px">@swyx</span></a>
+      </div></div></div>
+    </div>
+    <div class="acct">
+      <button type="button" class="acct-btn" aria-expanded="false" aria-controls="bio-dotey">
+        <span class="nm">寶玉</span><span class="hd">@dotey</span><span class="sign" aria-hidden="true">+</span>
+      </button>
+      <div class="acct-panel" id="bio-dotey"><div><div class="acct-in">
+        <p class="tbd">簡介待確認（待實作方確認）</p>
+        <a class="btn btn-sm" href="https://x.com/dotey" target="_blank" rel="noopener noreferrer">在 X 查看<span style="margin-left:8px">@dotey</span></a>
+      </div></div></div>
+    </div>
+  </div>
+    </div>
+    <p class="small">帳號簡介待實作方確認；標示「不確定」者目前沒有可靠來源。</p>
+  </section>
+</div>
+</main>
+<footer class="foot">
+  <span class="foot-brand"><span class="mark" aria-hidden="true"></span>XSCOUT</span>
+  <span>每日 X AI 情報 · 時間皆為台北時間（UTC+8）</span>
+  <span>內容摘要由 AI 整理，細節請以原貼文為準。</span>
+</footer>
 </body>
 </html>
