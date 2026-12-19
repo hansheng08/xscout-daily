@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>XScout 每日 X 精選｜2026-12-19</title>
+<style>
+:root{
+  --paper:#FAF7F2;--card:#FFFFFF;--stone:#E8E2D9;
+  --head:#2C2825;--body:#3D3834;--muted:#78716C;
+  --amber:#D97706;--linen:#FEF6EC;--linen-line:#F1DFC6;
+  --accent:#9A6A3A;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+body{margin:0;background:var(--paper);color:var(--body);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:16px;line-height:1.75}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 56px}
+
+/* Masthead */
+header.top{position:relative;background:var(--card);border:1px solid var(--stone);border-radius:16px;padding:26px 26px 22px;margin-bottom:24px;overflow:hidden;box-shadow:0 1px 2px rgba(80,60,40,.04),0 6px 18px rgba(80,60,40,.05)}
+.sunrise{position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#F6C177 0%,#F2A65A 35%,#E98A5B 70%,#D97706 100%)}
+.brand{font-size:12.5px;letter-spacing:.14em;color:var(--amber);font-weight:700;text-transform:uppercase;margin-top:4px}
+.date-pill{display:inline-block;margin-top:10px;font-size:13.5px;font-weight:600;color:#7A4A12;background:var(--linen);border:1px solid var(--linen-line);border-radius:999px;padding:2px 12px}
+h1{font-size:30px;line-height:1.25;margin:8px 0 6px;color:var(--head);letter-spacing:.01em}
+.meta{color:var(--muted);font-size:14px}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.stat{background:#F6F1EA;border:1px solid var(--stone);border-radius:999px;padding:3px 12px;font-size:13px;color:var(--muted)}
+.stat b{color:var(--head);font-weight:700}
+
+/* Top 3 */
+h2{font-size:20px;margin:0;color:var(--head)}
+section.top3{background:var(--linen);border:1px solid var(--linen-line);border-left:5px solid var(--amber);border-radius:14px;padding:18px 22px 10px;margin:0 0 32px}
+section.top3 h2{margin-bottom:6px;color:#7A4A12}
+ol.top3-list{margin:0;padding:0;list-style:none;counter-reset:t}
+ol.top3-list>li{counter-increment:t;display:flex;gap:14px;padding:12px 0;border-top:1px dashed #EBCFA8}
+ol.top3-list>li:first-child{border-top:0}
+ol.top3-list>li::before{content:counter(t,decimal-leading-zero);flex:0 0 34px;height:34px;border-radius:10px;background:#FFFFFF;border:1px solid #EBCFA8;color:var(--amber);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px;letter-spacing:.02em;margin-top:2px}
+.t3-title{font-weight:700;font-size:16.5px;line-height:1.6}
+.t3-title a{color:var(--head);text-decoration:none}
+.t3-title a:hover{color:var(--amber);text-decoration:underline}
+.t3-why{color:#6B5E52;font-size:15px;margin-top:3px;line-height:1.7}
+
+/* Topic sections */
+details.topic{--tb:#EDF4FA;--ta:#234E70;--tl:#C9DFEE;margin:34px 0 0}
+details.topic.topic-agent-dev{--tb:#EDF4FA;--ta:#234E70;--tl:#C9DFEE}
+details.topic.topic-llm-research{--tb:#ECF6F3;--ta:#1E5B50;--tl:#C5E3DA}
+details.topic.topic-lab-products{--tb:#F2F0FA;--ta:#463D8A;--tl:#D6D1EE}
+details.topic.topic-ai-apps{--tb:#FDF3EB;--ta:#9A4A1C;--tl:#F0D5BE}
+details.topic>summary{cursor:pointer;list-style:none;padding:15px 20px;font-size:22px;line-height:1.35;font-weight:700;letter-spacing:.01em;display:flex;align-items:center;gap:12px;background:var(--tb);color:var(--ta);border:1px solid var(--tl);border-left:6px solid var(--ta);border-radius:14px;margin-bottom:14px}
+details.topic>summary::-webkit-details-marker{display:none}
+details.topic>summary::after{content:"▾";margin-left:auto;color:var(--ta);opacity:.6;font-size:15px;transition:transform .15s}
+details.topic:not([open])>summary::after{transform:rotate(-90deg)}
+.count{font-size:13px;font-weight:600;color:var(--ta);background:rgba(255,255,255,.75);border:1px solid var(--tl);border-radius:999px;padding:1px 10px}
+.topic-body{padding:0}
+
+/* Item cards */
+article.item{background:var(--card);border:1px solid var(--stone);border-radius:14px;padding:18px 22px 20px;margin:0 0 14px;box-shadow:0 1px 2px rgba(80,60,40,.04),0 4px 14px rgba(80,60,40,.04)}
+.who{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:14px;padding-bottom:10px;border-bottom:1px solid #F1ECE5}
+.who .name{font-weight:700;font-size:15.5px;color:var(--head)}
+.who .handle,.who time{color:var(--muted)}
+.kind{font-size:12px;font-weight:600;color:var(--ta,var(--accent));background:var(--tb,#F6F1EA);border:1px solid var(--tl,var(--stone));border-radius:6px;padding:0 7px;line-height:1.6}
+.sec{margin-top:13px}
+.sec-lbl{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.08em;margin-bottom:3px}
+.sec:first-of-type .sec-lbl{color:var(--ta,var(--accent))}
+.sec p{margin:0;color:var(--body);line-height:1.75}
+.sec:first-of-type p{color:var(--head);font-weight:600}
+article.item .btn{margin-top:16px}
+
+/* legacy layouts (kept working) */
+.takeaway{font-size:17px;font-weight:600;margin:6px 0 4px;color:var(--head)}
+.insight{margin:4px 0 10px}
+.insight .lbl{color:var(--muted);font-size:13px;font-weight:700;margin-right:6px}
+.briefing{margin:10px 0 14px}
+.briefing p{margin:0 0 10px}
+.briefing .lead{font-size:17px;font-weight:600}
+.quoted{font-size:14px;color:var(--muted);border-left:3px solid var(--stone);padding:2px 10px;margin:6px 0 10px}
+
+a.btn{display:inline-flex;align-items:center;min-height:40px;font-size:14.5px;font-weight:600;color:var(--ta,var(--accent));text-decoration:none;border:1px solid var(--ta,var(--accent));border-radius:10px;padding:6px 16px;background:#fff;transition:background .15s}
+a.btn:hover{background:var(--tb,#F6F1EA)}
+a{color:var(--accent)}
+.notes{margin-top:36px;background:#F6F1EA;border:1px solid var(--stone);border-radius:12px;padding:14px 18px;color:var(--muted);font-size:13.5px}
+.notes b{color:var(--head)}
+.notes ul{margin:6px 0 0;padding-left:20px}
+.notes li{margin:3px 0}
+footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--stone);color:var(--muted);font-size:12.5px;text-align:center}
+@media (max-width:480px){
+  .wrap{padding:18px 12px 40px}
+  header.top{padding:22px 18px 18px}
+  h1{font-size:25px}
+  section.top3{padding:16px 16px 8px}
+  details.topic>summary{font-size:20px;padding:13px 16px}
+  article.item{padding:16px 16px 18px}
+  body{font-size:15.5px}
+}
+@media print{details.topic{break-inside:avoid}article.item{break-inside:avoid;box-shadow:none}a.btn{border:0;padding:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="sunrise" aria-hidden="true"></div><div class="brand">XScout · 每日 X 精選</div>
+<div class="date-pill">2026-12-19（六）</div>
+<h1>AI 日報</h1>
+<div class="meta">資料區間：2026-12-18 13:30 ～ 2026-12-19 13:33（台北時間）　·　產出時間：2026-12-19 13:45</div>
+<div class="stats"><span class="stat">追蹤帳號 <b>17</b></span><span class="stat">抓取貼文（不含純轉推） <b>102</b></span><span class="stat">精選收錄 <b>18</b></span><span class="stat">有收錄的帳號 <b>10</b></span></div></header>
+<section class="top3"><h2>⭐ 今日 3 大必看</h2><ol class="top3-list">
+<li><div><div class="t3-title"><a href="https://x.com/addyosmani/status/2133821323004760171" target="_blank" rel="noopener noreferrer">Addy Osmani 長文〈Testing for coding agents〉：測試做得越好，能放心交給 Agent 的工作就越多</a></div><div class="t3-why">Addy Osmani @addyosmani · 這是一份可以直接照做的指南，教你設計讓 Agent 自己檢查成果的流程：檢查要能一步執行、結果明確是通過或失敗、每次結果一致，而且跑得夠快。</div></div></li>
+<li><div><div class="t3-title"><a href="https://x.com/GoogleDeepMind/status/2133963958016999919" target="_blank" rel="noopener noreferrer">Google 發布新模型 Gemini Helium：主打又快又省，適合大量呼叫與同時派出多個子 Agent</a></div><div class="t3-why">Google DeepMind @GoogleDeepMind · 它很適合擔任多 Agent 架構中負責執行的模型；不過第三方評測機構 Artificial Analysis 測到它的幻覺率比上一代 Hydrogen 高，正式導入前最好加上查核步驟。</div></div></li>
+<li><div><div class="t3-title"><a href="https://x.com/dotey/status/2133981150892728435" target="_blank" rel="noopener noreferrer">Anthropic 開源新程式語言 Rattle：目標是用數學方式證明程式正確，一路證明到處理器實際執行的機器碼</a></div><div class="t3-why">寶玉 @dotey · 這是為了「大部分程式碼由 AI 撰寫」的未來所準備的形式化驗證（用數學方法證明程式正確）路線；目前仍是研究預覽，不建議用在正式產品。</div></div></li>
+</ol></section>
+<details class="topic topic-agent-dev" open><summary>AI Agent 開發<span class="count">6 則</span></summary><div class="topic-body"><article class="item"><div class="who"><span class="name">Addy Osmani</span><span class="handle">@addyosmani</span><span class="kind">文章</span><time>2026-12-18 15:07</time></div><div class="sec"><div class="sec-lbl">重點</div><p>Addy Osmani 發表了一篇 X 長文〈Testing for coding agents〉，談的是當程式大多由 AI Agent 撰寫時，測試應該怎麼設計。他認為提升 Agent 表現最有效的方法，是讓 Agent 能自己檢查做出來的成果。</p></div><div class="sec"><div class="sec-lbl">背景</div><p>文章依序說明型別檢查與 linter（自動挑出程式碼問題的工具）、單元與整合測試、e2e（從頭到尾跑完整個使用流程的端對端測試）、property-based testing（用大量隨機輸入檢查程式是否一直符合規則的測試）以及 TLA+（用數學模型檢查系統行為的工具）各自扮演的角色。Addy 也提到，Claude Code 團隊約 90% 的程式碼由 Claude 撰寫；沒有驗證迴圈時只能同時跑一兩個 Agent，有了之後就能同時跑數十個。</p></div><div class="sec"><div class="sec-lbl">啟發</div><p>給 Agent 用的檢查最好能一個步驟就執行、結果明確是通過或失敗、失敗時說清楚原因、每次結果一致而且跑得夠快。其中 e2e 測試可以事先約定「不准改測試，只准讓測試通過」，很適合把大型改動整包交給 Agent；實務上可以先挑一條關鍵流程，做到一個指令就能跑完。</p></div><a class="btn" href="https://x.com/addyosmani/status/2133821323004760171" target="_blank" rel="noopener noreferrer">查看原貼文 ↗</a></article><article class="item"><div class="who"><span class="name">Armin Ronacher</span><span class="handle">@mitsuhiko</span><span class="kind">原創</span><time>2026-12-19 00:51</time></div><div class="sec"><div class="sec-lbl">重點</div><p>Flask 框架的作者 Armin Ronacher 分享了 Anthropic 在 GitHub 上開源的新程式語言 Rattle。他認為就算 Rattle 最後沒有發展下去，也很值得關注，因為 AI 帶來的新世界還有很多可以探索。</p></div><div class="sec"><div class="sec-lbl">背景</div><p>Rattle 是一門強調「程式是否正確，可以由機器來驗證」的語言，這也是它受到多位開發者關注的原因。</p></div><div class="sec"><div class="sec-lbl">啟發</div><p>對工程師來說，可以先把它當成一個研究方向觀察：如果 Agent 寫出的程式能附上機器可檢查的正確性證明，程式碼審查的重點就可能從逐行看修改內容，轉為確認規格與證明是否真的符合需求。</p></div><a class="btn" href="https://x.com/mitsuhiko/status/2133968399378383258" target="_blank" rel="noopener noreferrer">查看原貼文 ↗</a></article><article class="item"><div class="who"><span class="name">Armin Ronacher</span><span class="handle">@mitsuhiko</span><span class="kind">原創</span><time>2026-12-19 01:07</time></div><div class="sec"><div class="sec-lbl">重點</div><p>Armin Ronacher 談到 Rust 這個程式語言長期存在的編譯速度問題，以及這件事在 AI Agent 寫程式的時代為什麼變得更重要。他說 Rust 編譯很慢、編譯的方式也不理想，是他從 Rust 1.0 發布以來最久的抱怨。</p></div><div class="sec"><div class="sec-lbl">背景</div><p>過去這個問題是人類開發者在忍受，但現在寫程式的常常是 Agent，而編譯時間又可以被量化，影響就變得明顯。原因是 Agent 會反覆進行「改程式、編譯、測試」，編譯每多花一點時間，就會乘上迭代的次數。</p></div><div class="sec"><div class="sec-lbl">啟發</div><p>評估語言或工具鏈時，可以把單次建置所需的時間，當成 Agent 工作效率的一項成本來計算。</p></div><a class="btn" href="https://x.com/mitsuhiko/status/2133972316312731904" target="_blank" rel="noopener noreferrer">查看原貼文 ↗</a></article><article class="item"><div class="who"><span class="name">Thorsten Ball</span><span class="handle">@thorstenball</span><span class="kind">引用</span><time>2026-12-18 18:31</time></div><div class="sec"><div class="sec-lbl">重點</div><p>Thorsten Ball 引用了一則成果：知名開發者 Marco Arment 讓多個 AI 模型搭配一台 Mac Studio，大幅改進了已經有 35 年歷史的 MP3 音訊編碼，並把成果命名為 FLAME。</p></div><div class="sec"><div class="sec-lbl">背景</div><p>Thorsten 回應大家常問的「如果 AI 這麼厲害，好東西在哪？」，指出幾年前這種成果通常只會出自大公司，現在卻是「一個有才華的人、3 個模型、一台 Mac Studio」就能完成；Marco 也表示，FLAME 的品質高於他原本以為 MP3 能達到的水準，即使在 64–96 kbps 這種低位元率也一樣。</p></div><div class="sec"><div class="sec-lbl">啟發</div><p>這代表領域專家加上多模型協作和本機算力，已經能做出過去需要研究團隊的優化成果，個人或小團隊可以把老舊但關鍵的元件，當成交給 Agent 優化的目標。</p></div><a class="btn" href="https://x.com/thorstenball/status/2133872662325637532" target="_blank" rel="noopener noreferrer">查看原貼文 ↗</a></article><article class="item"><div class="who"><span class="name">Dex Horthy</span><span class="handle">@dexhorthy</span><span class="kind">引用</span><time>2026-12-19 01:12</time></div><div class="sec"><div class="sec-lbl">重點</div><p>Dex Horthy 用一個誇張的段子，吐槽開發者為了讓多個 AI Agent 跑起來而越做越複雜的過度工程：從裝一個小工具開始，一路蓋到自己架整套叢集排程系統，最後才發現離原本要解決的問題越來越遠。</p></div><div class="sec"><div class="sec-lbl">背景</div><p>他用 token（AI 計算用量的單位）列出遞增的成本：安裝一個 skill（給 Agent 用的技能包）約 2k、呼叫 skill 約 5k、平行執行太多 Agent 把機器拖垮約 1m，自己架一群機器來排程 Agent、再接到 orchestrator（負責分派與協調工作的總控程式）則來到 1b。這則貼文引用的是 Factory 推出的多 Agent 自主研究系統「Autoresearch in Workstreams」，帶有自家產品宣傳的成分。</p></div><div class="sec"><div class="sec-lbl">啟發</div><p>這個段子提醒的事情很實際：先確認瓶頸真的出在排程與平行度，再決定要不要自己建 orchestrator。</p></div><a class="btn" href="https://x.com/dexhorthy/status/2133973662667776124" target="_blank" rel="noopener noreferrer">查看原貼文 ↗</a></article><article class="item"><div class="who"><span class="name">Dex Horthy</span><span class="handle">@dexhorthy</span><span class="kind">引用</span><time>2026-12-19 04:45</time></div><div class="sec"><div class="sec-lbl">重點</div><p>Dex Horthy 談的是用 AI 自動處理軟體的安全漏洞。他認為 AI 已經讓「把每一個 CVE（公開編號的已知安全漏洞）都自動分析、做出概念驗證、修補或緩解，並送出 PR（請求合併程式碼修改）」變得可行。</p></div><div class="sec"><div class="sec-lbl">背景</div><p>要做到這一點，前提是要有大規模的隔離環境、能持續運作的 orchestration（工作編排）、由事件觸發的工作階段，以及能在多家前沿模型之間切換的彈性。這則貼文引用 Factory 的漏洞修補工作流程公告，屬於產品宣傳，但列出的系統需求仍有參考價值。</p></div><div class="sec"><div class="sec-lbl">啟發</div><p>自動處理安全漏洞的 Agent 應該跑在隔離環境裡，並保留人工審核 PR 的關卡，跨供應商的模型備援也最好事先設計好。</p></div><a class="btn" href="https://x.com/dexhorthy/status/2134027169739481396" target="_blank" rel="noopener noreferrer">查看原貼文 ↗</a></article></div></details>
+<details class="topic topic-llm-research" open><summary>LLM 新模型技術研究<span class="count">2 則</span></summary><div class="topic-body"><article class="item"><div class="who"><span class="name">Demis Hassabis</span><span class="handle">@demishassabis</span><span class="kind">引用</span><time>2026-12-19 00:45</time></div><div class="sec"><div class="sec-lbl">重點</div><p>Google DeepMind 負責人 Demis Hassabis 介紹 Google 新發布的模型 Gemini Helium。他說 Helium 具備同級最佳的智能，速度快而且省 Token，適合大量呼叫、平行執行的子 Agent、寫程式和日常任務，並在當天於 Gemini App、Antigravity 等產品推出。</p></div><div class="sec"><div class="sec-lbl">背景</div><p>這裡的子 Agent，是指由主 Agent 分派出去、各自處理一部分工作的小 Agent；官方對 Helium 的定位就是平行執行的子 Agent。</p></div><div class="sec"><div class="sec-lbl">啟發</div><p>因此可以考慮讓 Helium 擔任多 Agent 架構中負責執行的那一層，規劃工作再交給更大的模型。</p></div><a class="btn" href="https://x.com/demishassabis/status/2133966950648643796" target="_blank" rel="noopener noreferrer">查看原貼文 ↗</a></article><article class="item"><div class="who"><span class="name">Demis Hassabis</span><span class="handle">@demishassabis</span><span class="kind">引用</span><time>2026-12-19 02:49</time></div><div class="sec"><div class="sec-lbl">重點</div><p>Demis Hassabis 轉述第三方評測機構 Artificial Analysis 對 Gemini Helium 的評測結果，並簡短地說「It&#x27;s a good model...」。評測顯示，Helium 在最高思考強度（xhigh）下，於 Intelligence Index 這項綜合智能評分得到 55 分，與 Claude Opus 5.5 持平，但每個任務的成本約只有 Opus 的 32%。</p></div><div class="sec"><div class="sec-lbl">背景</div><p>同一份評測也指出退步之處：在 AA-Omniscience 這項測驗中，幻覺率（模型一本正經給出錯誤答案的比例）從上一代 Hydrogen 的 8% 上升到 18%（xhigh），而且思考強度越低幻覺率越高，最低的 minimal 檔甚至達到 59%。</p></div><div class="sec"><div class="sec-lbl">啟發</div><p>便宜又聰明不代表可靠，如果用 Helium 的 minimal 或 low 檔處理路由或分類以外的任務，輸出最好搭配檢索或驗證步驟，避免錯誤被放大。</p></div><a class="btn" href="https://x.com/demishassabis/status/2133998167653818577" target="_blank" rel="noopener noreferrer">查看原貼文 ↗</a></article></div></details>
+<details class="topic topic-lab-products" open><summary>各大模型商新產品發布<span class="count">7 則</span></summary><div class="topic-body"><article class="item"><div class="who"><span class="name">OpenAI</span><span class="handle">@OpenAI</span><span class="kind">長串</span><time>2026-12-19 00:21</time></div><div class="sec"><div class="sec-lbl">重點</div><p>OpenAI 發布了新的語音模型 GPT-Live-1.2，它可以同時聽、同時說，也能看畫面。這次加入了即時視訊、螢幕分享、更好的推理與指令遵循能力，以及 15 個新聲音。</p></div><div class="sec"><div class="sec-lbl">背景</div><p>官方說明它把 full-duplex（雙方可以同時說話、不必輪流等待的全雙工）架構延伸到視訊，並能把比較複雜的推理交給更強的前沿模型。Plus、Pro、Business 與 Enterprise 用戶在 ChatGPT 和 Codex 中的語音對話，已經預設使用 GPT-Live-1.2，開發者也能透過 OpenAI API 使用它，包括 full-duplex 視訊。</p></div><div class="sec"><div class="sec-lbl">啟發</div><p>API 開放這項能力之後，就可以打造「看著畫面即時指導」的 Agent，例如協助除錯或操作教學；設計時要處理模型自己決定何時開口，以及把難題轉交給大模型所增加的等待時間。</p></div><a class="btn" href="https://x.com/OpenAI/status/2133960979360985268" target="_blank" rel="noopener noreferrer">查看原貼文 ↗</a></article><article class="item"><div class="who"><span class="name">OpenAI</span><span class="handle">@OpenAI</span><span class="kind">原創</span><time>2026-12-19 04:01</time></div><div class="sec"><div class="sec-lbl">重點</div><p>OpenAI 分享了一份內部研究的初步發現，主題是研究人員如何監督由 AI 協助進行的研究。</p></div><div class="sec"><div class="sec-lbl">背景</div><p>研究內容包括研究型 Agent 如何影響研究設計的決策、衡量人類對 Codex 工作階段的理解程度，以及模型如何協助人做出重大的決策。這件事值得關注，是因為 Agent 執行得越久，人就越難說清楚它做了哪些選擇。</p></div><div class="sec"><div class="sec-lbl">啟發</div><p>因此替長時間執行的 Agent 留下決策紀錄與摘要，讓人事後能重建它為什麼這樣做，是值得先準備好的基礎。</p></div><a class="btn" href="https://x.com/OpenAI/status/2134016302587035725" target="_blank" rel="noopener noreferrer">查看原貼文 ↗</a></article><article class="item"><div class="who"><span class="name">OpenAI</span><span class="handle">@OpenAI</span><span class="kind">原創</span><time>2026-12-19 06:30</time></div><div class="sec"><div class="sec-lbl">重點</div><p>OpenAI 說明了與 AI 晶片公司 Etched 合作的一項實驗：讓 OpenAI 的模型從零開始寫出一段在晶片上執行的底層程式。模型在訓練資料沒有涵蓋的 Etched 客製晶片架構上，於 28 小時內把它優化到估計效能上限的 97%。</p></div><div class="sec"><div class="sec-lbl">背景</div><p>這段程式是 Kimi-K3 模型所用的 MLA kernel；kernel 指的是直接在硬體上執行、講究效能的底層程式，MLA 則是 Kimi-K3 用來處理注意力運算的機制。</p></div><div class="sec"><div class="sec-lbl">啟發</div><p>有明確效能指標、而且能自動量測的底層優化工作，很適合交給 Agent 長時間反覆嘗試，關鍵是先定義好可以量化的目標，以及檢查結果是否正確的方法。</p></div><a class="btn" href="https://x.com/OpenAI/status/2134053666172940345" target="_blank" rel="noopener noreferrer">查看原貼文 ↗</a></article><article class="item"><div class="who"><span class="name">Anthropic</span><span class="handle">@AnthropicAI</span><span class="kind">長串</span><time>2026-12-19 01:59</time></div><div class="sec"><div class="sec-lbl">重點</div><p>Anthropic 更新了一個名為 FlashProve 的研究原型，用來做「可證明推論」，也就是讓使用者能驗證模型供應商實際執行的，確實是它所宣稱的那個模型。</p></div><div class="sec"><div class="sec-lbl">背景</div><p>新版的效率最高提升 30 倍，能證明安全防護確實有被套用，也能讓模型本身的架構保持私密；Anthropic 同時附上研究文章與開源的原型程式碼。這項技術重要的原因是，透過第三方 API 或推論服務呼叫模型時，外界目前很難確認對方實際跑的是不是它所宣稱的模型。</p></div><div class="sec"><div class="sec-lbl">啟發</div><p>這類技術成熟之後，可以成為稽核供應商的其中一環。</p></div><a class="btn" href="https://x.com/AnthropicAI/status/2133985631860846733" target="_blank" rel="noopener noreferrer">查看原貼文 ↗</a></article><article class="item"><div class="who"><span class="name">Google DeepMind</span><span class="handle">@GoogleDeepMind</span><span class="kind">長串</span><time>2026-12-19 00:33</time></div><div class="sec"><div class="sec-lbl">重點</div><p>Google DeepMind 正式發布新模型 Gemini Helium，主打速度快、效率高，並在寫程式、推理和複雜工作流程上提供同級最佳的智能。</p></div><div class="sec"><div class="sec-lbl">背景</div><p>官方補充，Helium 新增了 minimal thinking 檔位，也就是幾乎不做額外思考、用來快速處理簡單請求的模式，程式碼修改也更乾淨；在 Gemini App 中它更擅長多步驟任務，並成為 Gemini agent 的預設模型，目前已在 Gemini API、Google AI Studio 等地方推出。</p></div><div class="sec"><div class="sec-lbl">啟發</div><p>minimal 檔適合呼叫頻繁、要求低延遲的小任務，需要可靠性的步驟則可以提高思考強度，並參考 Demis Hassabis 轉述的幻覺率數據。</p></div><a class="btn" href="https://x.com/GoogleDeepMind/status/2133963958016999919" target="_blank" rel="noopener noreferrer">查看原貼文 ↗</a></article><article class="item"><div class="who"><span class="name">Google DeepMind</span><span class="handle">@GoogleDeepMind</span><span class="kind">原創</span><time>2026-12-19 05:59</time></div><div class="sec"><div class="sec-lbl">重點</div><p>Google DeepMind 展示了一個讓多個 AI Agent 分工找 bug 的示範案例。在 Google 的 AI 程式開發工具 Antigravity 中，25 個 Gemini Helium 子 Agent 實際遊玩一個遊戲並回報發現的 bug，再交給 Gemini Neon 修正。</p></div><div class="sec"><div class="sec-lbl">背景</div><p>這裡的子 Agent，是指由主流程分派出去、各自負責一部分工作的 Agent；這個示範讓多個較輕量的 Gemini Helium 子 Agent 平行找問題，再由 Gemini Neon 接手修正。</p></div><div class="sec"><div class="sec-lbl">啟發</div><p>這種「由多個便宜的模型平行找出問題，再交給較強的模型修正」的分工方式可以複製到其他品質檢查工作，而平行探索特別適合大量、彼此獨立的檢查。</p></div><a class="btn" href="https://x.com/GoogleDeepMind/status/2134045838598893973" target="_blank" rel="noopener noreferrer">查看原貼文 ↗</a></article><article class="item"><div class="who"><span class="name">AI at Meta</span><span class="handle">@AIatMeta</span><span class="kind">原創</span><time>2026-12-19 05:16</time></div><div class="sec"><div class="sec-lbl">重點</div><p>Meta 發布了 30B（300 億參數）的開放權重模型 Muse Glimmer 1.5。Meta 主打它具備同級最佳的 Agent 與寫程式能力。</p></div><div class="sec"><div class="sec-lbl">背景</div><p>開放權重代表模型檔案可以下載，放到自己的電腦上執行。Muse Glimmer 1.5 可以在支援的 Mac，或只有單張消費級顯示卡的 PC 上本機執行；模型以寬鬆的 Apache 2.0 授權釋出，同時開源了本機推論套件 muse-inference。</p></div><div class="sec"><div class="sec-lbl">啟發</div><p>這種能在本機執行的 30B Agent 模型，適合處理不能送到外部服務的資料，或需要離線運作的流程；可以先拿內部任務，和雲端模型比較工具呼叫的成功率與速度。</p></div><a class="btn" href="https://x.com/AIatMeta/status/2134035004175028414" target="_blank" rel="noopener noreferrer">查看原貼文 ↗</a></article></div></details>
+<details class="topic topic-ai-apps" open><summary>AI 應用與趨勢實測<span class="count">3 則</span></summary><div class="topic-body"><article class="item"><div class="who"><span class="name">寶玉</span><span class="handle">@dotey</span><span class="kind">原創</span><time>2026-12-19 01:42</time></div><div class="sec"><div class="sec-lbl">重點</div><p>科技部落客寶玉整理了 Anthropic 開源的新程式語言 Rattle，說明它想解決什麼問題，以及目前還不能直接拿來用的原因。官方將它標示為研究預覽，不建議用於正式產品。</p></div><div class="sec"><div class="sec-lbl">背景</div><p>Rattle 的寫法類似 Rust，但函式裡可以寫下「承諾」，也就是對程式行為的保證；編譯器會檢查這些承諾對所有輸入都成立，並把正確性一路證明到 x86 機器碼，也就是電腦處理器實際執行的指令。寶玉也指出，網路上流傳的「改完程式 100 毫秒就能產生執行檔、比 Rust 快 10 倍」，在說明文件裡只是目標，並沒有實測數據；而且編譯前端、AnTT 內核等部分尚未完成證明，目前只支援 x86-64 Linux，自行建置需要數小時，測試則需要 32GB 記憶體與 100GB 硬碟空間。</p></div><div class="sec"><div class="sec-lbl">啟發</div><p>先別把宣傳數字當成事實；如果想試用，可以從它附上的兩個給 AI 寫程式工具使用的 skill 與示範專案看起，觀察 Agent 寫出證明的成功率。</p></div><a class="btn" href="https://x.com/dotey/status/2133981150892728435" target="_blank" rel="noopener noreferrer">查看原貼文 ↗</a></article><article class="item"><div class="who"><span class="name">寶玉</span><span class="handle">@dotey</span><span class="kind">原創</span><time>2026-12-19 10:12</time></div><div class="sec"><div class="sec-lbl">重點</div><p>寶玉介紹 Google 的 AI 程式開發工具 Antigravity 新增的 Orchestrator 模式，Orchestrator 指的是負責分派工作的總控模式。在這個模式中，比較強的推理模型負責讀程式碼、規劃與驗收，輕量又快速的模型則負責搜尋檔案、修改程式碼、執行建置與測試。</p></div><div class="sec"><div class="sec-lbl">背景</div><p>如果不想開啟 Orchestrator，也可以在提示詞中要求主模型把子任務交給指定使用 Helium 的子 Agent。寶玉引用的官方數據指出，在 Terminal-Bench 4.1 這套程式任務評測上，Orchestrator 達到接近 Carbon 的成功率，平均少用 24% 的配額，完成速度也快了 19%。</p></div><div class="sec"><div class="sec-lbl">啟發</div><p>「強模型負責規劃與驗收、便宜模型負責執行」已經成為產品內建的模式，自己的多 Agent 流程也可以照這個分工拆開，並讓執行模型在遇到阻礙時，把控制權交回規劃模型。</p></div><a class="btn" href="https://x.com/dotey/status/2134109507827511644" target="_blank" rel="noopener noreferrer">查看原貼文 ↗</a></article><article class="item"><div class="who"><span class="name">寶玉</span><span class="handle">@dotey</span><span class="kind">引用</span><time>2026-12-19 11:44</time></div><div class="sec"><div class="sec-lbl">重點</div><p>寶玉整理了 Anthropic 針對 Claude 使用限制所做的新說明。Anthropic 表示，從下一代 Opus 模型開始，會攔截與大模型預訓練相關的研究請求；而且從 Fable 5.2 開始，已經在訓練階段放慢新模型在大模型研發能力上的進步，目標是讓公開版本的 Claude 在這方面不明顯超過 Opus 5.5。</p></div><div class="sec"><div class="sec-lbl">背景</div><p>攔截的範圍包括預訓練資料、分詞器（把文字切成模型能處理的單位的工具）、模型架構、優化器與擴展規律，一般的程式開發和與大模型無關的機器學習不受影響；被攔截時會明確提示，透過 API 使用時需要自行開啟，才會轉交給舊模型處理，Anthropic 也承認可能會有誤攔的情況。</p></div><div class="sec"><div class="sec-lbl">啟發</div><p>如果工作內容涉及模型訓練研究，就要預期部分請求會被轉給舊模型，結果品質可能因此不同；使用 API 時也記得確認轉交設定與計費規則。</p></div><a class="btn" href="https://x.com/dotey/status/2134132627342868947" target="_blank" rel="noopener noreferrer">查看原貼文 ↗</a></article></div></details>
+<div class="notes"><b>備註</b><ul><li>17 個帳號全部成功解析並抓取；@karpathy 與 @SpaceXSI 在過去 24 小時內沒有任何貼文（含轉推）。</li><li>@bcherny、@embirico、@simonw、@swyx、@poteto 過去 24 小時多為簡短回覆、產品宣傳或非 AI 內容，沒有符合收錄標準的貼文。</li><li>X API 的單篇貼文查詢因連線權限（developer.billing.write）無法使用，被引用貼文與 Addy Osmani 長文內容改由公開的 fxtwitter 讀取原文核對。</li><li>抓取貼文數 102 則為排除純轉推後的數量（含回覆）。</li></ul></div>
+<footer>XScout 每日 X 精選 · 時間皆為台北時間（UTC+8） · 內容摘要由 AI 整理，細節請以原貼文為準</footer>
+</div>
+</body>
+</html>
