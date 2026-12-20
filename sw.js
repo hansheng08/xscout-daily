@@ -1,10 +1,11 @@
 /* XScout Service Worker — 夜航星圖 PWA
    - HTML / 導覽請求：Network-First（線上永遠取最新日報，離線才用快取）
    - 靜態資源（styles.css、app.js、fonts/、svg/、icons/、manifest.json、favicon）：Stale-While-Revalidate
+   - 音訊（.mp3、audio/、Range 請求、destination=audio）：完全不攔截，交給瀏覽器直接處理 HTTP Range 206，確保拖曳進度與背景播放正常
    - 安裝／啟用時 skipWaiting() + clients.claim()，啟用時清除舊版快取 */
 'use strict';
 
-var VERSION = 'v1';
+var VERSION = 'v2';
 var CACHE = 'xscout-' + VERSION;
 var STATIC_RE = /\.(?:css|js|woff2?|ttf|otf|png|svg|ico|json)$/i;
 var PRECACHE = [
@@ -93,6 +94,9 @@ self.addEventListener('fetch', function (event) {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.indexOf(new URL(self.registration.scope).pathname) !== 0) return;
   if (/\/sw\.js$/.test(url.pathname)) return;
+  // 音訊一律不經 Service Worker（不快取、不改寫 Range 回應）
+  if (request.destination === 'audio' || request.headers.has('range')) return;
+  if (/\.mp3$/i.test(url.pathname) || /\/audio\//.test(url.pathname)) return;
 
   if (isHtmlRequest(request, url)) {
     event.respondWith(networkFirst(request));

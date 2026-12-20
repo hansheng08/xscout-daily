@@ -309,3 +309,52 @@ button{font:inherit}
   .rv-wait{opacity:1!important}
   .leader.rv-wait{transform:none!important}
 }
+
+/* ---------- 晨間語音播報播放器（Night Chart Audio Player） ---------- */
+.audio-brief{max-width:var(--max);margin:0 auto;padding:28px var(--gutter) 32px;border-bottom:1px solid var(--line)}
+.ap{position:relative;max-width:760px;margin:0 auto;padding:18px 20px 16px;background:var(--surface);border:1px solid rgba(194,163,107,.38);box-shadow:0 0 0 1px rgba(10,17,20,.6) inset}
+.ap::before,.ap::after{content:"";position:absolute;width:10px;height:10px;border-color:var(--gold);border-style:solid;opacity:.8}
+.ap::before{top:-1px;left:-1px;border-width:1px 0 0 1px}
+.ap::after{bottom:-1px;right:-1px;border-width:0 1px 1px 0}
+.ap audio{display:none}
+.ap-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.ap-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.ap-title .script{font-family:var(--font-script);font-size:22px;color:var(--gold-pale);line-height:1}
+.ap-label{font-size:14px;letter-spacing:3px;color:var(--gold)}
+.ap-status{font-size:12px;letter-spacing:1px;color:var(--muted)}
+.ap-status.is-error{color:#D08C7A}
+.ap-row{display:flex;align-items:center;gap:10px}
+.ap-btn{display:inline-flex;align-items:center;justify-content:center;min-width:var(--tap);min-height:var(--tap);padding:0;border:1px solid rgba(194,163,107,.45);background:transparent;color:var(--ivory);cursor:pointer;font:inherit;transition:background-color .3s,border-color .3s,color .3s;-webkit-tap-highlight-color:transparent}
+.ap-btn:hover{background:var(--hover-wash);border-color:var(--gold)}
+.ap-btn svg{width:22px;height:22px;display:block;fill:currentColor}
+.ap-skip{flex-direction:column;gap:1px;font-size:11px;letter-spacing:1px;color:var(--gold-pale)}
+.ap-skip svg{width:20px;height:20px}
+.ap-play{width:60px;height:60px;min-width:60px;border-radius:50%;border-color:var(--gold);color:var(--bg);background:var(--gold)}
+.ap-play:hover{background:var(--gold-pale);border-color:var(--gold-pale)}
+.ap-play svg{width:26px;height:26px}
+.ap-play .i-pause{display:none}
+.ap.is-playing .ap-play .i-play{display:none}
+.ap.is-playing .ap-play .i-pause{display:block}
+.ap-rate{min-width:56px;padding:0 8px;font-size:14px;letter-spacing:1px;color:var(--gold-pale);font-variant-numeric:tabular-nums}
+.ap-spacer{flex:1}
+.ap-progress{display:flex;align-items:center;gap:12px;margin-top:10px}
+.ap-time{font-size:12px;letter-spacing:1px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:38px;text-align:center}
+.ap-seek{-webkit-appearance:none;appearance:none;flex:1;height:var(--tap);margin:0;background:transparent;cursor:pointer;--p:0%;touch-action:none}
+.ap-seek::-webkit-slider-runnable-track{height:3px;background:linear-gradient(to right,var(--gold) 0 var(--p),var(--line) var(--p) 100%)}
+.ap-seek::-moz-range-track{height:3px;background:var(--line)}
+.ap-seek::-moz-range-progress{height:3px;background:var(--gold)}
+.ap-seek::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:16px;height:16px;margin-top:-6.5px;border-radius:50%;background:var(--gold-pale);border:2px solid var(--gold);box-shadow:0 0 0 4px rgba(194,163,107,.12)}
+.ap-seek::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--gold-pale);border:2px solid var(--gold)}
+.ap-seek:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.ap-btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media (max-width:420px){
+  .ap{padding:16px 14px 14px}
+  .ap-row{gap:8px}
+  .ap-play{width:56px;height:56px;min-width:56px}
+  .ap-label{letter-spacing:2px}
+}
+@media (prefers-reduced-motion:reduce){.ap-btn{transition:none}}
+
+/* 首頁存檔列表：有語音的期數標記 */
+.arch-row .aud{display:inline-flex;align-items:center;gap:4px;margin-left:10px;padding:2px 8px;border:1px solid rgba(194,163,107,.45);border-radius:999px;font-size:11px;letter-spacing:1px;color:var(--gold-pale);white-space:nowrap;vertical-align:middle}
+.arch-row .aud svg{width:12px;height:12px;fill:currentColor}
