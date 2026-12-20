@@ -28,7 +28,7 @@
   --hover-wash:rgba(194,163,107,.07);
   --cover-veil:rgba(8,14,17,.42);
 
-  --font-sans:'Josefin Sans','Noto Sans TC','Noto Sans CJK TC',system-ui,sans-serif;
+  --font-sans:'Josefin Sans','Noto Sans TC','PingFang TC','Noto Sans CJK TC','Microsoft JhengHei',system-ui,sans-serif;
   --font-script:'Kristi','Sacramento',cursive;
 
   --gutter:20px;           /* 手機左右邊距 */
