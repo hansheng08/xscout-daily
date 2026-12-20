@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<defs>
+  <radialGradient id="cSky" cx="50%" cy="46%" r="74%">
+    <stop offset="0" stop-color="#102127"/>
+    <stop offset=".6" stop-color="#0C181C"/>
+    <stop offset="1" stop-color="#0A1114"/>
+  </radialGradient>
+</defs>
+<rect width="1024" height="1024" fill="url(#cSky)"/>
+<circle cx="512" cy="512" r="368" fill="none" stroke="#3F565D" stroke-width="12"/>
+<circle cx="512" cy="512" r="344" fill="none" stroke="#C2A36B" stroke-width="8" stroke-opacity=".5"/>
+<!-- constellation continuation lines -->
+<g stroke="#C2A36B" stroke-opacity=".45" stroke-width="12" stroke-linecap="round">
+  <path d="M330 300 L236 372"/>
+  <path d="M694 724 L788 652"/>
+</g>
+<circle cx="236" cy="372" r="16" fill="#E9D7A8" opacity=".75"/>
+<circle cx="788" cy="652" r="16" fill="#E9D7A8" opacity=".75"/>
+<!-- sighting line -->
+<path d="M690 306 L334 718" stroke="#E9D7A8" stroke-width="32"/>
+<!-- primary stroke -->
+<path d="M334 306 L690 718" stroke="#C2A36B" stroke-width="66"/>
+<!-- terminal star nodes: 4-point stars -->
+<g fill="#E9D7A8">
+  <path d="M334 236 C340 280 360 300 404 306 C360 312 340 332 334 376 C328 332 308 312 264 306 C308 300 328 280 334 236Z"/>
+  <path d="M690 648 C696 692 716 712 760 718 C716 724 696 744 690 788 C684 744 664 724 620 718 C664 712 684 692 690 648Z"/>
+</g>
+<g fill="#F3E3B5">
+  <path d="M690 246 C695 286 713 304 754 310 C713 316 695 334 690 374 C685 334 667 316 626 310 C667 304 685 286 690 246Z"/>
+  <path d="M334 650 C339 690 357 708 398 714 C357 720 339 738 334 778 C329 738 311 720 270 714 C311 708 329 690 334 650Z"/>
+</g>
+<!-- intersection star -->
+<path d="M512 392 C521 472 552 503 632 512 C552 521 521 552 512 632 C503 552 472 521 392 512 C472 503 503 472 512 392Z" fill="#0A1114" stroke="#0A1114" stroke-width="26" stroke-linejoin="round"/>
+<path d="M512 410 C520 478 546 504 614 512 C546 520 520 546 512 614 C504 546 478 520 410 512 C478 504 504 478 512 410Z" fill="#F3E3B5"/>
+</svg>

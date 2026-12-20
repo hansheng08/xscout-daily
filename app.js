@@ -136,4 +136,10 @@
       else { if (c && c._startAuto) c._startAuto(); }
     });
   }
+  /* ---------- 6：PWA Service Worker ---------- */
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () { /* 註冊失敗不影響閱讀 */ });
+    });
+  }
 })();
