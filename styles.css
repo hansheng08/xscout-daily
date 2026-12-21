@@ -358,3 +358,56 @@ button{font:inherit}
 /* 首頁存檔列表：有語音的期數標記 */
 .arch-row .aud{display:inline-flex;align-items:center;gap:4px;margin-left:10px;padding:2px 8px;border:1px solid rgba(194,163,107,.45);border-radius:999px;font-size:11px;letter-spacing:1px;color:var(--gold-pale);white-space:nowrap;vertical-align:middle}
 .arch-row .aud svg{width:12px;height:12px;fill:currentColor}
+
+/* ---------- 章節：合併式可展開項目卡（章節總覽＋內文卡合一） ---------- */
+.chapter-head{display:flex;flex-direction:column;gap:14px;margin-bottom:22px}
+.chapter-bar{display:flex;align-items:center;gap:14px;min-height:var(--tap)}
+.chapter-bar .chapter-count{white-space:nowrap}
+.ch-toggle{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;margin-right:-6px;padding:0 6px;border:0;background:transparent;color:var(--gold);font-size:13px;letter-spacing:2px;white-space:nowrap;cursor:pointer;transition:color .3s;-webkit-tap-highlight-color:transparent}
+.ch-toggle:hover{color:var(--gold-pale)}
+.item-list{display:flex;flex-direction:column;border-bottom:1px solid var(--line)}
+.item-card{border-top:1px solid var(--line);scroll-margin-top:16px}
+.item-card>summary.ic-sum{list-style:none;display:flex;flex-direction:column;gap:12px;padding:22px 2px 4px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .35s}
+.item-card>summary.ic-sum::-webkit-details-marker{display:none}
+.item-card>summary.ic-sum::marker{content:""}
+@media (hover:hover){.item-card>summary.ic-sum:hover{background-color:var(--hover-wash)}}
+.item-card[open]>summary.ic-sum{background-color:rgba(194,163,107,.035)}
+.item-card>summary.ic-sum:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.ic-head{display:flex;align-items:flex-start;gap:14px}
+.ic-no{flex:0 0 auto;min-width:34px;font-size:28px;font-weight:300;line-height:1;letter-spacing:1px;color:var(--gold);padding-top:1px}
+.ic-who{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ic-author{font-size:15px;line-height:1.4;letter-spacing:3px;text-transform:uppercase;color:var(--ivory)}
+.ic-sub{font-size:13px;line-height:1.5;color:var(--muted)}
+.ic-point{display:block;font-size:16px;line-height:1.9;color:var(--text)}
+.ic-more{display:flex;align-items:center;justify-content:flex-end;gap:6px;min-height:44px;color:var(--gold);font-size:13px;letter-spacing:2px}
+.ic-chev{width:18px;height:18px;flex:0 0 auto;transition:transform .35s var(--ease-out)}
+.item-card[open] .ic-chev{transform:rotate(180deg)}
+.item-card[open]>summary .ic-more{color:var(--gold-pale)}
+.t-open{display:none}
+.item-card[open] .t-closed{display:none}
+.item-card[open] .t-open{display:inline}
+.ic-body{display:flex;flex-direction:column;align-items:stretch;gap:20px;padding:6px 2px 28px}
+.ic-bg{display:flex;flex-direction:column;gap:6px;padding-top:14px;border-top:1px dashed rgba(107,102,80,.55)}
+.ic-lbl{font-size:13px;letter-spacing:4px;color:var(--gold)}
+.ic-bg p{margin:0;font-size:14px;line-height:2;color:var(--text-2)}
+.ic-take{flex:none;width:100%;max-width:none;align-self:stretch}
+.ic-link{align-self:flex-start}
+.pick-jump{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 6px;font-size:13px;letter-spacing:2px;color:var(--gold);text-decoration:none;border-bottom:1px solid transparent}
+.pick-jump:hover{color:var(--gold-pale);border-bottom-color:var(--gold)}
+
+@media (min-width:768px){
+  .ic-point,.ic-body{padding-left:48px}
+  .ic-no{min-width:34px}
+}
+@media (min-width:1024px){
+  .chapter-head{gap:18px;margin-bottom:30px}
+  .chapter-bar .chapter-count{letter-spacing:3px}
+  .item-card>summary.ic-sum{padding:30px 6px 6px;gap:14px}
+  .ic-head{gap:22px}
+  .ic-no{font-size:36px;min-width:52px}
+  .ic-point{font-size:17px;max-width:900px;padding-left:74px}
+  .ic-body{max-width:900px;padding:8px 6px 36px 80px;gap:24px}
+  .ic-bg p{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){.ic-chev,.ch-toggle{transition:none}}
+

@@ -73,475 +73,415 @@
           <p class="dek" data-f="dek">這是一份可以直接照做的指南，教你設計讓 Agent 自己檢查成果的流程：檢查要能一步執行、結果明確是通過或失敗、每次結果一致，而且跑得夠快。</p>
           <span class="by" data-f="by">Addy Osmani @addyosmani</span>
           <a class="btn" data-f="link" href="https://x.com/addyosmani/status/2133821323004760171" target="_blank" rel="noopener noreferrer">查看原貼文</a>
+          <a class="pick-jump" data-f="jump" href="#p-01">閱讀本則解析 ↓</a>
         </div>
         <div class="pick-ctrl" role="group" aria-label="選擇必看">
       <button type="button" aria-pressed="true" aria-label="看必看 01：Addy Osmani">01</button>
       <button type="button" aria-pressed="false" aria-label="看必看 02：Google DeepMind">02</button>
       <button type="button" aria-pressed="false" aria-label="看必看 03：寶玉">03</button>
         </div>
-    <template data-pick-item data-n="01" data-title="Addy Osmani 長文〈Testing for coding agents〉：測試做得越好，能放心交給 Agent 的工作就越多" data-dek="這是一份可以直接照做的指南，教你設計讓 Agent 自己檢查成果的流程：檢查要能一步執行、結果明確是通過或失敗、每次結果一致，而且跑得夠快。" data-by="Addy Osmani @addyosmani" data-href="https://x.com/addyosmani/status/2133821323004760171"></template>
-    <template data-pick-item data-n="02" data-title="Google 發布新模型 Gemini Helium：主打又快又省，適合大量呼叫與同時派出多個子 Agent" data-dek="它很適合擔任多 Agent 架構中負責執行的模型；不過第三方評測機構 Artificial Analysis 測到它的幻覺率比上一代 Hydrogen 高，正式導入前最好加上查核步驟。" data-by="Google DeepMind @GoogleDeepMind" data-href="https://x.com/GoogleDeepMind/status/2133963958016999919"></template>
-    <template data-pick-item data-n="03" data-title="Anthropic 開源新程式語言 Rattle：目標是用數學方式證明程式正確，一路證明到處理器實際執行的機器碼" data-dek="這是為了「大部分程式碼由 AI 撰寫」的未來所準備的形式化驗證（用數學方法證明程式正確）路線；目前仍是研究預覽，不建議用在正式產品。" data-by="寶玉 @dotey" data-href="https://x.com/dotey/status/2133981150892728435"></template>
+    <template data-pick-item data-n="01" data-title="Addy Osmani 長文〈Testing for coding agents〉：測試做得越好，能放心交給 Agent 的工作就越多" data-dek="這是一份可以直接照做的指南，教你設計讓 Agent 自己檢查成果的流程：檢查要能一步執行、結果明確是通過或失敗、每次結果一致，而且跑得夠快。" data-by="Addy Osmani @addyosmani" data-href="https://x.com/addyosmani/status/2133821323004760171" data-jump="#p-01"></template>
+    <template data-pick-item data-n="02" data-title="Google 發布新模型 Gemini Helium：主打又快又省，適合大量呼叫與同時派出多個子 Agent" data-dek="它很適合擔任多 Agent 架構中負責執行的模型；不過第三方評測機構 Artificial Analysis 測到它的幻覺率比上一代 Hydrogen 高，正式導入前最好加上查核步驟。" data-by="Google DeepMind @GoogleDeepMind" data-href="https://x.com/GoogleDeepMind/status/2133963958016999919" data-jump="#p-13"></template>
+    <template data-pick-item data-n="03" data-title="Anthropic 開源新程式語言 Rattle：目標是用數學方式證明程式正確，一路證明到處理器實際執行的機器碼" data-dek="這是為了「大部分程式碼由 AI 撰寫」的未來所準備的形式化驗證（用數學方法證明程式正確）路線；目前仍是研究預覽，不建議用在正式產品。" data-by="寶玉 @dotey" data-href="https://x.com/dotey/status/2133981150892728435" data-jump="#p-16"></template>
       </div>
       <div class="art zoom" data-rv="fade" aria-hidden="true"><svg viewBox="0 0 600 700" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" aria-hidden="true"><defs><filter id="nd3-8"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"></feTurbulence><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.08 0"></feColorMatrix></filter><linearGradient id="kd3-8" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A1418"></stop><stop offset="0.7" stop-color="#12262C"></stop><stop offset="1" stop-color="#3B3A2E"></stop></linearGradient><filter id="bd3-8" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"></feGaussianBlur></filter></defs><rect width="600" height="700" fill="url(#kd3-8)"></rect><path d="M168 372L600 210V420Z" fill="#E9D7A8" opacity="0.26" filter="url(#bd3-8)"></path><path d="M168 372L600 300V380Z" fill="#E9D7A8" opacity="0.2" filter="url(#bd3-8)"></path><circle cx="80" cy="90" r="1.6" fill="#E9D7A8" opacity="0.7"></circle><circle cx="210" cy="150" r="1.6" fill="#E9D7A8" opacity="0.7"></circle><circle cx="330" cy="70" r="1.6" fill="#E9D7A8" opacity="0.7"></circle><circle cx="470" cy="120" r="1.6" fill="#E9D7A8" opacity="0.7"></circle><circle cx="540" cy="60" r="1.6" fill="#E9D7A8" opacity="0.7"></circle><circle cx="120" cy="230" r="1.6" fill="#E9D7A8" opacity="0.7"></circle><circle cx="400" cy="200" r="1.6" fill="#E9D7A8" opacity="0.7"></circle><path d="M0 560C120 540 240 548 330 560S520 540 600 548V700H0Z" fill="#081013"></path><path d="M158 560L163 384H173L178 560Z" fill="#050A0C"></path><rect x="158" y="362" width="20" height="22" fill="#050A0C"></rect><circle cx="168" cy="372" r="5" fill="#F3E3B5"></circle><path d="M0 620H600" stroke="#1F3238" stroke-width="1"></path><path d="M0 652H600" stroke="#17272C" stroke-width="1"></path><rect width="100%" height="100%" filter="url(#nd3-8)"></rect></svg></div>
     </div>
   </div>
 </section>
 
-<section class="sec sec-alt" id="topic-01" aria-labelledby="topic-01-title">
-  <div class="wrap chapter">
-    <div class="chapter-copy">
+<section class="sec sec-alt chapter-sec" id="topic-01" aria-labelledby="topic-01-title">
+  <div class="wrap">
+    <div class="chapter-head">
       <div class="kicker">
         <span class="script" data-rv="write">chapter one</span>
         <h2 class="h2" id="topic-01-title" data-rv="rise">AI Agent 開發</h2>
       </div>
-      <span class="chapter-count">本章 6 則</span>
-      <nav class="toc" aria-label="本章目錄">
-      <a class="mrow" href="#p-01">
-        <span class="row"><span class="who">Addy Osmani</span><span class="leader" data-rv="grow" aria-hidden="true"></span><span class="when">12.18 15:07</span></span>
-        <span class="what">他認為提升 Agent 表現最有效的方法，是讓 Agent 能自己檢查做出來的成果。</span>
-      </a>
-      <a class="mrow" href="#p-02">
-        <span class="row"><span class="who">Armin Ronacher</span><span class="leader" data-rv="grow" aria-hidden="true"></span><span class="when">12.19 00:51</span></span>
-        <span class="what">他認為就算 Rattle 最後沒有發展下去，也很值得關注，因為 AI 帶來的新世界還有很多可以探索。</span>
-      </a>
-      <a class="mrow" href="#p-03">
-        <span class="row"><span class="who">Armin Ronacher</span><span class="leader" data-rv="grow" aria-hidden="true"></span><span class="when">12.19 01:07</span></span>
-        <span class="what">他說 Rust 編譯很慢、編譯的方式也不理想，是他從 Rust 1.0 發布以來最久的抱怨。</span>
-      </a>
-      <a class="mrow" href="#p-04">
-        <span class="row"><span class="who">Thorsten Ball</span><span class="leader" data-rv="grow" aria-hidden="true"></span><span class="when">12.18 18:31</span></span>
-        <span class="what">Thorsten Ball 引用了一則成果：知名開發者 Marco Arment 讓多個 AI 模型搭配一台 Mac Studio，大幅改進了已經有 35 年歷史的 MP3 音訊編碼，並把成果命名為 FLAME。</span>
-      </a>
-      <a class="mrow" href="#p-05">
-        <span class="row"><span class="who">Dex Horthy</span><span class="leader" data-rv="grow" aria-hidden="true"></span><span class="when">12.19 01:12</span></span>
-        <span class="what">Dex Horthy 用一個誇張的段子，吐槽開發者為了讓多個 AI Agent 跑起來而越做越複雜的過度工程：從裝一個小工具開始，一路蓋到自己架整套叢集排程系統，最後才發現離原本要解決的問題越來越遠。</span>
-      </a>
-      <a class="mrow" href="#p-06">
-        <span class="row"><span class="who">Dex Horthy</span><span class="leader" data-rv="grow" aria-hidden="true"></span><span class="when">12.19 04:45</span></span>
-        <span class="what">他認為 AI 已經讓「把每一個 CVE（公開編號的已知安全漏洞）都自動分析、做出概念驗證、修補或緩解，並送出 PR（請求合併程式碼修改）」變得可行。</span>
-      </a>
-      </nav>
-      <p class="quote" data-rv="rise">「他認為提升 Agent 表現最有效的方法，是讓 Agent 能自己檢查做出來的成果。」<cite>— 取自本章第一則，Addy Osmani</cite></p>
-      <a class="btn" href="#p-01">往下讀</a>
+      <div class="chapter-bar">
+        <span class="chapter-count">本章 6 則</span>
+        <span class="leader" data-rv="grow" aria-hidden="true"></span>
+        <button type="button" class="ch-toggle" data-ch-toggle aria-expanded="false">全部展開</button>
+      </div>
     </div>
-    <div class="art zoom" data-rv="fade" aria-hidden="true"><svg viewBox="0 0 600 700" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" aria-hidden="true"><defs><filter id="nd4-2"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"></feTurbulence><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.08 0"></feColorMatrix></filter><linearGradient id="kd4-2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A1418"></stop><stop offset="0.7" stop-color="#12262C"></stop><stop offset="1" stop-color="#3B3A2E"></stop></linearGradient><filter id="bd4-2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"></feGaussianBlur></filter></defs><rect width="600" height="700" fill="#0B161A"></rect><path d="M0 150L0 150.0L15 149.9L30 149.8L45 149.9L60 149.8L75 149.3L90 148.4L105 148.1L120 148.7L135 148.5L150 145.1L165 140.4L180 140.4L195 144.8L210 144.2L225 133.4L240 123.5L255 128.2L270 140.1L285 139.3L300 124.3L315 116.6L330 127.5L345 141.4L360 140.9L375 131.9L390 130.7L405 139.4L420 146.6L435 146.5L450 144.2L465 144.9L480 147.7L495 149.4L510 149.4L525 149.1L540 149.4L555 149.8L570 149.9L585 149.9L600 149.9V700H0Z" fill="#0B161A" stroke="#415A61" stroke-width="1.1"></path><path d="M0 184L0 184.0L15 184.0L30 184.0L45 184.0L60 183.8L75 183.7L90 183.7L105 183.7L120 183.1L135 181.4L150 180.1L165 181.0L180 181.7L195 176.5L210 166.2L225 162.2L240 170.1L255 174.1L270 155.6L285 128.8L300 128.6L315 155.1L330 164.4L345 134.7L360 105.8L375 119.8L390 156.4L405 166.0L420 145.0L435 133.4L450 150.1L465 171.9L480 176.4L495 169.9L510 169.1L525 175.8L540 181.6L555 182.5L570 181.7L585 182.0L600 183.1V700H0Z" fill="#0B161A" stroke="#415A61" stroke-width="1.1"></path><path d="M0 218L0 218.0L15 218.0L30 218.0L45 218.0L60 218.0L75 218.0L90 217.9L105 217.7L120 217.4L135 217.3L150 217.6L165 217.0L180 214.7L195 212.4L210 213.2L225 215.2L240 211.8L255 201.5L270 195.4L285 202.1L300 209.9L315 200.8L330 180.7L345 176.3L360 193.9L375 207.0L390 196.3L405 179.5L420 182.8L435 201.4L450 211.1L465 205.5L480 199.9L495 204.4L510 212.8L525 216.0L540 214.7L555 214.1L570 215.6L585 217.2L600 217.7V700H0Z" fill="#0B161A" stroke="#415A61" stroke-width="1.1"></path><path d="M0 252L0 252.0L15 251.9L30 251.9L45 251.9L60 251.9L75 251.4L90 250.6L105 250.2L120 250.7L135 250.4L150 246.4L165 240.4L180 239.7L195 244.9L210 243.4L225 226.0L240 208.3L255 214.0L270 233.8L285 230.4L300 197.1L315 176.7L330 198.5L345 230.4L360 227.0L375 199.2L390 192.8L405 217.6L420 240.2L435 238.7L450 228.8L465 230.7L480 241.9L495 249.0L510 248.8L525 247.4L540 248.5L555 250.7L570 251.7L585 251.6L600 251.6V700H0Z" fill="#0B161A" stroke="#415A61" stroke-width="1.1"></path><path d="M0 286L0 285.6L15 285.7L30 285.7L45 285.1L60 283.5L75 282.2L90 283.0L105 283.9L120 279.6L135 270.6L150 266.8L165 273.7L180 278.0L195 264.3L210 243.2L225 242.4L240 263.0L255 272.0L270 252.3L285 231.6L300 240.8L315 266.4L330 274.6L345 262.1L360 254.5L375 264.6L390 278.4L405 281.7L420 278.3L435 277.7L450 281.4L465 284.6L480 285.3L495 284.9L510 285.0L525 285.5L540 285.9L555 285.9L570 285.9L585 285.9L600 286.0V700H0Z" fill="#0B161A" stroke="#415A61" stroke-width="1.1"></path><path d="M0 320L0 319.5L15 319.0L30 316.6L45 313.7L60 313.9L75 316.5L90 313.4L105 300.8L120 290.6L135 296.8L150 308.5L165 299.0L180 269.7L195 257.2L210 279.5L225 302.4L240 289.6L255 260.0L270 258.7L285 287.7L300 307.6L315 299.8L330 287.3L345 292.7L360 308.2L375 315.9L390 313.9L405 311.9L420 314.5L435 318.0L450 319.4L465 319.1L480 319.1L495 319.5L510 319.9L525 320.0L540 319.9L555 320.0L570 320.0L585 320.0L600 320.0V700H0Z" fill="#0B161A" stroke="#415A61" stroke-width="1.1"></path><path d="M0 354L0 353.4L15 352.4L30 351.9L45 352.5L60 352.4L75 348.2L90 341.8L105 340.8L120 346.4L135 345.9L150 329.5L165 312.0L180 316.8L195 336.2L210 335.4L225 306.8L240 288.0L255 306.2L270 334.8L285 334.4L300 312.5L315 306.6L330 326.0L345 344.5L360 344.6L375 337.4L390 338.5L405 346.5L420 351.8L435 351.9L450 351.0L465 351.7L480 353.1L495 353.8L510 353.8L525 353.7L540 353.8L555 353.9L570 354.0L585 354.0L600 354.0V700H0Z" fill="#0B161A" stroke="#C2A36B" stroke-width="1.7"></path><path d="M0 388L0 387.9L15 387.9L30 387.9L45 387.7L60 387.0L75 386.4L90 386.6L105 387.0L120 384.6L135 379.3L150 376.5L165 380.2L180 382.5L195 371.8L210 354.2L225 351.5L240 367.6L255 374.5L270 352.9L285 328.1L300 335.1L315 363.7L330 372.6L345 353.2L360 339.5L375 353.0L390 374.7L405 379.9L420 372.3L435 370.1L450 377.4L465 384.7L480 386.0L495 384.8L510 385.0L525 386.5L540 387.6L555 387.8L570 387.7L585 387.8L600 387.9V700H0Z" fill="#0B161A" stroke="#415A61" stroke-width="1.1"></path><path d="M0 422L0 422.0L15 422.0L30 422.0L45 421.9L60 421.9L75 421.9L90 421.8L105 421.2L120 420.5L135 420.4L150 421.0L165 419.6L180 414.6L195 410.1L210 412.1L225 416.4L240 409.3L255 389.7L270 379.7L285 393.4L300 407.6L315 391.2L330 358.1L345 353.5L360 384.1L375 404.8L390 388.0L405 364.2L420 371.3L435 399.1L450 412.5L465 404.9L480 398.2L495 404.9L510 415.7L525 419.5L540 418.1L555 417.5L570 419.4L585 421.2L600 421.7V700H0Z" fill="#0B161A" stroke="#415A61" stroke-width="1.1"></path><path d="M0 456L0 456.0L15 456.0L30 456.0L45 456.0L60 456.0L75 455.9L90 455.8L105 455.7L120 455.8L135 455.6L150 454.6L165 453.0L180 452.6L195 453.9L210 453.1L225 446.6L240 439.2L255 440.5L270 448.0L285 445.2L300 426.6L315 413.1L330 423.6L345 441.8L360 437.4L375 414.1L390 405.9L405 425.1L420 444.5L435 441.4L450 428.7L465 429.3L480 442.5L495 451.7L510 450.7L525 447.9L540 449.5L555 453.3L570 455.2L585 455.1L600 454.9V700H0Z" fill="#0B161A" stroke="#415A61" stroke-width="1.1"></path><path d="M0 490L0 490.0L15 490.0L30 490.0L45 489.9L60 489.5L75 489.2L90 489.3L105 489.4L120 488.0L135 484.5L150 482.4L165 484.6L180 485.9L195 477.1L210 461.6L225 457.8L240 471.1L255 476.4L270 452.6L285 422.9L300 427.8L315 459.9L330 469.4L345 440.6L360 417.6L375 435.2L390 468.1L405 475.5L420 460.2L435 454.4L450 467.9L465 482.7L480 485.3L495 481.8L510 482.0L525 485.9L540 488.9L555 489.3L570 489.0L585 489.2L600 489.7V700H0Z" fill="#0B161A" stroke="#415A61" stroke-width="1.1"></path><path d="M0 524L0 523.9L15 523.8L30 523.4L45 522.7L60 522.7L75 523.2L90 522.3L105 518.6L120 515.2L135 516.7L150 520.0L165 515.9L180 503.4L195 496.6L210 505.3L225 515.1L240 506.8L255 488.0L270 485.0L285 502.2L300 514.8L315 507.3L330 495.4L345 498.7L360 512.4L375 519.6L390 516.6L405 513.6L420 516.5L435 521.2L450 523.0L465 522.5L480 522.3L495 523.0L510 523.7L525 523.9L540 523.9L555 523.9L570 523.9L585 524.0L600 524.0V700H0Z" fill="#0B161A" stroke="#415A61" stroke-width="1.1"></path><path d="M0 558L0 556.7L15 554.9L30 554.1L45 555.4L60 555.1L75 548.0L90 538.1L105 537.4L120 546.6L135 545.6L150 521.9L165 499.1L180 508.2L195 535.1L210 533.6L225 498.4L240 478.5L255 503.1L270 536.7L285 535.9L300 513.0L315 509.0L330 530.4L345 548.9L360 548.8L375 542.5L390 544.2L405 551.6L420 556.2L435 556.3L450 555.6L465 556.2L480 557.3L495 557.8L510 557.8L525 557.8L540 557.9L555 558.0L570 558.0L585 558.0L600 558.0V700H0Z" fill="#0B161A" stroke="#415A61" stroke-width="1.1"></path><path d="M0 592L0 591.5L15 591.5L30 591.6L45 590.8L60 588.8L75 587.4L90 588.6L105 589.7L120 585.0L135 576.3L150 573.9L165 581.1L180 584.9L195 573.2L210 557.6L225 559.4L240 575.9L255 582.1L270 568.9L285 557.4L300 565.2L315 581.2L330 585.6L345 579.1L360 576.2L375 582.0L390 588.6L405 590.1L420 588.7L435 588.7L450 590.3L465 591.5L480 591.7L495 591.6L510 591.7L525 591.9L540 592.0L555 592.0L570 592.0L585 592.0L600 592.0V700H0Z" fill="#0B161A" stroke="#415A61" stroke-width="1.1"></path><path d="M0 626L0 626.0L15 625.9L30 625.6L45 625.2L60 625.1L75 625.4L90 624.7L105 621.6L120 618.3L135 619.2L150 622.0L165 617.1L180 601.8L195 591.8L210 601.1L225 613.3L240 599.0L255 565.7L270 556.4L285 584.5L300 607.0L315 588.5L330 557.5L345 561.3L360 594.5L375 612.9L390 602.3L405 590.5L420 598.6L435 615.1L450 621.8L465 619.1L480 617.6L495 620.7L510 624.3L525 625.4L540 625.1L555 625.1L570 625.5L585 625.9L600 626.0V700H0Z" fill="#0B161A" stroke="#415A61" stroke-width="1.1"></path><rect width="100%" height="100%" filter="url(#nd4-2)"></rect></svg></div>
-  </div>
-</section>
-<section class="articles" aria-label="AI Agent 開發 內文">
-  <div class="wrap">
-    <article class="post" id="p-01" data-rv="rise">
-      <div class="post-meta">
-        <span class="post-no">01</span>
-        <span class="post-author">Addy Osmani</span>
-        <span class="post-sub">@addyosmani · 文章 · 12.18 15:07 台北</span>
-      </div>
-      <div class="post-main">
-        <h3>Addy Osmani 發表了一篇 X 長文〈Testing for coding agents〉，談的是當程式大多由 AI Agent 撰寫時，測試應該怎麼設計。</h3>
-        <p class="point">他認為提升 Agent 表現最有效的方法，是讓 Agent 能自己檢查做出來的成果。</p>
-        <p class="bg"><b>背景</b>文章依序說明型別檢查與 linter（自動挑出程式碼問題的工具）、單元與整合測試、e2e（從頭到尾跑完整個使用流程的端對端測試）、property-based testing（用大量隨機輸入檢查程式是否一直符合規則的測試）以及 TLA+（用數學模型檢查系統行為的工具）各自扮演的角色。Addy 也提到，Claude Code 團隊約 90% 的程式碼由 Claude 撰寫；沒有驗證迴圈時只能同時跑一兩個 Agent，有了之後就能同時跑數十個。</p>
-        <a class="btn" href="https://x.com/addyosmani/status/2133821323004760171" target="_blank" rel="noopener noreferrer" aria-label="查看原貼文：Addy Osmani（另開 X）">查看原貼文</a>
-      </div>
-      <aside class="takeaway" aria-label="啟發">
-        <span class="th"><b>啟發</b><span class="script">takeaway</span></span>
-        <p>給 Agent 用的檢查最好能一個步驟就執行、結果明確是通過或失敗、失敗時說清楚原因、每次結果一致而且跑得夠快。其中 e2e 測試可以事先約定「不准改測試，只准讓測試通過」，很適合把大型改動整包交給 Agent；實務上可以先挑一條關鍵流程，做到一個指令就能跑完。</p>
-      </aside>
-    </article>
-    <article class="post" id="p-02" data-rv="rise">
-      <div class="post-meta">
-        <span class="post-no">02</span>
-        <span class="post-author">Armin Ronacher</span>
-        <span class="post-sub">@mitsuhiko · 原創 · 12.19 00:51 台北</span>
-      </div>
-      <div class="post-main">
-        <h3>Flask 框架的作者 Armin Ronacher 分享了 Anthropic 在 GitHub 上開源的新程式語言 Rattle。</h3>
-        <p class="point">他認為就算 Rattle 最後沒有發展下去，也很值得關注，因為 AI 帶來的新世界還有很多可以探索。</p>
-        <p class="bg"><b>背景</b>Rattle 是一門強調「程式是否正確，可以由機器來驗證」的語言，這也是它受到多位開發者關注的原因。</p>
-        <a class="btn" href="https://x.com/mitsuhiko/status/2133968399378383258" target="_blank" rel="noopener noreferrer" aria-label="查看原貼文：Armin Ronacher（另開 X）">查看原貼文</a>
-      </div>
-      <aside class="takeaway" aria-label="啟發">
-        <span class="th"><b>啟發</b><span class="script">takeaway</span></span>
-        <p>對工程師來說，可以先把它當成一個研究方向觀察：如果 Agent 寫出的程式能附上機器可檢查的正確性證明，程式碼審查的重點就可能從逐行看修改內容，轉為確認規格與證明是否真的符合需求。</p>
-      </aside>
-    </article>
-    <article class="post" id="p-03" data-rv="rise">
-      <div class="post-meta">
-        <span class="post-no">03</span>
-        <span class="post-author">Armin Ronacher</span>
-        <span class="post-sub">@mitsuhiko · 原創 · 12.19 01:07 台北</span>
-      </div>
-      <div class="post-main">
-        <h3>Armin Ronacher 談到 Rust 這個程式語言長期存在的編譯速度問題，以及這件事在 AI Agent 寫程式的時代為什麼變得更重要。</h3>
-        <p class="point">他說 Rust 編譯很慢、編譯的方式也不理想，是他從 Rust 1.0 發布以來最久的抱怨。</p>
-        <p class="bg"><b>背景</b>過去這個問題是人類開發者在忍受，但現在寫程式的常常是 Agent，而編譯時間又可以被量化，影響就變得明顯。原因是 Agent 會反覆進行「改程式、編譯、測試」，編譯每多花一點時間，就會乘上迭代的次數。</p>
-        <a class="btn" href="https://x.com/mitsuhiko/status/2133972316312731904" target="_blank" rel="noopener noreferrer" aria-label="查看原貼文：Armin Ronacher（另開 X）">查看原貼文</a>
-      </div>
-      <aside class="takeaway" aria-label="啟發">
-        <span class="th"><b>啟發</b><span class="script">takeaway</span></span>
-        <p>評估語言或工具鏈時，可以把單次建置所需的時間，當成 Agent 工作效率的一項成本來計算。</p>
-      </aside>
-    </article>
-    <article class="post" id="p-04" data-rv="rise">
-      <div class="post-meta">
-        <span class="post-no">04</span>
-        <span class="post-author">Thorsten Ball</span>
-        <span class="post-sub">@thorstenball · 引用 · 12.18 18:31 台北</span>
-      </div>
-      <div class="post-main">
-        <h3>Thorsten Ball 引用了一則成果：知名開發者 Marco Arment 讓多個 AI 模型搭配一台 Mac Studio，大幅改進了已經有 35 年歷史的 MP3 音訊編碼，並把成果命名為 FLAME。</h3>
-        <p class="bg"><b>背景</b>Thorsten 回應大家常問的「如果 AI 這麼厲害，好東西在哪？」，指出幾年前這種成果通常只會出自大公司，現在卻是「一個有才華的人、3 個模型、一台 Mac Studio」就能完成；Marco 也表示，FLAME 的品質高於他原本以為 MP3 能達到的水準，即使在 64–96 kbps 這種低位元率也一樣。</p>
-        <a class="btn" href="https://x.com/thorstenball/status/2133872662325637532" target="_blank" rel="noopener noreferrer" aria-label="查看原貼文：Thorsten Ball（另開 X）">查看原貼文</a>
-      </div>
-      <aside class="takeaway" aria-label="啟發">
-        <span class="th"><b>啟發</b><span class="script">takeaway</span></span>
-        <p>這代表領域專家加上多模型協作和本機算力，已經能做出過去需要研究團隊的優化成果，個人或小團隊可以把老舊但關鍵的元件，當成交給 Agent 優化的目標。</p>
-      </aside>
-    </article>
-    <article class="post" id="p-05" data-rv="rise">
-      <div class="post-meta">
-        <span class="post-no">05</span>
-        <span class="post-author">Dex Horthy</span>
-        <span class="post-sub">@dexhorthy · 引用 · 12.19 01:12 台北</span>
-      </div>
-      <div class="post-main">
-        <h3>Dex Horthy 用一個誇張的段子，吐槽開發者為了讓多個 AI Agent 跑起來而越做越複雜的過度工程：從裝一個小工具開始，一路蓋到自己架整套叢集排程系統，最後才發現離原本要解決的問題越來越遠。</h3>
-        <p class="bg"><b>背景</b>他用 token（AI 計算用量的單位）列出遞增的成本：安裝一個 skill（給 Agent 用的技能包）約 2k、呼叫 skill 約 5k、平行執行太多 Agent 把機器拖垮約 1m，自己架一群機器來排程 Agent、再接到 orchestrator（負責分派與協調工作的總控程式）則來到 1b。這則貼文引用的是 Factory 推出的多 Agent 自主研究系統「Autoresearch in Workstreams」，帶有自家產品宣傳的成分。</p>
-        <a class="btn" href="https://x.com/dexhorthy/status/2133973662667776124" target="_blank" rel="noopener noreferrer" aria-label="查看原貼文：Dex Horthy（另開 X）">查看原貼文</a>
-      </div>
-      <aside class="takeaway" aria-label="啟發">
-        <span class="th"><b>啟發</b><span class="script">takeaway</span></span>
-        <p>這個段子提醒的事情很實際：先確認瓶頸真的出在排程與平行度，再決定要不要自己建 orchestrator。</p>
-      </aside>
-    </article>
-    <article class="post" id="p-06" data-rv="rise">
-      <div class="post-meta">
-        <span class="post-no">06</span>
-        <span class="post-author">Dex Horthy</span>
-        <span class="post-sub">@dexhorthy · 引用 · 12.19 04:45 台北</span>
-      </div>
-      <div class="post-main">
-        <h3>Dex Horthy 談的是用 AI 自動處理軟體的安全漏洞。</h3>
-        <p class="point">他認為 AI 已經讓「把每一個 CVE（公開編號的已知安全漏洞）都自動分析、做出概念驗證、修補或緩解，並送出 PR（請求合併程式碼修改）」變得可行。</p>
-        <p class="bg"><b>背景</b>要做到這一點，前提是要有大規模的隔離環境、能持續運作的 orchestration（工作編排）、由事件觸發的工作階段，以及能在多家前沿模型之間切換的彈性。這則貼文引用 Factory 的漏洞修補工作流程公告，屬於產品宣傳，但列出的系統需求仍有參考價值。</p>
-        <a class="btn" href="https://x.com/dexhorthy/status/2134027169739481396" target="_blank" rel="noopener noreferrer" aria-label="查看原貼文：Dex Horthy（另開 X）">查看原貼文</a>
-      </div>
-      <aside class="takeaway" aria-label="啟發">
-        <span class="th"><b>啟發</b><span class="script">takeaway</span></span>
-        <p>自動處理安全漏洞的 Agent 應該跑在隔離環境裡，並保留人工審核 PR 的關卡，跨供應商的模型備援也最好事先設計好。</p>
-      </aside>
-    </article>
+    <div class="item-list" data-rv="rise">
+      <details class="item-card" id="p-01">
+        <summary class="ic-sum">
+          <span class="ic-head">
+            <span class="ic-no">01</span>
+            <span class="ic-who"><span class="ic-author">Addy Osmani</span><span class="ic-sub">@addyosmani · 文章 · 12.18 15:07 台北</span></span>
+          </span>
+          <span class="ic-point">Addy Osmani 發表了一篇 X 長文〈Testing for coding agents〉，談的是當程式大多由 AI Agent 撰寫時，測試應該怎麼設計。他認為提升 Agent 表現最有效的方法，是讓 Agent 能自己檢查做出來的成果。</span>
+          <span class="ic-more"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </summary>
+        <div class="ic-body">
+        <div class="ic-bg"><span class="ic-lbl">背景</span><p>文章依序說明型別檢查與 linter（自動挑出程式碼問題的工具）、單元與整合測試、e2e（從頭到尾跑完整個使用流程的端對端測試）、property-based testing（用大量隨機輸入檢查程式是否一直符合規則的測試）以及 TLA+（用數學模型檢查系統行為的工具）各自扮演的角色。Addy 也提到，Claude Code 團隊約 90% 的程式碼由 Claude 撰寫；沒有驗證迴圈時只能同時跑一兩個 Agent，有了之後就能同時跑數十個。</p></div>
+        <aside class="takeaway ic-take" aria-label="啟發">
+          <span class="th"><b>啟發</b><span class="script">takeaway</span></span>
+          <p>給 Agent 用的檢查最好能一個步驟就執行、結果明確是通過或失敗、失敗時說清楚原因、每次結果一致而且跑得夠快。其中 e2e 測試可以事先約定「不准改測試，只准讓測試通過」，很適合把大型改動整包交給 Agent；實務上可以先挑一條關鍵流程，做到一個指令就能跑完。</p>
+        </aside>
+          <a class="btn ic-link" href="https://x.com/addyosmani/status/2133821323004760171" target="_blank" rel="noopener noreferrer" aria-label="查看原貼文：Addy Osmani（另開 X）">查看原貼文</a>
+        </div>
+      </details>
+      <details class="item-card" id="p-02">
+        <summary class="ic-sum">
+          <span class="ic-head">
+            <span class="ic-no">02</span>
+            <span class="ic-who"><span class="ic-author">Armin Ronacher</span><span class="ic-sub">@mitsuhiko · 原創 · 12.19 00:51 台北</span></span>
+          </span>
+          <span class="ic-point">Flask 框架的作者 Armin Ronacher 分享了 Anthropic 在 GitHub 上開源的新程式語言 Rattle。他認為就算 Rattle 最後沒有發展下去，也很值得關注，因為 AI 帶來的新世界還有很多可以探索。</span>
+          <span class="ic-more"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </summary>
+        <div class="ic-body">
+        <div class="ic-bg"><span class="ic-lbl">背景</span><p>Rattle 是一門強調「程式是否正確，可以由機器來驗證」的語言，這也是它受到多位開發者關注的原因。</p></div>
+        <aside class="takeaway ic-take" aria-label="啟發">
+          <span class="th"><b>啟發</b><span class="script">takeaway</span></span>
+          <p>對工程師來說，可以先把它當成一個研究方向觀察：如果 Agent 寫出的程式能附上機器可檢查的正確性證明，程式碼審查的重點就可能從逐行看修改內容，轉為確認規格與證明是否真的符合需求。</p>
+        </aside>
+          <a class="btn ic-link" href="https://x.com/mitsuhiko/status/2133968399378383258" target="_blank" rel="noopener noreferrer" aria-label="查看原貼文：Armin Ronacher（另開 X）">查看原貼文</a>
+        </div>
+      </details>
+      <details class="item-card" id="p-03">
+        <summary class="ic-sum">
+          <span class="ic-head">
+            <span class="ic-no">03</span>
+            <span class="ic-who"><span class="ic-author">Armin Ronacher</span><span class="ic-sub">@mitsuhiko · 原創 · 12.19 01:07 台北</span></span>
+          </span>
+          <span class="ic-point">Armin Ronacher 談到 Rust 這個程式語言長期存在的編譯速度問題，以及這件事在 AI Agent 寫程式的時代為什麼變得更重要。他說 Rust 編譯很慢、編譯的方式也不理想，是他從 Rust 1.0 發布以來最久的抱怨。</span>
+          <span class="ic-more"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </summary>
+        <div class="ic-body">
+        <div class="ic-bg"><span class="ic-lbl">背景</span><p>過去這個問題是人類開發者在忍受，但現在寫程式的常常是 Agent，而編譯時間又可以被量化，影響就變得明顯。原因是 Agent 會反覆進行「改程式、編譯、測試」，編譯每多花一點時間，就會乘上迭代的次數。</p></div>
+        <aside class="takeaway ic-take" aria-label="啟發">
+          <span class="th"><b>啟發</b><span class="script">takeaway</span></span>
+          <p>評估語言或工具鏈時，可以把單次建置所需的時間，當成 Agent 工作效率的一項成本來計算。</p>
+        </aside>
+          <a class="btn ic-link" href="https://x.com/mitsuhiko/status/2133972316312731904" target="_blank" rel="noopener noreferrer" aria-label="查看原貼文：Armin Ronacher（另開 X）">查看原貼文</a>
+        </div>
+      </details>
+      <details class="item-card" id="p-04">
+        <summary class="ic-sum">
+          <span class="ic-head">
+            <span class="ic-no">04</span>
+            <span class="ic-who"><span class="ic-author">Thorsten Ball</span><span class="ic-sub">@thorstenball · 引用 · 12.18 18:31 台北</span></span>
+          </span>
+          <span class="ic-point">Thorsten Ball 引用了一則成果：知名開發者 Marco Arment 讓多個 AI 模型搭配一台 Mac Studio，大幅改進了已經有 35 年歷史的 MP3 音訊編碼，並把成果命名為 FLAME。</span>
+          <span class="ic-more"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </summary>
+        <div class="ic-body">
+        <div class="ic-bg"><span class="ic-lbl">背景</span><p>Thorsten 回應大家常問的「如果 AI 這麼厲害，好東西在哪？」，指出幾年前這種成果通常只會出自大公司，現在卻是「一個有才華的人、3 個模型、一台 Mac Studio」就能完成；Marco 也表示，FLAME 的品質高於他原本以為 MP3 能達到的水準，即使在 64–96 kbps 這種低位元率也一樣。</p></div>
+        <aside class="takeaway ic-take" aria-label="啟發">
+          <span class="th"><b>啟發</b><span class="script">takeaway</span></span>
+          <p>這代表領域專家加上多模型協作和本機算力，已經能做出過去需要研究團隊的優化成果，個人或小團隊可以把老舊但關鍵的元件，當成交給 Agent 優化的目標。</p>
+        </aside>
+          <a class="btn ic-link" href="https://x.com/thorstenball/status/2133872662325637532" target="_blank" rel="noopener noreferrer" aria-label="查看原貼文：Thorsten Ball（另開 X）">查看原貼文</a>
+        </div>
+      </details>
+      <details class="item-card" id="p-05">
+        <summary class="ic-sum">
+          <span class="ic-head">
+            <span class="ic-no">05</span>
+            <span class="ic-who"><span class="ic-author">Dex Horthy</span><span class="ic-sub">@dexhorthy · 引用 · 12.19 01:12 台北</span></span>
+          </span>
+          <span class="ic-point">Dex Horthy 用一個誇張的段子，吐槽開發者為了讓多個 AI Agent 跑起來而越做越複雜的過度工程：從裝一個小工具開始，一路蓋到自己架整套叢集排程系統，最後才發現離原本要解決的問題越來越遠。</span>
+          <span class="ic-more"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </summary>
+        <div class="ic-body">
+        <div class="ic-bg"><span class="ic-lbl">背景</span><p>他用 token（AI 計算用量的單位）列出遞增的成本：安裝一個 skill（給 Agent 用的技能包）約 2k、呼叫 skill 約 5k、平行執行太多 Agent 把機器拖垮約 1m，自己架一群機器來排程 Agent、再接到 orchestrator（負責分派與協調工作的總控程式）則來到 1b。這則貼文引用的是 Factory 推出的多 Agent 自主研究系統「Autoresearch in Workstreams」，帶有自家產品宣傳的成分。</p></div>
+        <aside class="takeaway ic-take" aria-label="啟發">
+          <span class="th"><b>啟發</b><span class="script">takeaway</span></span>
+          <p>這個段子提醒的事情很實際：先確認瓶頸真的出在排程與平行度，再決定要不要自己建 orchestrator。</p>
+        </aside>
+          <a class="btn ic-link" href="https://x.com/dexhorthy/status/2133973662667776124" target="_blank" rel="noopener noreferrer" aria-label="查看原貼文：Dex Horthy（另開 X）">查看原貼文</a>
+        </div>
+      </details>
+      <details class="item-card" id="p-06">
+        <summary class="ic-sum">
+          <span class="ic-head">
+            <span class="ic-no">06</span>
+            <span class="ic-who"><span class="ic-author">Dex Horthy</span><span class="ic-sub">@dexhorthy · 引用 · 12.19 04:45 台北</span></span>
+          </span>
+          <span class="ic-point">Dex Horthy 談的是用 AI 自動處理軟體的安全漏洞。他認為 AI 已經讓「把每一個 CVE（公開編號的已知安全漏洞）都自動分析、做出概念驗證、修補或緩解，並送出 PR（請求合併程式碼修改）」變得可行。</span>
+          <span class="ic-more"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </summary>
+        <div class="ic-body">
+        <div class="ic-bg"><span class="ic-lbl">背景</span><p>要做到這一點，前提是要有大規模的隔離環境、能持續運作的 orchestration（工作編排）、由事件觸發的工作階段，以及能在多家前沿模型之間切換的彈性。這則貼文引用 Factory 的漏洞修補工作流程公告，屬於產品宣傳，但列出的系統需求仍有參考價值。</p></div>
+        <aside class="takeaway ic-take" aria-label="啟發">
+          <span class="th"><b>啟發</b><span class="script">takeaway</span></span>
+          <p>自動處理安全漏洞的 Agent 應該跑在隔離環境裡，並保留人工審核 PR 的關卡，跨供應商的模型備援也最好事先設計好。</p>
+        </aside>
+          <a class="btn ic-link" href="https://x.com/dexhorthy/status/2134027169739481396" target="_blank" rel="noopener noreferrer" aria-label="查看原貼文：Dex Horthy（另開 X）">查看原貼文</a>
+        </div>
+      </details>
+    </div>
   </div>
 </section>
 
-<section class="sec sec-alt" id="topic-02" aria-labelledby="topic-02-title">
-  <div class="wrap chapter">
-    <div class="chapter-copy">
+<section class="sec sec-alt chapter-sec" id="topic-02" aria-labelledby="topic-02-title">
+  <div class="wrap">
+    <div class="chapter-head">
       <div class="kicker">
         <span class="script" data-rv="write">chapter two</span>
         <h2 class="h2" id="topic-02-title" data-rv="rise">LLM 新模型技術研究</h2>
       </div>
-      <span class="chapter-count">本章 2 則</span>
-      <nav class="toc" aria-label="本章目錄">
-      <a class="mrow" href="#p-07">
-        <span class="row"><span class="who">Demis Hassabis</span><span class="leader" data-rv="grow" aria-hidden="true"></span><span class="when">12.19 00:45</span></span>
-        <span class="what">他說 Helium 具備同級最佳的智能，速度快而且省 Token，適合大量呼叫、平行執行的子 Agent、寫程式和日常任務，並在當天於 Gemini App、Antigravity 等產品推出。</span>
-      </a>
-      <a class="mrow" href="#p-08">
-        <span class="row"><span class="who">Demis Hassabis</span><span class="leader" data-rv="grow" aria-hidden="true"></span><span class="when">12.19 02:49</span></span>
-        <span class="what">評測顯示，Helium 在最高思考強度（xhigh）下，於 Intelligence Index 這項綜合智能評分得到 55 分，與 Claude Opus 5.5 持平，但每個任務的成本約只有 Opus 的 32%。</span>
-      </a>
-      </nav>
-      <p class="quote" data-rv="rise">「他說 Helium 具備同級最佳的智能，速度快而且省 Token，適合大量呼叫、平行執行的子 Agent、寫程式和日常任務，並在當天於 Gemini App、Antigravity 等產品推出。」<cite>— 取自本章第一則，Demis Hassabis</cite></p>
-      <a class="btn" href="#p-07">往下讀</a>
+      <div class="chapter-bar">
+        <span class="chapter-count">本章 2 則</span>
+        <span class="leader" data-rv="grow" aria-hidden="true"></span>
+        <button type="button" class="ch-toggle" data-ch-toggle aria-expanded="false">全部展開</button>
+      </div>
     </div>
-    <div class="art zoom" data-rv="fade" aria-hidden="true"><svg viewBox="0 0 600 700" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" aria-hidden="true"><defs><filter id="nd4-2"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"></feTurbulence><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.08 0"></feColorMatrix></filter><linearGradient id="kd4-2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A1418"></stop><stop offset="0.7" stop-color="#12262C"></stop><stop offset="1" stop-color="#3B3A2E"></stop></linearGradient><filter id="bd4-2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"></feGaussianBlur></filter></defs><rect width="600" height="700" fill="#0B161A"></rect><path d="M0 150L0 150.0L15 149.9L30 149.8L45 149.9L60 149.8L75 149.3L90 148.4L105 148.1L120 148.7L135 148.5L150 145.1L165 140.4L180 140.4L195 144.8L210 144.2L225 133.4L240 123.5L255 128.2L270 140.1L285 139.3L300 124.3L315 116.6L330 127.5L345 141.4L360 140.9L375 131.9L390 130.7L405 139.4L420 146.6L435 146.5L450 144.2L465 144.9L480 147.7L495 149.4L510 149.4L525 149.1L540 149.4L555 149.8L570 149.9L585 149.9L600 149.9V700H0Z" fill="#0B161A" stroke="#415A61" stroke-width="1.1"></path><path d="M0 184L0 184.0L15 184.0L30 184.0L45 184.0L60 183.8L75 183.7L90 183.7L105 183.7L120 183.1L135 181.4L150 180.1L165 181.0L180 181.7L195 176.5L210 166.2L225 162.2L240 170.1L255 174.1L270 155.6L285 128.8L300 128.6L315 155.1L330 164.4L345 134.7L360 105.8L375 119.8L390 156.4L405 166.0L420 145.0L435 133.4L450 150.1L465 171.9L480 176.4L495 169.9L510 169.1L525 175.8L540 181.6L555 182.5L570 181.7L585 182.0L600 183.1V700H0Z" fill="#0B161A" stroke="#415A61" stroke-width="1.1"></path><path d="M0 218L0 218.0L15 218.0L30 218.0L45 218.0L60 218.0L75 218.0L90 217.9L105 217.7L120 217.4L135 217.3L150 217.6L165 217.0L180 214.7L195 212.4L210 213.2L225 215.2L240 211.8L255 201.5L270 195.4L285 202.1L300 209.9L315 200.8L330 180.7L345 176.3L360 193.9L375 207.0L390 196.3L405 179.5L420 182.8L435 201.4L450 211.1L465 205.5L480 199.9L495 204.4L510 212.8L525 216.0L540 214.7L555 214.1L570 215.6L585 217.2L600 217.7V700H0Z" fill="#0B161A" stroke="#415A61" stroke-width="1.1"></path><path d="M0 252L0 252.0L15 251.9L30 251.9L45 251.9L60 251.9L75 251.4L90 250.6L105 250.2L120 250.7L135 250.4L150 246.4L165 240.4L180 239.7L195 244.9L210 243.4L225 226.0L240 208.3L255 214.0L270 233.8L285 230.4L300 197.1L315 176.7L330 198.5L345 230.4L360 227.0L375 199.2L390 192.8L405 217.6L420 240.2L435 238.7L450 228.8L465 230.7L480 241.9L495 249.0L510 248.8L525 247.4L540 248.5L555 250.7L570 251.7L585 251.6L600 251.6V700H0Z" fill="#0B161A" stroke="#415A61" stroke-width="1.1"></path><path d="M0 286L0 285.6L15 285.7L30 285.7L45 285.1L60 283.5L75 282.2L90 283.0L105 283.9L120 279.6L135 270.6L150 266.8L165 273.7L180 278.0L195 264.3L210 243.2L225 242.4L240 263.0L255 272.0L270 252.3L285 231.6L300 240.8L315 266.4L330 274.6L345 262.1L360 254.5L375 264.6L390 278.4L405 281.7L420 278.3L435 277.7L450 281.4L465 284.6L480 285.3L495 284.9L510 285.0L525 285.5L540 285.9L555 285.9L570 285.9L585 285.9L600 286.0V700H0Z" fill="#0B161A" stroke="#415A61" stroke-width="1.1"></path><path d="M0 320L0 319.5L15 319.0L30 316.6L45 313.7L60 313.9L75 316.5L90 313.4L105 300.8L120 290.6L135 296.8L150 308.5L165 299.0L180 269.7L195 257.2L210 279.5L225 302.4L240 289.6L255 260.0L270 258.7L285 287.7L300 307.6L315 299.8L330 287.3L345 292.7L360 308.2L375 315.9L390 313.9L405 311.9L420 314.5L435 318.0L450 319.4L465 319.1L480 319.1L495 319.5L510 319.9L525 320.0L540 319.9L555 320.0L570 320.0L585 320.0L600 320.0V700H0Z" fill="#0B161A" stroke="#415A61" stroke-width="1.1"></path><path d="M0 354L0 353.4L15 352.4L30 351.9L45 352.5L60 352.4L75 348.2L90 341.8L105 340.8L120 346.4L135 345.9L150 329.5L165 312.0L180 316.8L195 336.2L210 335.4L225 306.8L240 288.0L255 306.2L270 334.8L285 334.4L300 312.5L315 306.6L330 326.0L345 344.5L360 344.6L375 337.4L390 338.5L405 346.5L420 351.8L435 351.9L450 351.0L465 351.7L480 353.1L495 353.8L510 353.8L525 353.7L540 353.8L555 353.9L570 354.0L585 354.0L600 354.0V700H0Z" fill="#0B161A" stroke="#C2A36B" stroke-width="1.7"></path><path d="M0 388L0 387.9L15 387.9L30 387.9L45 387.7L60 387.0L75 386.4L90 386.6L105 387.0L120 384.6L135 379.3L150 376.5L165 380.2L180 382.5L195 371.8L210 354.2L225 351.5L240 367.6L255 374.5L270 352.9L285 328.1L300 335.1L315 363.7L330 372.6L345 353.2L360 339.5L375 353.0L390 374.7L405 379.9L420 372.3L435 370.1L450 377.4L465 384.7L480 386.0L495 384.8L510 385.0L525 386.5L540 387.6L555 387.8L570 387.7L585 387.8L600 387.9V700H0Z" fill="#0B161A" stroke="#415A61" stroke-width="1.1"></path><path d="M0 422L0 422.0L15 422.0L30 422.0L45 421.9L60 421.9L75 421.9L90 421.8L105 421.2L120 420.5L135 420.4L150 421.0L165 419.6L180 414.6L195 410.1L210 412.1L225 416.4L240 409.3L255 389.7L270 379.7L285 393.4L300 407.6L315 391.2L330 358.1L345 353.5L360 384.1L375 404.8L390 388.0L405 364.2L420 371.3L435 399.1L450 412.5L465 404.9L480 398.2L495 404.9L510 415.7L525 419.5L540 418.1L555 417.5L570 419.4L585 421.2L600 421.7V700H0Z" fill="#0B161A" stroke="#415A61" stroke-width="1.1"></path><path d="M0 456L0 456.0L15 456.0L30 456.0L45 456.0L60 456.0L75 455.9L90 455.8L105 455.7L120 455.8L135 455.6L150 454.6L165 453.0L180 452.6L195 453.9L210 453.1L225 446.6L240 439.2L255 440.5L270 448.0L285 445.2L300 426.6L315 413.1L330 423.6L345 441.8L360 437.4L375 414.1L390 405.9L405 425.1L420 444.5L435 441.4L450 428.7L465 429.3L480 442.5L495 451.7L510 450.7L525 447.9L540 449.5L555 453.3L570 455.2L585 455.1L600 454.9V700H0Z" fill="#0B161A" stroke="#415A61" stroke-width="1.1"></path><path d="M0 490L0 490.0L15 490.0L30 490.0L45 489.9L60 489.5L75 489.2L90 489.3L105 489.4L120 488.0L135 484.5L150 482.4L165 484.6L180 485.9L195 477.1L210 461.6L225 457.8L240 471.1L255 476.4L270 452.6L285 422.9L300 427.8L315 459.9L330 469.4L345 440.6L360 417.6L375 435.2L390 468.1L405 475.5L420 460.2L435 454.4L450 467.9L465 482.7L480 485.3L495 481.8L510 482.0L525 485.9L540 488.9L555 489.3L570 489.0L585 489.2L600 489.7V700H0Z" fill="#0B161A" stroke="#415A61" stroke-width="1.1"></path><path d="M0 524L0 523.9L15 523.8L30 523.4L45 522.7L60 522.7L75 523.2L90 522.3L105 518.6L120 515.2L135 516.7L150 520.0L165 515.9L180 503.4L195 496.6L210 505.3L225 515.1L240 506.8L255 488.0L270 485.0L285 502.2L300 514.8L315 507.3L330 495.4L345 498.7L360 512.4L375 519.6L390 516.6L405 513.6L420 516.5L435 521.2L450 523.0L465 522.5L480 522.3L495 523.0L510 523.7L525 523.9L540 523.9L555 523.9L570 523.9L585 524.0L600 524.0V700H0Z" fill="#0B161A" stroke="#415A61" stroke-width="1.1"></path><path d="M0 558L0 556.7L15 554.9L30 554.1L45 555.4L60 555.1L75 548.0L90 538.1L105 537.4L120 546.6L135 545.6L150 521.9L165 499.1L180 508.2L195 535.1L210 533.6L225 498.4L240 478.5L255 503.1L270 536.7L285 535.9L300 513.0L315 509.0L330 530.4L345 548.9L360 548.8L375 542.5L390 544.2L405 551.6L420 556.2L435 556.3L450 555.6L465 556.2L480 557.3L495 557.8L510 557.8L525 557.8L540 557.9L555 558.0L570 558.0L585 558.0L600 558.0V700H0Z" fill="#0B161A" stroke="#415A61" stroke-width="1.1"></path><path d="M0 592L0 591.5L15 591.5L30 591.6L45 590.8L60 588.8L75 587.4L90 588.6L105 589.7L120 585.0L135 576.3L150 573.9L165 581.1L180 584.9L195 573.2L210 557.6L225 559.4L240 575.9L255 582.1L270 568.9L285 557.4L300 565.2L315 581.2L330 585.6L345 579.1L360 576.2L375 582.0L390 588.6L405 590.1L420 588.7L435 588.7L450 590.3L465 591.5L480 591.7L495 591.6L510 591.7L525 591.9L540 592.0L555 592.0L570 592.0L585 592.0L600 592.0V700H0Z" fill="#0B161A" stroke="#415A61" stroke-width="1.1"></path><path d="M0 626L0 626.0L15 625.9L30 625.6L45 625.2L60 625.1L75 625.4L90 624.7L105 621.6L120 618.3L135 619.2L150 622.0L165 617.1L180 601.8L195 591.8L210 601.1L225 613.3L240 599.0L255 565.7L270 556.4L285 584.5L300 607.0L315 588.5L330 557.5L345 561.3L360 594.5L375 612.9L390 602.3L405 590.5L420 598.6L435 615.1L450 621.8L465 619.1L480 617.6L495 620.7L510 624.3L525 625.4L540 625.1L555 625.1L570 625.5L585 625.9L600 626.0V700H0Z" fill="#0B161A" stroke="#415A61" stroke-width="1.1"></path><rect width="100%" height="100%" filter="url(#nd4-2)"></rect></svg></div>
-  </div>
-</section>
-<section class="articles" aria-label="LLM 新模型技術研究 內文">
-  <div class="wrap">
-    <article class="post" id="p-07" data-rv="rise">
-      <div class="post-meta">
-        <span class="post-no">07</span>
-        <span class="post-author">Demis Hassabis</span>
-        <span class="post-sub">@demishassabis · 引用 · 12.19 00:45 台北</span>
-      </div>
-      <div class="post-main">
-        <h3>Google DeepMind 負責人 Demis Hassabis 介紹 Google 新發布的模型 Gemini Helium。</h3>
-        <p class="point">他說 Helium 具備同級最佳的智能，速度快而且省 Token，適合大量呼叫、平行執行的子 Agent、寫程式和日常任務，並在當天於 Gemini App、Antigravity 等產品推出。</p>
-        <p class="bg"><b>背景</b>這裡的子 Agent，是指由主 Agent 分派出去、各自處理一部分工作的小 Agent；官方對 Helium 的定位就是平行執行的子 Agent。</p>
-        <a class="btn" href="https://x.com/demishassabis/status/2133966950648643796" target="_blank" rel="noopener noreferrer" aria-label="查看原貼文：Demis Hassabis（另開 X）">查看原貼文</a>
-      </div>
-      <aside class="takeaway" aria-label="啟發">
-        <span class="th"><b>啟發</b><span class="script">takeaway</span></span>
-        <p>因此可以考慮讓 Helium 擔任多 Agent 架構中負責執行的那一層，規劃工作再交給更大的模型。</p>
-      </aside>
-    </article>
-    <article class="post" id="p-08" data-rv="rise">
-      <div class="post-meta">
-        <span class="post-no">08</span>
-        <span class="post-author">Demis Hassabis</span>
-        <span class="post-sub">@demishassabis · 引用 · 12.19 02:49 台北</span>
-      </div>
-      <div class="post-main">
-        <h3>Demis Hassabis 轉述第三方評測機構 Artificial Analysis 對 Gemini Helium 的評測結果，並簡短地說「It&#x27;s a good model...」。</h3>
-        <p class="point">評測顯示，Helium 在最高思考強度（xhigh）下，於 Intelligence Index 這項綜合智能評分得到 55 分，與 Claude Opus 5.5 持平，但每個任務的成本約只有 Opus 的 32%。</p>
-        <p class="bg"><b>背景</b>同一份評測也指出退步之處：在 AA-Omniscience 這項測驗中，幻覺率（模型一本正經給出錯誤答案的比例）從上一代 Hydrogen 的 8% 上升到 18%（xhigh），而且思考強度越低幻覺率越高，最低的 minimal 檔甚至達到 59%。</p>
-        <a class="btn" href="https://x.com/demishassabis/status/2133998167653818577" target="_blank" rel="noopener noreferrer" aria-label="查看原貼文：Demis Hassabis（另開 X）">查看原貼文</a>
-      </div>
-      <aside class="takeaway" aria-label="啟發">
-        <span class="th"><b>啟發</b><span class="script">takeaway</span></span>
-        <p>便宜又聰明不代表可靠，如果用 Helium 的 minimal 或 low 檔處理路由或分類以外的任務，輸出最好搭配檢索或驗證步驟，避免錯誤被放大。</p>
-      </aside>
-    </article>
+    <div class="item-list" data-rv="rise">
+      <details class="item-card" id="p-07">
+        <summary class="ic-sum">
+          <span class="ic-head">
+            <span class="ic-no">07</span>
+            <span class="ic-who"><span class="ic-author">Demis Hassabis</span><span class="ic-sub">@demishassabis · 引用 · 12.19 00:45 台北</span></span>
+          </span>
+          <span class="ic-point">Google DeepMind 負責人 Demis Hassabis 介紹 Google 新發布的模型 Gemini Helium。他說 Helium 具備同級最佳的智能，速度快而且省 Token，適合大量呼叫、平行執行的子 Agent、寫程式和日常任務，並在當天於 Gemini App、Antigravity 等產品推出。</span>
+          <span class="ic-more"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </summary>
+        <div class="ic-body">
+        <div class="ic-bg"><span class="ic-lbl">背景</span><p>這裡的子 Agent，是指由主 Agent 分派出去、各自處理一部分工作的小 Agent；官方對 Helium 的定位就是平行執行的子 Agent。</p></div>
+        <aside class="takeaway ic-take" aria-label="啟發">
+          <span class="th"><b>啟發</b><span class="script">takeaway</span></span>
+          <p>因此可以考慮讓 Helium 擔任多 Agent 架構中負責執行的那一層，規劃工作再交給更大的模型。</p>
+        </aside>
+          <a class="btn ic-link" href="https://x.com/demishassabis/status/2133966950648643796" target="_blank" rel="noopener noreferrer" aria-label="查看原貼文：Demis Hassabis（另開 X）">查看原貼文</a>
+        </div>
+      </details>
+      <details class="item-card" id="p-08">
+        <summary class="ic-sum">
+          <span class="ic-head">
+            <span class="ic-no">08</span>
+            <span class="ic-who"><span class="ic-author">Demis Hassabis</span><span class="ic-sub">@demishassabis · 引用 · 12.19 02:49 台北</span></span>
+          </span>
+          <span class="ic-point">Demis Hassabis 轉述第三方評測機構 Artificial Analysis 對 Gemini Helium 的評測結果，並簡短地說「It&#x27;s a good model...」。評測顯示，Helium 在最高思考強度（xhigh）下，於 Intelligence Index 這項綜合智能評分得到 55 分，與 Claude Opus 5.5 持平，但每個任務的成本約只有 Opus 的 32%。</span>
+          <span class="ic-more"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </summary>
+        <div class="ic-body">
+        <div class="ic-bg"><span class="ic-lbl">背景</span><p>同一份評測也指出退步之處：在 AA-Omniscience 這項測驗中，幻覺率（模型一本正經給出錯誤答案的比例）從上一代 Hydrogen 的 8% 上升到 18%（xhigh），而且思考強度越低幻覺率越高，最低的 minimal 檔甚至達到 59%。</p></div>
+        <aside class="takeaway ic-take" aria-label="啟發">
+          <span class="th"><b>啟發</b><span class="script">takeaway</span></span>
+          <p>便宜又聰明不代表可靠，如果用 Helium 的 minimal 或 low 檔處理路由或分類以外的任務，輸出最好搭配檢索或驗證步驟，避免錯誤被放大。</p>
+        </aside>
+          <a class="btn ic-link" href="https://x.com/demishassabis/status/2133998167653818577" target="_blank" rel="noopener noreferrer" aria-label="查看原貼文：Demis Hassabis（另開 X）">查看原貼文</a>
+        </div>
+      </details>
+    </div>
   </div>
 </section>
 
-<section class="sec sec-alt" id="topic-03" aria-labelledby="topic-03-title">
-  <div class="wrap chapter">
-    <div class="chapter-copy">
+<section class="sec sec-alt chapter-sec" id="topic-03" aria-labelledby="topic-03-title">
+  <div class="wrap">
+    <div class="chapter-head">
       <div class="kicker">
         <span class="script" data-rv="write">chapter three</span>
         <h2 class="h2" id="topic-03-title" data-rv="rise">各大模型商新產品發布</h2>
       </div>
-      <span class="chapter-count">本章 7 則</span>
-      <nav class="toc" aria-label="本章目錄">
-      <a class="mrow" href="#p-09">
-        <span class="row"><span class="who">OpenAI</span><span class="leader" data-rv="grow" aria-hidden="true"></span><span class="when">12.19 00:21</span></span>
-        <span class="what">這次加入了即時視訊、螢幕分享、更好的推理與指令遵循能力，以及 15 個新聲音。</span>
-      </a>
-      <a class="mrow" href="#p-10">
-        <span class="row"><span class="who">OpenAI</span><span class="leader" data-rv="grow" aria-hidden="true"></span><span class="when">12.19 04:01</span></span>
-        <span class="what">OpenAI 分享了一份內部研究的初步發現，主題是研究人員如何監督由 AI 協助進行的研究。</span>
-      </a>
-      <a class="mrow" href="#p-11">
-        <span class="row"><span class="who">OpenAI</span><span class="leader" data-rv="grow" aria-hidden="true"></span><span class="when">12.19 06:30</span></span>
-        <span class="what">模型在訓練資料沒有涵蓋的 Etched 客製晶片架構上，於 28 小時內把它優化到估計效能上限的 97%。</span>
-      </a>
-      <a class="mrow" href="#p-12">
-        <span class="row"><span class="who">Anthropic</span><span class="leader" data-rv="grow" aria-hidden="true"></span><span class="when">12.19 01:59</span></span>
-        <span class="what">Anthropic 更新了一個名為 FlashProve 的研究原型，用來做「可證明推論」，也就是讓使用者能驗證模型供應商實際執行的，確實是它所宣稱的那個模型。</span>
-      </a>
-      <a class="mrow" href="#p-13">
-        <span class="row"><span class="who">Google DeepMind</span><span class="leader" data-rv="grow" aria-hidden="true"></span><span class="when">12.19 00:33</span></span>
-        <span class="what">Google DeepMind 正式發布新模型 Gemini Helium，主打速度快、效率高，並在寫程式、推理和複雜工作流程上提供同級最佳的智能。</span>
-      </a>
-      <a class="mrow" href="#p-14">
-        <span class="row"><span class="who">Google DeepMind</span><span class="leader" data-rv="grow" aria-hidden="true"></span><span class="when">12.19 05:59</span></span>
-        <span class="what">在 Google 的 AI 程式開發工具 Antigravity 中，25 個 Gemini Helium 子 Agent 實際遊玩一個遊戲並回報發現的 bug，再交給 Gemini Neon 修正。</span>
-      </a>
-      <a class="mrow" href="#p-15">
-        <span class="row"><span class="who">AI at Meta</span><span class="leader" data-rv="grow" aria-hidden="true"></span><span class="when">12.19 05:16</span></span>
-        <span class="what">Meta 主打它具備同級最佳的 Agent 與寫程式能力。</span>
-      </a>
-      </nav>
-      <p class="quote" data-rv="rise">「這次加入了即時視訊、螢幕分享、更好的推理與指令遵循能力，以及 15 個新聲音。」<cite>— 取自本章第一則，OpenAI</cite></p>
-      <a class="btn" href="#p-09">往下讀</a>
+      <div class="chapter-bar">
+        <span class="chapter-count">本章 7 則</span>
+        <span class="leader" data-rv="grow" aria-hidden="true"></span>
+        <button type="button" class="ch-toggle" data-ch-toggle aria-expanded="false">全部展開</button>
+      </div>
     </div>
-    <div class="art zoom" data-rv="fade" aria-hidden="true"><svg viewBox="0 0 600 700" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" aria-hidden="true"><defs><filter id="nd4-2"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"></feTurbulence><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.08 0"></feColorMatrix></filter><linearGradient id="kd4-2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A1418"></stop><stop offset="0.7" stop-color="#12262C"></stop><stop offset="1" stop-color="#3B3A2E"></stop></linearGradient><filter id="bd4-2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"></feGaussianBlur></filter></defs><rect width="600" height="700" fill="#0B161A"></rect><path d="M0 150L0 150.0L15 149.9L30 149.8L45 149.9L60 149.8L75 149.3L90 148.4L105 148.1L120 148.7L135 148.5L150 145.1L165 140.4L180 140.4L195 144.8L210 144.2L225 133.4L240 123.5L255 128.2L270 140.1L285 139.3L300 124.3L315 116.6L330 127.5L345 141.4L360 140.9L375 131.9L390 130.7L405 139.4L420 146.6L435 146.5L450 144.2L465 144.9L480 147.7L495 149.4L510 149.4L525 149.1L540 149.4L555 149.8L570 149.9L585 149.9L600 149.9V700H0Z" fill="#0B161A" stroke="#415A61" stroke-width="1.1"></path><path d="M0 184L0 184.0L15 184.0L30 184.0L45 184.0L60 183.8L75 183.7L90 183.7L105 183.7L120 183.1L135 181.4L150 180.1L165 181.0L180 181.7L195 176.5L210 166.2L225 162.2L240 170.1L255 174.1L270 155.6L285 128.8L300 128.6L315 155.1L330 164.4L345 134.7L360 105.8L375 119.8L390 156.4L405 166.0L420 145.0L435 133.4L450 150.1L465 171.9L480 176.4L495 169.9L510 169.1L525 175.8L540 181.6L555 182.5L570 181.7L585 182.0L600 183.1V700H0Z" fill="#0B161A" stroke="#415A61" stroke-width="1.1"></path><path d="M0 218L0 218.0L15 218.0L30 218.0L45 218.0L60 218.0L75 218.0L90 217.9L105 217.7L120 217.4L135 217.3L150 217.6L165 217.0L180 214.7L195 212.4L210 213.2L225 215.2L240 211.8L255 201.5L270 195.4L285 202.1L300 209.9L315 200.8L330 180.7L345 176.3L360 193.9L375 207.0L390 196.3L405 179.5L420 182.8L435 201.4L450 211.1L465 205.5L480 199.9L495 204.4L510 212.8L525 216.0L540 214.7L555 214.1L570 215.6L585 217.2L600 217.7V700H0Z" fill="#0B161A" stroke="#415A61" stroke-width="1.1"></path><path d="M0 252L0 252.0L15 251.9L30 251.9L45 251.9L60 251.9L75 251.4L90 250.6L105 250.2L120 250.7L135 250.4L150 246.4L165 240.4L180 239.7L195 244.9L210 243.4L225 226.0L240 208.3L255 214.0L270 233.8L285 230.4L300 197.1L315 176.7L330 198.5L345 230.4L360 227.0L375 199.2L390 192.8L405 217.6L420 240.2L435 238.7L450 228.8L465 230.7L480 241.9L495 249.0L510 248.8L525 247.4L540 248.5L555 250.7L570 251.7L585 251.6L600 251.6V700H0Z" fill="#0B161A" stroke="#415A61" stroke-width="1.1"></path><path d="M0 286L0 285.6L15 285.7L30 285.7L45 285.1L60 283.5L75 282.2L90 283.0L105 283.9L120 279.6L135 270.6L150 266.8L165 273.7L180 278.0L195 264.3L210 243.2L225 242.4L240 263.0L255 272.0L270 252.3L285 231.6L300 240.8L315 266.4L330 274.6L345 262.1L360 254.5L375 264.6L390 278.4L405 281.7L420 278.3L435 277.7L450 281.4L465 284.6L480 285.3L495 284.9L510 285.0L525 285.5L540 285.9L555 285.9L570 285.9L585 285.9L600 286.0V700H0Z" fill="#0B161A" stroke="#415A61" stroke-width="1.1"></path><path d="M0 320L0 319.5L15 319.0L30 316.6L45 313.7L60 313.9L75 316.5L90 313.4L105 300.8L120 290.6L135 296.8L150 308.5L165 299.0L180 269.7L195 257.2L210 279.5L225 302.4L240 289.6L255 260.0L270 258.7L285 287.7L300 307.6L315 299.8L330 287.3L345 292.7L360 308.2L375 315.9L390 313.9L405 311.9L420 314.5L435 318.0L450 319.4L465 319.1L480 319.1L495 319.5L510 319.9L525 320.0L540 319.9L555 320.0L570 320.0L585 320.0L600 320.0V700H0Z" fill="#0B161A" stroke="#415A61" stroke-width="1.1"></path><path d="M0 354L0 353.4L15 352.4L30 351.9L45 352.5L60 352.4L75 348.2L90 341.8L105 340.8L120 346.4L135 345.9L150 329.5L165 312.0L180 316.8L195 336.2L210 335.4L225 306.8L240 288.0L255 306.2L270 334.8L285 334.4L300 312.5L315 306.6L330 326.0L345 344.5L360 344.6L375 337.4L390 338.5L405 346.5L420 351.8L435 351.9L450 351.0L465 351.7L480 353.1L495 353.8L510 353.8L525 353.7L540 353.8L555 353.9L570 354.0L585 354.0L600 354.0V700H0Z" fill="#0B161A" stroke="#C2A36B" stroke-width="1.7"></path><path d="M0 388L0 387.9L15 387.9L30 387.9L45 387.7L60 387.0L75 386.4L90 386.6L105 387.0L120 384.6L135 379.3L150 376.5L165 380.2L180 382.5L195 371.8L210 354.2L225 351.5L240 367.6L255 374.5L270 352.9L285 328.1L300 335.1L315 363.7L330 372.6L345 353.2L360 339.5L375 353.0L390 374.7L405 379.9L420 372.3L435 370.1L450 377.4L465 384.7L480 386.0L495 384.8L510 385.0L525 386.5L540 387.6L555 387.8L570 387.7L585 387.8L600 387.9V700H0Z" fill="#0B161A" stroke="#415A61" stroke-width="1.1"></path><path d="M0 422L0 422.0L15 422.0L30 422.0L45 421.9L60 421.9L75 421.9L90 421.8L105 421.2L120 420.5L135 420.4L150 421.0L165 419.6L180 414.6L195 410.1L210 412.1L225 416.4L240 409.3L255 389.7L270 379.7L285 393.4L300 407.6L315 391.2L330 358.1L345 353.5L360 384.1L375 404.8L390 388.0L405 364.2L420 371.3L435 399.1L450 412.5L465 404.9L480 398.2L495 404.9L510 415.7L525 419.5L540 418.1L555 417.5L570 419.4L585 421.2L600 421.7V700H0Z" fill="#0B161A" stroke="#415A61" stroke-width="1.1"></path><path d="M0 456L0 456.0L15 456.0L30 456.0L45 456.0L60 456.0L75 455.9L90 455.8L105 455.7L120 455.8L135 455.6L150 454.6L165 453.0L180 452.6L195 453.9L210 453.1L225 446.6L240 439.2L255 440.5L270 448.0L285 445.2L300 426.6L315 413.1L330 423.6L345 441.8L360 437.4L375 414.1L390 405.9L405 425.1L420 444.5L435 441.4L450 428.7L465 429.3L480 442.5L495 451.7L510 450.7L525 447.9L540 449.5L555 453.3L570 455.2L585 455.1L600 454.9V700H0Z" fill="#0B161A" stroke="#415A61" stroke-width="1.1"></path><path d="M0 490L0 490.0L15 490.0L30 490.0L45 489.9L60 489.5L75 489.2L90 489.3L105 489.4L120 488.0L135 484.5L150 482.4L165 484.6L180 485.9L195 477.1L210 461.6L225 457.8L240 471.1L255 476.4L270 452.6L285 422.9L300 427.8L315 459.9L330 469.4L345 440.6L360 417.6L375 435.2L390 468.1L405 475.5L420 460.2L435 454.4L450 467.9L465 482.7L480 485.3L495 481.8L510 482.0L525 485.9L540 488.9L555 489.3L570 489.0L585 489.2L600 489.7V700H0Z" fill="#0B161A" stroke="#415A61" stroke-width="1.1"></path><path d="M0 524L0 523.9L15 523.8L30 523.4L45 522.7L60 522.7L75 523.2L90 522.3L105 518.6L120 515.2L135 516.7L150 520.0L165 515.9L180 503.4L195 496.6L210 505.3L225 515.1L240 506.8L255 488.0L270 485.0L285 502.2L300 514.8L315 507.3L330 495.4L345 498.7L360 512.4L375 519.6L390 516.6L405 513.6L420 516.5L435 521.2L450 523.0L465 522.5L480 522.3L495 523.0L510 523.7L525 523.9L540 523.9L555 523.9L570 523.9L585 524.0L600 524.0V700H0Z" fill="#0B161A" stroke="#415A61" stroke-width="1.1"></path><path d="M0 558L0 556.7L15 554.9L30 554.1L45 555.4L60 555.1L75 548.0L90 538.1L105 537.4L120 546.6L135 545.6L150 521.9L165 499.1L180 508.2L195 535.1L210 533.6L225 498.4L240 478.5L255 503.1L270 536.7L285 535.9L300 513.0L315 509.0L330 530.4L345 548.9L360 548.8L375 542.5L390 544.2L405 551.6L420 556.2L435 556.3L450 555.6L465 556.2L480 557.3L495 557.8L510 557.8L525 557.8L540 557.9L555 558.0L570 558.0L585 558.0L600 558.0V700H0Z" fill="#0B161A" stroke="#415A61" stroke-width="1.1"></path><path d="M0 592L0 591.5L15 591.5L30 591.6L45 590.8L60 588.8L75 587.4L90 588.6L105 589.7L120 585.0L135 576.3L150 573.9L165 581.1L180 584.9L195 573.2L210 557.6L225 559.4L240 575.9L255 582.1L270 568.9L285 557.4L300 565.2L315 581.2L330 585.6L345 579.1L360 576.2L375 582.0L390 588.6L405 590.1L420 588.7L435 588.7L450 590.3L465 591.5L480 591.7L495 591.6L510 591.7L525 591.9L540 592.0L555 592.0L570 592.0L585 592.0L600 592.0V700H0Z" fill="#0B161A" stroke="#415A61" stroke-width="1.1"></path><path d="M0 626L0 626.0L15 625.9L30 625.6L45 625.2L60 625.1L75 625.4L90 624.7L105 621.6L120 618.3L135 619.2L150 622.0L165 617.1L180 601.8L195 591.8L210 601.1L225 613.3L240 599.0L255 565.7L270 556.4L285 584.5L300 607.0L315 588.5L330 557.5L345 561.3L360 594.5L375 612.9L390 602.3L405 590.5L420 598.6L435 615.1L450 621.8L465 619.1L480 617.6L495 620.7L510 624.3L525 625.4L540 625.1L555 625.1L570 625.5L585 625.9L600 626.0V700H0Z" fill="#0B161A" stroke="#415A61" stroke-width="1.1"></path><rect width="100%" height="100%" filter="url(#nd4-2)"></rect></svg></div>
-  </div>
-</section>
-<section class="articles" aria-label="各大模型商新產品發布 內文">
-  <div class="wrap">
-    <article class="post" id="p-09" data-rv="rise">
-      <div class="post-meta">
-        <span class="post-no">09</span>
-        <span class="post-author">OpenAI</span>
-        <span class="post-sub">@OpenAI · 長串 · 12.19 00:21 台北</span>
-      </div>
-      <div class="post-main">
-        <h3>OpenAI 發布了新的語音模型 GPT-Live-1.2，它可以同時聽、同時說，也能看畫面。</h3>
-        <p class="point">這次加入了即時視訊、螢幕分享、更好的推理與指令遵循能力，以及 15 個新聲音。</p>
-        <p class="bg"><b>背景</b>官方說明它把 full-duplex（雙方可以同時說話、不必輪流等待的全雙工）架構延伸到視訊，並能把比較複雜的推理交給更強的前沿模型。Plus、Pro、Business 與 Enterprise 用戶在 ChatGPT 和 Codex 中的語音對話，已經預設使用 GPT-Live-1.2，開發者也能透過 OpenAI API 使用它，包括 full-duplex 視訊。</p>
-        <a class="btn" href="https://x.com/OpenAI/status/2133960979360985268" target="_blank" rel="noopener noreferrer" aria-label="查看原貼文：OpenAI（另開 X）">查看原貼文</a>
-      </div>
-      <aside class="takeaway" aria-label="啟發">
-        <span class="th"><b>啟發</b><span class="script">takeaway</span></span>
-        <p>API 開放這項能力之後，就可以打造「看著畫面即時指導」的 Agent，例如協助除錯或操作教學；設計時要處理模型自己決定何時開口，以及把難題轉交給大模型所增加的等待時間。</p>
-      </aside>
-    </article>
-    <article class="post" id="p-10" data-rv="rise">
-      <div class="post-meta">
-        <span class="post-no">10</span>
-        <span class="post-author">OpenAI</span>
-        <span class="post-sub">@OpenAI · 原創 · 12.19 04:01 台北</span>
-      </div>
-      <div class="post-main">
-        <h3>OpenAI 分享了一份內部研究的初步發現，主題是研究人員如何監督由 AI 協助進行的研究。</h3>
-        <p class="bg"><b>背景</b>研究內容包括研究型 Agent 如何影響研究設計的決策、衡量人類對 Codex 工作階段的理解程度，以及模型如何協助人做出重大的決策。這件事值得關注，是因為 Agent 執行得越久，人就越難說清楚它做了哪些選擇。</p>
-        <a class="btn" href="https://x.com/OpenAI/status/2134016302587035725" target="_blank" rel="noopener noreferrer" aria-label="查看原貼文：OpenAI（另開 X）">查看原貼文</a>
-      </div>
-      <aside class="takeaway" aria-label="啟發">
-        <span class="th"><b>啟發</b><span class="script">takeaway</span></span>
-        <p>因此替長時間執行的 Agent 留下決策紀錄與摘要，讓人事後能重建它為什麼這樣做，是值得先準備好的基礎。</p>
-      </aside>
-    </article>
-    <article class="post" id="p-11" data-rv="rise">
-      <div class="post-meta">
-        <span class="post-no">11</span>
-        <span class="post-author">OpenAI</span>
-        <span class="post-sub">@OpenAI · 原創 · 12.19 06:30 台北</span>
-      </div>
-      <div class="post-main">
-        <h3>OpenAI 說明了與 AI 晶片公司 Etched 合作的一項實驗：讓 OpenAI 的模型從零開始寫出一段在晶片上執行的底層程式。</h3>
-        <p class="point">模型在訓練資料沒有涵蓋的 Etched 客製晶片架構上，於 28 小時內把它優化到估計效能上限的 97%。</p>
-        <p class="bg"><b>背景</b>這段程式是 Kimi-K3 模型所用的 MLA kernel；kernel 指的是直接在硬體上執行、講究效能的底層程式，MLA 則是 Kimi-K3 用來處理注意力運算的機制。</p>
-        <a class="btn" href="https://x.com/OpenAI/status/2134053666172940345" target="_blank" rel="noopener noreferrer" aria-label="查看原貼文：OpenAI（另開 X）">查看原貼文</a>
-      </div>
-      <aside class="takeaway" aria-label="啟發">
-        <span class="th"><b>啟發</b><span class="script">takeaway</span></span>
-        <p>有明確效能指標、而且能自動量測的底層優化工作，很適合交給 Agent 長時間反覆嘗試，關鍵是先定義好可以量化的目標，以及檢查結果是否正確的方法。</p>
-      </aside>
-    </article>
-    <article class="post" id="p-12" data-rv="rise">
-      <div class="post-meta">
-        <span class="post-no">12</span>
-        <span class="post-author">Anthropic</span>
-        <span class="post-sub">@AnthropicAI · 長串 · 12.19 01:59 台北</span>
-      </div>
-      <div class="post-main">
-        <h3>Anthropic 更新了一個名為 FlashProve 的研究原型，用來做「可證明推論」，也就是讓使用者能驗證模型供應商實際執行的，確實是它所宣稱的那個模型。</h3>
-        <p class="bg"><b>背景</b>新版的效率最高提升 30 倍，能證明安全防護確實有被套用，也能讓模型本身的架構保持私密；Anthropic 同時附上研究文章與開源的原型程式碼。這項技術重要的原因是，透過第三方 API 或推論服務呼叫模型時，外界目前很難確認對方實際跑的是不是它所宣稱的模型。</p>
-        <a class="btn" href="https://x.com/AnthropicAI/status/2133985631860846733" target="_blank" rel="noopener noreferrer" aria-label="查看原貼文：Anthropic（另開 X）">查看原貼文</a>
-      </div>
-      <aside class="takeaway" aria-label="啟發">
-        <span class="th"><b>啟發</b><span class="script">takeaway</span></span>
-        <p>這類技術成熟之後，可以成為稽核供應商的其中一環。</p>
-      </aside>
-    </article>
-    <article class="post" id="p-13" data-rv="rise">
-      <div class="post-meta">
-        <span class="post-no">13</span>
-        <span class="post-author">Google DeepMind</span>
-        <span class="post-sub">@GoogleDeepMind · 長串 · 12.19 00:33 台北</span>
-      </div>
-      <div class="post-main">
-        <h3>Google DeepMind 正式發布新模型 Gemini Helium，主打速度快、效率高，並在寫程式、推理和複雜工作流程上提供同級最佳的智能。</h3>
-        <p class="bg"><b>背景</b>官方補充，Helium 新增了 minimal thinking 檔位，也就是幾乎不做額外思考、用來快速處理簡單請求的模式，程式碼修改也更乾淨；在 Gemini App 中它更擅長多步驟任務，並成為 Gemini agent 的預設模型，目前已在 Gemini API、Google AI Studio 等地方推出。</p>
-        <a class="btn" href="https://x.com/GoogleDeepMind/status/2133963958016999919" target="_blank" rel="noopener noreferrer" aria-label="查看原貼文：Google DeepMind（另開 X）">查看原貼文</a>
-      </div>
-      <aside class="takeaway" aria-label="啟發">
-        <span class="th"><b>啟發</b><span class="script">takeaway</span></span>
-        <p>minimal 檔適合呼叫頻繁、要求低延遲的小任務，需要可靠性的步驟則可以提高思考強度，並參考 Demis Hassabis 轉述的幻覺率數據。</p>
-      </aside>
-    </article>
-    <article class="post" id="p-14" data-rv="rise">
-      <div class="post-meta">
-        <span class="post-no">14</span>
-        <span class="post-author">Google DeepMind</span>
-        <span class="post-sub">@GoogleDeepMind · 原創 · 12.19 05:59 台北</span>
-      </div>
-      <div class="post-main">
-        <h3>Google DeepMind 展示了一個讓多個 AI Agent 分工找 bug 的示範案例。</h3>
-        <p class="point">在 Google 的 AI 程式開發工具 Antigravity 中，25 個 Gemini Helium 子 Agent 實際遊玩一個遊戲並回報發現的 bug，再交給 Gemini Neon 修正。</p>
-        <p class="bg"><b>背景</b>這裡的子 Agent，是指由主流程分派出去、各自負責一部分工作的 Agent；這個示範讓多個較輕量的 Gemini Helium 子 Agent 平行找問題，再由 Gemini Neon 接手修正。</p>
-        <a class="btn" href="https://x.com/GoogleDeepMind/status/2134045838598893973" target="_blank" rel="noopener noreferrer" aria-label="查看原貼文：Google DeepMind（另開 X）">查看原貼文</a>
-      </div>
-      <aside class="takeaway" aria-label="啟發">
-        <span class="th"><b>啟發</b><span class="script">takeaway</span></span>
-        <p>這種「由多個便宜的模型平行找出問題，再交給較強的模型修正」的分工方式可以複製到其他品質檢查工作，而平行探索特別適合大量、彼此獨立的檢查。</p>
-      </aside>
-    </article>
-    <article class="post" id="p-15" data-rv="rise">
-      <div class="post-meta">
-        <span class="post-no">15</span>
-        <span class="post-author">AI at Meta</span>
-        <span class="post-sub">@AIatMeta · 原創 · 12.19 05:16 台北</span>
-      </div>
-      <div class="post-main">
-        <h3>Meta 發布了 30B（300 億參數）的開放權重模型 Muse Glimmer 1.5。</h3>
-        <p class="point">Meta 主打它具備同級最佳的 Agent 與寫程式能力。</p>
-        <p class="bg"><b>背景</b>開放權重代表模型檔案可以下載，放到自己的電腦上執行。Muse Glimmer 1.5 可以在支援的 Mac，或只有單張消費級顯示卡的 PC 上本機執行；模型以寬鬆的 Apache 2.0 授權釋出，同時開源了本機推論套件 muse-inference。</p>
-        <a class="btn" href="https://x.com/AIatMeta/status/2134035004175028414" target="_blank" rel="noopener noreferrer" aria-label="查看原貼文：AI at Meta（另開 X）">查看原貼文</a>
-      </div>
-      <aside class="takeaway" aria-label="啟發">
-        <span class="th"><b>啟發</b><span class="script">takeaway</span></span>
-        <p>這種能在本機執行的 30B Agent 模型，適合處理不能送到外部服務的資料，或需要離線運作的流程；可以先拿內部任務，和雲端模型比較工具呼叫的成功率與速度。</p>
-      </aside>
-    </article>
+    <div class="item-list" data-rv="rise">
+      <details class="item-card" id="p-09">
+        <summary class="ic-sum">
+          <span class="ic-head">
+            <span class="ic-no">09</span>
+            <span class="ic-who"><span class="ic-author">OpenAI</span><span class="ic-sub">@OpenAI · 長串 · 12.19 00:21 台北</span></span>
+          </span>
+          <span class="ic-point">OpenAI 發布了新的語音模型 GPT-Live-1.2，它可以同時聽、同時說，也能看畫面。這次加入了即時視訊、螢幕分享、更好的推理與指令遵循能力，以及 15 個新聲音。</span>
+          <span class="ic-more"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </summary>
+        <div class="ic-body">
+        <div class="ic-bg"><span class="ic-lbl">背景</span><p>官方說明它把 full-duplex（雙方可以同時說話、不必輪流等待的全雙工）架構延伸到視訊，並能把比較複雜的推理交給更強的前沿模型。Plus、Pro、Business 與 Enterprise 用戶在 ChatGPT 和 Codex 中的語音對話，已經預設使用 GPT-Live-1.2，開發者也能透過 OpenAI API 使用它，包括 full-duplex 視訊。</p></div>
+        <aside class="takeaway ic-take" aria-label="啟發">
+          <span class="th"><b>啟發</b><span class="script">takeaway</span></span>
+          <p>API 開放這項能力之後，就可以打造「看著畫面即時指導」的 Agent，例如協助除錯或操作教學；設計時要處理模型自己決定何時開口，以及把難題轉交給大模型所增加的等待時間。</p>
+        </aside>
+          <a class="btn ic-link" href="https://x.com/OpenAI/status/2133960979360985268" target="_blank" rel="noopener noreferrer" aria-label="查看原貼文：OpenAI（另開 X）">查看原貼文</a>
+        </div>
+      </details>
+      <details class="item-card" id="p-10">
+        <summary class="ic-sum">
+          <span class="ic-head">
+            <span class="ic-no">10</span>
+            <span class="ic-who"><span class="ic-author">OpenAI</span><span class="ic-sub">@OpenAI · 原創 · 12.19 04:01 台北</span></span>
+          </span>
+          <span class="ic-point">OpenAI 分享了一份內部研究的初步發現，主題是研究人員如何監督由 AI 協助進行的研究。</span>
+          <span class="ic-more"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </summary>
+        <div class="ic-body">
+        <div class="ic-bg"><span class="ic-lbl">背景</span><p>研究內容包括研究型 Agent 如何影響研究設計的決策、衡量人類對 Codex 工作階段的理解程度，以及模型如何協助人做出重大的決策。這件事值得關注，是因為 Agent 執行得越久，人就越難說清楚它做了哪些選擇。</p></div>
+        <aside class="takeaway ic-take" aria-label="啟發">
+          <span class="th"><b>啟發</b><span class="script">takeaway</span></span>
+          <p>因此替長時間執行的 Agent 留下決策紀錄與摘要，讓人事後能重建它為什麼這樣做，是值得先準備好的基礎。</p>
+        </aside>
+          <a class="btn ic-link" href="https://x.com/OpenAI/status/2134016302587035725" target="_blank" rel="noopener noreferrer" aria-label="查看原貼文：OpenAI（另開 X）">查看原貼文</a>
+        </div>
+      </details>
+      <details class="item-card" id="p-11">
+        <summary class="ic-sum">
+          <span class="ic-head">
+            <span class="ic-no">11</span>
+            <span class="ic-who"><span class="ic-author">OpenAI</span><span class="ic-sub">@OpenAI · 原創 · 12.19 06:30 台北</span></span>
+          </span>
+          <span class="ic-point">OpenAI 說明了與 AI 晶片公司 Etched 合作的一項實驗：讓 OpenAI 的模型從零開始寫出一段在晶片上執行的底層程式。模型在訓練資料沒有涵蓋的 Etched 客製晶片架構上，於 28 小時內把它優化到估計效能上限的 97%。</span>
+          <span class="ic-more"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </summary>
+        <div class="ic-body">
+        <div class="ic-bg"><span class="ic-lbl">背景</span><p>這段程式是 Kimi-K3 模型所用的 MLA kernel；kernel 指的是直接在硬體上執行、講究效能的底層程式，MLA 則是 Kimi-K3 用來處理注意力運算的機制。</p></div>
+        <aside class="takeaway ic-take" aria-label="啟發">
+          <span class="th"><b>啟發</b><span class="script">takeaway</span></span>
+          <p>有明確效能指標、而且能自動量測的底層優化工作，很適合交給 Agent 長時間反覆嘗試，關鍵是先定義好可以量化的目標，以及檢查結果是否正確的方法。</p>
+        </aside>
+          <a class="btn ic-link" href="https://x.com/OpenAI/status/2134053666172940345" target="_blank" rel="noopener noreferrer" aria-label="查看原貼文：OpenAI（另開 X）">查看原貼文</a>
+        </div>
+      </details>
+      <details class="item-card" id="p-12">
+        <summary class="ic-sum">
+          <span class="ic-head">
+            <span class="ic-no">12</span>
+            <span class="ic-who"><span class="ic-author">Anthropic</span><span class="ic-sub">@AnthropicAI · 長串 · 12.19 01:59 台北</span></span>
+          </span>
+          <span class="ic-point">Anthropic 更新了一個名為 FlashProve 的研究原型，用來做「可證明推論」，也就是讓使用者能驗證模型供應商實際執行的，確實是它所宣稱的那個模型。</span>
+          <span class="ic-more"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </summary>
+        <div class="ic-body">
+        <div class="ic-bg"><span class="ic-lbl">背景</span><p>新版的效率最高提升 30 倍，能證明安全防護確實有被套用，也能讓模型本身的架構保持私密；Anthropic 同時附上研究文章與開源的原型程式碼。這項技術重要的原因是，透過第三方 API 或推論服務呼叫模型時，外界目前很難確認對方實際跑的是不是它所宣稱的模型。</p></div>
+        <aside class="takeaway ic-take" aria-label="啟發">
+          <span class="th"><b>啟發</b><span class="script">takeaway</span></span>
+          <p>這類技術成熟之後，可以成為稽核供應商的其中一環。</p>
+        </aside>
+          <a class="btn ic-link" href="https://x.com/AnthropicAI/status/2133985631860846733" target="_blank" rel="noopener noreferrer" aria-label="查看原貼文：Anthropic（另開 X）">查看原貼文</a>
+        </div>
+      </details>
+      <details class="item-card" id="p-13">
+        <summary class="ic-sum">
+          <span class="ic-head">
+            <span class="ic-no">13</span>
+            <span class="ic-who"><span class="ic-author">Google DeepMind</span><span class="ic-sub">@GoogleDeepMind · 長串 · 12.19 00:33 台北</span></span>
+          </span>
+          <span class="ic-point">Google DeepMind 正式發布新模型 Gemini Helium，主打速度快、效率高，並在寫程式、推理和複雜工作流程上提供同級最佳的智能。</span>
+          <span class="ic-more"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </summary>
+        <div class="ic-body">
+        <div class="ic-bg"><span class="ic-lbl">背景</span><p>官方補充，Helium 新增了 minimal thinking 檔位，也就是幾乎不做額外思考、用來快速處理簡單請求的模式，程式碼修改也更乾淨；在 Gemini App 中它更擅長多步驟任務，並成為 Gemini agent 的預設模型，目前已在 Gemini API、Google AI Studio 等地方推出。</p></div>
+        <aside class="takeaway ic-take" aria-label="啟發">
+          <span class="th"><b>啟發</b><span class="script">takeaway</span></span>
+          <p>minimal 檔適合呼叫頻繁、要求低延遲的小任務，需要可靠性的步驟則可以提高思考強度，並參考 Demis Hassabis 轉述的幻覺率數據。</p>
+        </aside>
+          <a class="btn ic-link" href="https://x.com/GoogleDeepMind/status/2133963958016999919" target="_blank" rel="noopener noreferrer" aria-label="查看原貼文：Google DeepMind（另開 X）">查看原貼文</a>
+        </div>
+      </details>
+      <details class="item-card" id="p-14">
+        <summary class="ic-sum">
+          <span class="ic-head">
+            <span class="ic-no">14</span>
+            <span class="ic-who"><span class="ic-author">Google DeepMind</span><span class="ic-sub">@GoogleDeepMind · 原創 · 12.19 05:59 台北</span></span>
+          </span>
+          <span class="ic-point">Google DeepMind 展示了一個讓多個 AI Agent 分工找 bug 的示範案例。在 Google 的 AI 程式開發工具 Antigravity 中，25 個 Gemini Helium 子 Agent 實際遊玩一個遊戲並回報發現的 bug，再交給 Gemini Neon 修正。</span>
+          <span class="ic-more"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </summary>
+        <div class="ic-body">
+        <div class="ic-bg"><span class="ic-lbl">背景</span><p>這裡的子 Agent，是指由主流程分派出去、各自負責一部分工作的 Agent；這個示範讓多個較輕量的 Gemini Helium 子 Agent 平行找問題，再由 Gemini Neon 接手修正。</p></div>
+        <aside class="takeaway ic-take" aria-label="啟發">
+          <span class="th"><b>啟發</b><span class="script">takeaway</span></span>
+          <p>這種「由多個便宜的模型平行找出問題，再交給較強的模型修正」的分工方式可以複製到其他品質檢查工作，而平行探索特別適合大量、彼此獨立的檢查。</p>
+        </aside>
+          <a class="btn ic-link" href="https://x.com/GoogleDeepMind/status/2134045838598893973" target="_blank" rel="noopener noreferrer" aria-label="查看原貼文：Google DeepMind（另開 X）">查看原貼文</a>
+        </div>
+      </details>
+      <details class="item-card" id="p-15">
+        <summary class="ic-sum">
+          <span class="ic-head">
+            <span class="ic-no">15</span>
+            <span class="ic-who"><span class="ic-author">AI at Meta</span><span class="ic-sub">@AIatMeta · 原創 · 12.19 05:16 台北</span></span>
+          </span>
+          <span class="ic-point">Meta 發布了 30B（300 億參數）的開放權重模型 Muse Glimmer 1.5。Meta 主打它具備同級最佳的 Agent 與寫程式能力。</span>
+          <span class="ic-more"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </summary>
+        <div class="ic-body">
+        <div class="ic-bg"><span class="ic-lbl">背景</span><p>開放權重代表模型檔案可以下載，放到自己的電腦上執行。Muse Glimmer 1.5 可以在支援的 Mac，或只有單張消費級顯示卡的 PC 上本機執行；模型以寬鬆的 Apache 2.0 授權釋出，同時開源了本機推論套件 muse-inference。</p></div>
+        <aside class="takeaway ic-take" aria-label="啟發">
+          <span class="th"><b>啟發</b><span class="script">takeaway</span></span>
+          <p>這種能在本機執行的 30B Agent 模型，適合處理不能送到外部服務的資料，或需要離線運作的流程；可以先拿內部任務，和雲端模型比較工具呼叫的成功率與速度。</p>
+        </aside>
+          <a class="btn ic-link" href="https://x.com/AIatMeta/status/2134035004175028414" target="_blank" rel="noopener noreferrer" aria-label="查看原貼文：AI at Meta（另開 X）">查看原貼文</a>
+        </div>
+      </details>
+    </div>
   </div>
 </section>
 
-<section class="sec sec-alt" id="topic-04" aria-labelledby="topic-04-title">
-  <div class="wrap chapter">
-    <div class="chapter-copy">
+<section class="sec sec-alt chapter-sec" id="topic-04" aria-labelledby="topic-04-title">
+  <div class="wrap">
+    <div class="chapter-head">
       <div class="kicker">
         <span class="script" data-rv="write">chapter four</span>
         <h2 class="h2" id="topic-04-title" data-rv="rise">AI 應用與趨勢實測</h2>
       </div>
-      <span class="chapter-count">本章 3 則</span>
-      <nav class="toc" aria-label="本章目錄">
-      <a class="mrow" href="#p-16">
-        <span class="row"><span class="who">寶玉</span><span class="leader" data-rv="grow" aria-hidden="true"></span><span class="when">12.19 01:42</span></span>
-        <span class="what">官方將它標示為研究預覽，不建議用於正式產品。</span>
-      </a>
-      <a class="mrow" href="#p-17">
-        <span class="row"><span class="who">寶玉</span><span class="leader" data-rv="grow" aria-hidden="true"></span><span class="when">12.19 10:12</span></span>
-        <span class="what">在這個模式中，比較強的推理模型負責讀程式碼、規劃與驗收，輕量又快速的模型則負責搜尋檔案、修改程式碼、執行建置與測試。</span>
-      </a>
-      <a class="mrow" href="#p-18">
-        <span class="row"><span class="who">寶玉</span><span class="leader" data-rv="grow" aria-hidden="true"></span><span class="when">12.19 11:44</span></span>
-        <span class="what">Anthropic 表示，從下一代 Opus 模型開始，會攔截與大模型預訓練相關的研究請求；而且從 Fable 5.2 開始，已經在訓練階段放慢新模型在大模型研發能力上的進步，目標是讓公開版本的 Claude 在這方面不明顯超過 Opus 5.5。</span>
-      </a>
-      </nav>
-      <p class="quote" data-rv="rise">「官方將它標示為研究預覽，不建議用於正式產品。」<cite>— 取自本章第一則，寶玉</cite></p>
-      <a class="btn" href="#p-16">往下讀</a>
+      <div class="chapter-bar">
+        <span class="chapter-count">本章 3 則</span>
+        <span class="leader" data-rv="grow" aria-hidden="true"></span>
+        <button type="button" class="ch-toggle" data-ch-toggle aria-expanded="false">全部展開</button>
+      </div>
     </div>
-    <div class="art zoom" data-rv="fade" aria-hidden="true"><svg viewBox="0 0 600 700" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" aria-hidden="true"><defs><filter id="nd4-2"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"></feTurbulence><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.08 0"></feColorMatrix></filter><linearGradient id="kd4-2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A1418"></stop><stop offset="0.7" stop-color="#12262C"></stop><stop offset="1" stop-color="#3B3A2E"></stop></linearGradient><filter id="bd4-2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"></feGaussianBlur></filter></defs><rect width="600" height="700" fill="#0B161A"></rect><path d="M0 150L0 150.0L15 149.9L30 149.8L45 149.9L60 149.8L75 149.3L90 148.4L105 148.1L120 148.7L135 148.5L150 145.1L165 140.4L180 140.4L195 144.8L210 144.2L225 133.4L240 123.5L255 128.2L270 140.1L285 139.3L300 124.3L315 116.6L330 127.5L345 141.4L360 140.9L375 131.9L390 130.7L405 139.4L420 146.6L435 146.5L450 144.2L465 144.9L480 147.7L495 149.4L510 149.4L525 149.1L540 149.4L555 149.8L570 149.9L585 149.9L600 149.9V700H0Z" fill="#0B161A" stroke="#415A61" stroke-width="1.1"></path><path d="M0 184L0 184.0L15 184.0L30 184.0L45 184.0L60 183.8L75 183.7L90 183.7L105 183.7L120 183.1L135 181.4L150 180.1L165 181.0L180 181.7L195 176.5L210 166.2L225 162.2L240 170.1L255 174.1L270 155.6L285 128.8L300 128.6L315 155.1L330 164.4L345 134.7L360 105.8L375 119.8L390 156.4L405 166.0L420 145.0L435 133.4L450 150.1L465 171.9L480 176.4L495 169.9L510 169.1L525 175.8L540 181.6L555 182.5L570 181.7L585 182.0L600 183.1V700H0Z" fill="#0B161A" stroke="#415A61" stroke-width="1.1"></path><path d="M0 218L0 218.0L15 218.0L30 218.0L45 218.0L60 218.0L75 218.0L90 217.9L105 217.7L120 217.4L135 217.3L150 217.6L165 217.0L180 214.7L195 212.4L210 213.2L225 215.2L240 211.8L255 201.5L270 195.4L285 202.1L300 209.9L315 200.8L330 180.7L345 176.3L360 193.9L375 207.0L390 196.3L405 179.5L420 182.8L435 201.4L450 211.1L465 205.5L480 199.9L495 204.4L510 212.8L525 216.0L540 214.7L555 214.1L570 215.6L585 217.2L600 217.7V700H0Z" fill="#0B161A" stroke="#415A61" stroke-width="1.1"></path><path d="M0 252L0 252.0L15 251.9L30 251.9L45 251.9L60 251.9L75 251.4L90 250.6L105 250.2L120 250.7L135 250.4L150 246.4L165 240.4L180 239.7L195 244.9L210 243.4L225 226.0L240 208.3L255 214.0L270 233.8L285 230.4L300 197.1L315 176.7L330 198.5L345 230.4L360 227.0L375 199.2L390 192.8L405 217.6L420 240.2L435 238.7L450 228.8L465 230.7L480 241.9L495 249.0L510 248.8L525 247.4L540 248.5L555 250.7L570 251.7L585 251.6L600 251.6V700H0Z" fill="#0B161A" stroke="#415A61" stroke-width="1.1"></path><path d="M0 286L0 285.6L15 285.7L30 285.7L45 285.1L60 283.5L75 282.2L90 283.0L105 283.9L120 279.6L135 270.6L150 266.8L165 273.7L180 278.0L195 264.3L210 243.2L225 242.4L240 263.0L255 272.0L270 252.3L285 231.6L300 240.8L315 266.4L330 274.6L345 262.1L360 254.5L375 264.6L390 278.4L405 281.7L420 278.3L435 277.7L450 281.4L465 284.6L480 285.3L495 284.9L510 285.0L525 285.5L540 285.9L555 285.9L570 285.9L585 285.9L600 286.0V700H0Z" fill="#0B161A" stroke="#415A61" stroke-width="1.1"></path><path d="M0 320L0 319.5L15 319.0L30 316.6L45 313.7L60 313.9L75 316.5L90 313.4L105 300.8L120 290.6L135 296.8L150 308.5L165 299.0L180 269.7L195 257.2L210 279.5L225 302.4L240 289.6L255 260.0L270 258.7L285 287.7L300 307.6L315 299.8L330 287.3L345 292.7L360 308.2L375 315.9L390 313.9L405 311.9L420 314.5L435 318.0L450 319.4L465 319.1L480 319.1L495 319.5L510 319.9L525 320.0L540 319.9L555 320.0L570 320.0L585 320.0L600 320.0V700H0Z" fill="#0B161A" stroke="#415A61" stroke-width="1.1"></path><path d="M0 354L0 353.4L15 352.4L30 351.9L45 352.5L60 352.4L75 348.2L90 341.8L105 340.8L120 346.4L135 345.9L150 329.5L165 312.0L180 316.8L195 336.2L210 335.4L225 306.8L240 288.0L255 306.2L270 334.8L285 334.4L300 312.5L315 306.6L330 326.0L345 344.5L360 344.6L375 337.4L390 338.5L405 346.5L420 351.8L435 351.9L450 351.0L465 351.7L480 353.1L495 353.8L510 353.8L525 353.7L540 353.8L555 353.9L570 354.0L585 354.0L600 354.0V700H0Z" fill="#0B161A" stroke="#C2A36B" stroke-width="1.7"></path><path d="M0 388L0 387.9L15 387.9L30 387.9L45 387.7L60 387.0L75 386.4L90 386.6L105 387.0L120 384.6L135 379.3L150 376.5L165 380.2L180 382.5L195 371.8L210 354.2L225 351.5L240 367.6L255 374.5L270 352.9L285 328.1L300 335.1L315 363.7L330 372.6L345 353.2L360 339.5L375 353.0L390 374.7L405 379.9L420 372.3L435 370.1L450 377.4L465 384.7L480 386.0L495 384.8L510 385.0L525 386.5L540 387.6L555 387.8L570 387.7L585 387.8L600 387.9V700H0Z" fill="#0B161A" stroke="#415A61" stroke-width="1.1"></path><path d="M0 422L0 422.0L15 422.0L30 422.0L45 421.9L60 421.9L75 421.9L90 421.8L105 421.2L120 420.5L135 420.4L150 421.0L165 419.6L180 414.6L195 410.1L210 412.1L225 416.4L240 409.3L255 389.7L270 379.7L285 393.4L300 407.6L315 391.2L330 358.1L345 353.5L360 384.1L375 404.8L390 388.0L405 364.2L420 371.3L435 399.1L450 412.5L465 404.9L480 398.2L495 404.9L510 415.7L525 419.5L540 418.1L555 417.5L570 419.4L585 421.2L600 421.7V700H0Z" fill="#0B161A" stroke="#415A61" stroke-width="1.1"></path><path d="M0 456L0 456.0L15 456.0L30 456.0L45 456.0L60 456.0L75 455.9L90 455.8L105 455.7L120 455.8L135 455.6L150 454.6L165 453.0L180 452.6L195 453.9L210 453.1L225 446.6L240 439.2L255 440.5L270 448.0L285 445.2L300 426.6L315 413.1L330 423.6L345 441.8L360 437.4L375 414.1L390 405.9L405 425.1L420 444.5L435 441.4L450 428.7L465 429.3L480 442.5L495 451.7L510 450.7L525 447.9L540 449.5L555 453.3L570 455.2L585 455.1L600 454.9V700H0Z" fill="#0B161A" stroke="#415A61" stroke-width="1.1"></path><path d="M0 490L0 490.0L15 490.0L30 490.0L45 489.9L60 489.5L75 489.2L90 489.3L105 489.4L120 488.0L135 484.5L150 482.4L165 484.6L180 485.9L195 477.1L210 461.6L225 457.8L240 471.1L255 476.4L270 452.6L285 422.9L300 427.8L315 459.9L330 469.4L345 440.6L360 417.6L375 435.2L390 468.1L405 475.5L420 460.2L435 454.4L450 467.9L465 482.7L480 485.3L495 481.8L510 482.0L525 485.9L540 488.9L555 489.3L570 489.0L585 489.2L600 489.7V700H0Z" fill="#0B161A" stroke="#415A61" stroke-width="1.1"></path><path d="M0 524L0 523.9L15 523.8L30 523.4L45 522.7L60 522.7L75 523.2L90 522.3L105 518.6L120 515.2L135 516.7L150 520.0L165 515.9L180 503.4L195 496.6L210 505.3L225 515.1L240 506.8L255 488.0L270 485.0L285 502.2L300 514.8L315 507.3L330 495.4L345 498.7L360 512.4L375 519.6L390 516.6L405 513.6L420 516.5L435 521.2L450 523.0L465 522.5L480 522.3L495 523.0L510 523.7L525 523.9L540 523.9L555 523.9L570 523.9L585 524.0L600 524.0V700H0Z" fill="#0B161A" stroke="#415A61" stroke-width="1.1"></path><path d="M0 558L0 556.7L15 554.9L30 554.1L45 555.4L60 555.1L75 548.0L90 538.1L105 537.4L120 546.6L135 545.6L150 521.9L165 499.1L180 508.2L195 535.1L210 533.6L225 498.4L240 478.5L255 503.1L270 536.7L285 535.9L300 513.0L315 509.0L330 530.4L345 548.9L360 548.8L375 542.5L390 544.2L405 551.6L420 556.2L435 556.3L450 555.6L465 556.2L480 557.3L495 557.8L510 557.8L525 557.8L540 557.9L555 558.0L570 558.0L585 558.0L600 558.0V700H0Z" fill="#0B161A" stroke="#415A61" stroke-width="1.1"></path><path d="M0 592L0 591.5L15 591.5L30 591.6L45 590.8L60 588.8L75 587.4L90 588.6L105 589.7L120 585.0L135 576.3L150 573.9L165 581.1L180 584.9L195 573.2L210 557.6L225 559.4L240 575.9L255 582.1L270 568.9L285 557.4L300 565.2L315 581.2L330 585.6L345 579.1L360 576.2L375 582.0L390 588.6L405 590.1L420 588.7L435 588.7L450 590.3L465 591.5L480 591.7L495 591.6L510 591.7L525 591.9L540 592.0L555 592.0L570 592.0L585 592.0L600 592.0V700H0Z" fill="#0B161A" stroke="#415A61" stroke-width="1.1"></path><path d="M0 626L0 626.0L15 625.9L30 625.6L45 625.2L60 625.1L75 625.4L90 624.7L105 621.6L120 618.3L135 619.2L150 622.0L165 617.1L180 601.8L195 591.8L210 601.1L225 613.3L240 599.0L255 565.7L270 556.4L285 584.5L300 607.0L315 588.5L330 557.5L345 561.3L360 594.5L375 612.9L390 602.3L405 590.5L420 598.6L435 615.1L450 621.8L465 619.1L480 617.6L495 620.7L510 624.3L525 625.4L540 625.1L555 625.1L570 625.5L585 625.9L600 626.0V700H0Z" fill="#0B161A" stroke="#415A61" stroke-width="1.1"></path><rect width="100%" height="100%" filter="url(#nd4-2)"></rect></svg></div>
-  </div>
-</section>
-<section class="articles" aria-label="AI 應用與趨勢實測 內文">
-  <div class="wrap">
-    <article class="post" id="p-16" data-rv="rise">
-      <div class="post-meta">
-        <span class="post-no">16</span>
-        <span class="post-author">寶玉</span>
-        <span class="post-sub">@dotey · 原創 · 12.19 01:42 台北</span>
-      </div>
-      <div class="post-main">
-        <h3>科技部落客寶玉整理了 Anthropic 開源的新程式語言 Rattle，說明它想解決什麼問題，以及目前還不能直接拿來用的原因。</h3>
-        <p class="point">官方將它標示為研究預覽，不建議用於正式產品。</p>
-        <p class="bg"><b>背景</b>Rattle 的寫法類似 Rust，但函式裡可以寫下「承諾」，也就是對程式行為的保證；編譯器會檢查這些承諾對所有輸入都成立，並把正確性一路證明到 x86 機器碼，也就是電腦處理器實際執行的指令。寶玉也指出，網路上流傳的「改完程式 100 毫秒就能產生執行檔、比 Rust 快 10 倍」，在說明文件裡只是目標，並沒有實測數據；而且編譯前端、AnTT 內核等部分尚未完成證明，目前只支援 x86-64 Linux，自行建置需要數小時，測試則需要 32GB 記憶體與 100GB 硬碟空間。</p>
-        <a class="btn" href="https://x.com/dotey/status/2133981150892728435" target="_blank" rel="noopener noreferrer" aria-label="查看原貼文：寶玉（另開 X）">查看原貼文</a>
-      </div>
-      <aside class="takeaway" aria-label="啟發">
-        <span class="th"><b>啟發</b><span class="script">takeaway</span></span>
-        <p>先別把宣傳數字當成事實；如果想試用，可以從它附上的兩個給 AI 寫程式工具使用的 skill 與示範專案看起，觀察 Agent 寫出證明的成功率。</p>
-      </aside>
-    </article>
-    <article class="post" id="p-17" data-rv="rise">
-      <div class="post-meta">
-        <span class="post-no">17</span>
-        <span class="post-author">寶玉</span>
-        <span class="post-sub">@dotey · 原創 · 12.19 10:12 台北</span>
-      </div>
-      <div class="post-main">
-        <h3>寶玉介紹 Google 的 AI 程式開發工具 Antigravity 新增的 Orchestrator 模式，Orchestrator 指的是負責分派工作的總控模式。</h3>
-        <p class="point">在這個模式中，比較強的推理模型負責讀程式碼、規劃與驗收，輕量又快速的模型則負責搜尋檔案、修改程式碼、執行建置與測試。</p>
-        <p class="bg"><b>背景</b>如果不想開啟 Orchestrator，也可以在提示詞中要求主模型把子任務交給指定使用 Helium 的子 Agent。寶玉引用的官方數據指出，在 Terminal-Bench 4.1 這套程式任務評測上，Orchestrator 達到接近 Carbon 的成功率，平均少用 24% 的配額，完成速度也快了 19%。</p>
-        <a class="btn" href="https://x.com/dotey/status/2134109507827511644" target="_blank" rel="noopener noreferrer" aria-label="查看原貼文：寶玉（另開 X）">查看原貼文</a>
-      </div>
-      <aside class="takeaway" aria-label="啟發">
-        <span class="th"><b>啟發</b><span class="script">takeaway</span></span>
-        <p>「強模型負責規劃與驗收、便宜模型負責執行」已經成為產品內建的模式，自己的多 Agent 流程也可以照這個分工拆開，並讓執行模型在遇到阻礙時，把控制權交回規劃模型。</p>
-      </aside>
-    </article>
-    <article class="post" id="p-18" data-rv="rise">
-      <div class="post-meta">
-        <span class="post-no">18</span>
-        <span class="post-author">寶玉</span>
-        <span class="post-sub">@dotey · 引用 · 12.19 11:44 台北</span>
-      </div>
-      <div class="post-main">
-        <h3>寶玉整理了 Anthropic 針對 Claude 使用限制所做的新說明。</h3>
-        <p class="point">Anthropic 表示，從下一代 Opus 模型開始，會攔截與大模型預訓練相關的研究請求；而且從 Fable 5.2 開始，已經在訓練階段放慢新模型在大模型研發能力上的進步，目標是讓公開版本的 Claude 在這方面不明顯超過 Opus 5.5。</p>
-        <p class="bg"><b>背景</b>攔截的範圍包括預訓練資料、分詞器（把文字切成模型能處理的單位的工具）、模型架構、優化器與擴展規律，一般的程式開發和與大模型無關的機器學習不受影響；被攔截時會明確提示，透過 API 使用時需要自行開啟，才會轉交給舊模型處理，Anthropic 也承認可能會有誤攔的情況。</p>
-        <a class="btn" href="https://x.com/dotey/status/2134132627342868947" target="_blank" rel="noopener noreferrer" aria-label="查看原貼文：寶玉（另開 X）">查看原貼文</a>
-      </div>
-      <aside class="takeaway" aria-label="啟發">
-        <span class="th"><b>啟發</b><span class="script">takeaway</span></span>
-        <p>如果工作內容涉及模型訓練研究，就要預期部分請求會被轉給舊模型，結果品質可能因此不同；使用 API 時也記得確認轉交設定與計費規則。</p>
-      </aside>
-    </article>
+    <div class="item-list" data-rv="rise">
+      <details class="item-card" id="p-16">
+        <summary class="ic-sum">
+          <span class="ic-head">
+            <span class="ic-no">16</span>
+            <span class="ic-who"><span class="ic-author">寶玉</span><span class="ic-sub">@dotey · 原創 · 12.19 01:42 台北</span></span>
+          </span>
+          <span class="ic-point">科技部落客寶玉整理了 Anthropic 開源的新程式語言 Rattle，說明它想解決什麼問題，以及目前還不能直接拿來用的原因。官方將它標示為研究預覽，不建議用於正式產品。</span>
+          <span class="ic-more"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </summary>
+        <div class="ic-body">
+        <div class="ic-bg"><span class="ic-lbl">背景</span><p>Rattle 的寫法類似 Rust，但函式裡可以寫下「承諾」，也就是對程式行為的保證；編譯器會檢查這些承諾對所有輸入都成立，並把正確性一路證明到 x86 機器碼，也就是電腦處理器實際執行的指令。寶玉也指出，網路上流傳的「改完程式 100 毫秒就能產生執行檔、比 Rust 快 10 倍」，在說明文件裡只是目標，並沒有實測數據；而且編譯前端、AnTT 內核等部分尚未完成證明，目前只支援 x86-64 Linux，自行建置需要數小時，測試則需要 32GB 記憶體與 100GB 硬碟空間。</p></div>
+        <aside class="takeaway ic-take" aria-label="啟發">
+          <span class="th"><b>啟發</b><span class="script">takeaway</span></span>
+          <p>先別把宣傳數字當成事實；如果想試用，可以從它附上的兩個給 AI 寫程式工具使用的 skill 與示範專案看起，觀察 Agent 寫出證明的成功率。</p>
+        </aside>
+          <a class="btn ic-link" href="https://x.com/dotey/status/2133981150892728435" target="_blank" rel="noopener noreferrer" aria-label="查看原貼文：寶玉（另開 X）">查看原貼文</a>
+        </div>
+      </details>
+      <details class="item-card" id="p-17">
+        <summary class="ic-sum">
+          <span class="ic-head">
+            <span class="ic-no">17</span>
+            <span class="ic-who"><span class="ic-author">寶玉</span><span class="ic-sub">@dotey · 原創 · 12.19 10:12 台北</span></span>
+          </span>
+          <span class="ic-point">寶玉介紹 Google 的 AI 程式開發工具 Antigravity 新增的 Orchestrator 模式，Orchestrator 指的是負責分派工作的總控模式。在這個模式中，比較強的推理模型負責讀程式碼、規劃與驗收，輕量又快速的模型則負責搜尋檔案、修改程式碼、執行建置與測試。</span>
+          <span class="ic-more"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </summary>
+        <div class="ic-body">
+        <div class="ic-bg"><span class="ic-lbl">背景</span><p>如果不想開啟 Orchestrator，也可以在提示詞中要求主模型把子任務交給指定使用 Helium 的子 Agent。寶玉引用的官方數據指出，在 Terminal-Bench 4.1 這套程式任務評測上，Orchestrator 達到接近 Carbon 的成功率，平均少用 24% 的配額，完成速度也快了 19%。</p></div>
+        <aside class="takeaway ic-take" aria-label="啟發">
+          <span class="th"><b>啟發</b><span class="script">takeaway</span></span>
+          <p>「強模型負責規劃與驗收、便宜模型負責執行」已經成為產品內建的模式，自己的多 Agent 流程也可以照這個分工拆開，並讓執行模型在遇到阻礙時，把控制權交回規劃模型。</p>
+        </aside>
+          <a class="btn ic-link" href="https://x.com/dotey/status/2134109507827511644" target="_blank" rel="noopener noreferrer" aria-label="查看原貼文：寶玉（另開 X）">查看原貼文</a>
+        </div>
+      </details>
+      <details class="item-card" id="p-18">
+        <summary class="ic-sum">
+          <span class="ic-head">
+            <span class="ic-no">18</span>
+            <span class="ic-who"><span class="ic-author">寶玉</span><span class="ic-sub">@dotey · 引用 · 12.19 11:44 台北</span></span>
+          </span>
+          <span class="ic-point">寶玉整理了 Anthropic 針對 Claude 使用限制所做的新說明。Anthropic 表示，從下一代 Opus 模型開始，會攔截與大模型預訓練相關的研究請求；而且從 Fable 5.2 開始，已經在訓練階段放慢新模型在大模型研發能力上的進步，目標是讓公開版本的 Claude 在這方面不明顯超過 Opus 5.5。</span>
+          <span class="ic-more"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </summary>
+        <div class="ic-body">
+        <div class="ic-bg"><span class="ic-lbl">背景</span><p>攔截的範圍包括預訓練資料、分詞器（把文字切成模型能處理的單位的工具）、模型架構、優化器與擴展規律，一般的程式開發和與大模型無關的機器學習不受影響；被攔截時會明確提示，透過 API 使用時需要自行開啟，才會轉交給舊模型處理，Anthropic 也承認可能會有誤攔的情況。</p></div>
+        <aside class="takeaway ic-take" aria-label="啟發">
+          <span class="th"><b>啟發</b><span class="script">takeaway</span></span>
+          <p>如果工作內容涉及模型訓練研究，就要預期部分請求會被轉給舊模型，結果品質可能因此不同；使用 API 時也記得確認轉交設定與計費規則。</p>
+        </aside>
+          <a class="btn ic-link" href="https://x.com/dotey/status/2134132627342868947" target="_blank" rel="noopener noreferrer" aria-label="查看原貼文：寶玉（另開 X）">查看原貼文</a>
+        </div>
+      </details>
+    </div>
   </div>
 </section>
 
@@ -590,5 +530,91 @@
   <span>每日 X AI 情報 · 時間皆為台北時間（UTC+8）</span>
   <span>內容摘要由 AI 整理，細節請以原貼文為準。</span>
 </footer>
+<script>
+(function () {
+  'use strict';
+  function cardsOf(sec) { return Array.prototype.slice.call(sec.querySelectorAll('details.item-card')); }
+  function syncToggle(sec) {
+    var btn = sec.querySelector('[data-ch-toggle]');
+    if (!btn) return;
+    var cards = cardsOf(sec);
+    var all = cards.length > 0 && cards.every(function (d) { return d.open; });
+    btn.textContent = all ? '全部收合' : '全部展開';
+    btn.setAttribute('aria-expanded', all ? 'true' : 'false');
+  }
+  function syncAll() {
+    Array.prototype.forEach.call(document.querySelectorAll('.chapter-sec'), syncToggle);
+  }
+  document.addEventListener('click', function (ev) {
+    var btn = ev.target.closest ? ev.target.closest('[data-ch-toggle]') : null;
+    if (!btn) return;
+    var sec = btn.closest('.chapter-sec');
+    if (!sec) return;
+    var cards = cardsOf(sec);
+    var all = cards.length > 0 && cards.every(function (d) { return d.open; });
+    cards.forEach(function (d) { d.open = !all; });
+    syncToggle(sec);
+  });
+  document.addEventListener('toggle', function (ev) {
+    var d = ev.target;
+    if (!d || !d.classList || !d.classList.contains('item-card')) return;
+    var sec = d.closest('.chapter-sec');
+    if (sec) syncToggle(sec);
+  }, true);
+
+  function cardForHash(hash) {
+    if (!hash || hash.length < 2) return null;
+    var id;
+    try { id = decodeURIComponent(hash.slice(1)); } catch (e) { id = hash.slice(1); }
+    var t = document.getElementById(id);
+    if (!t) return null;
+    if (t.matches && t.matches('details.item-card')) return t;
+    return t.closest ? t.closest('details.item-card') : null;
+  }
+  function reduced() {
+    return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+  function revealHash(scroll) {
+    var card = cardForHash(location.hash);
+    if (!card) return;
+    if (!card.open) card.open = true;
+    if (scroll) {
+      setTimeout(function () {
+        card.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
+      }, 0);
+    }
+  }
+  /* 站內錨點點擊（含 app.js 以 replaceState 改 hash 的情況） */
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest ? ev.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var card = cardForHash(a.getAttribute('href'));
+    if (card && !card.open) card.open = true;
+  }, true);
+  /* 今日必看輪播：app.js 只換 href，這裡同步「閱讀本則解析」的錨點 */
+  function syncPickJump() {
+    var root = document.querySelector('[data-carousel]');
+    if (!root) return;
+    var jump = root.querySelector('[data-f="jump"]');
+    var btns = Array.prototype.slice.call(root.querySelectorAll('.pick-ctrl button'));
+    var k = -1;
+    btns.forEach(function (b, i) { if (b.getAttribute('aria-pressed') === 'true') k = i; });
+    var tpls = root.querySelectorAll('[data-pick-item]');
+    if (!jump || k < 0 || !tpls[k]) return;
+    var h = tpls[k].getAttribute('data-jump');
+    if (h) jump.setAttribute('href', h);
+  }
+  if (window.MutationObserver) {
+    var pc = document.querySelector('[data-carousel] .pick-ctrl');
+    if (pc) new MutationObserver(syncPickJump).observe(pc, { attributes: true, subtree: true, attributeFilter: ['aria-pressed'] });
+  }
+  window.addEventListener('hashchange', function () { revealHash(true); });
+  window.addEventListener('popstate', function () { revealHash(true); });
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { syncAll(); syncPickJump(); revealHash(true); });
+  } else { syncAll(); syncPickJump(); revealHash(true); }
+  window.addEventListener('load', function () { revealHash(true); });
+})();
+</script>
 </body>
 </html>
