@@ -427,3 +427,36 @@ button{font:inherit}
   .av-card{width:36px;height:36px}
   .ic-head{gap:18px}
 }
+
+/* ---------- 日期存檔：單行標籤＋全部歷史存檔對話框 ---------- */
+.arch-row .lbl{white-space:nowrap;flex:0 0 auto}
+.arch-row .leader{min-width:12px}
+.arch-all{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;min-height:44px;margin-top:2px;padding:0 18px;border:1px solid rgba(194,163,107,.5);background:transparent;color:var(--gold);font:inherit;font-size:13px;letter-spacing:2px;cursor:pointer;transition:background-color .35s,color .35s,border-color .35s}
+.arch-all:hover{background-color:var(--gold);border-color:var(--gold);color:var(--bg)}
+.arch-all-n{letter-spacing:1px;opacity:.85}
+html.arch-lock,html.arch-lock body{overflow:hidden}
+.arch-dialog{width:min(560px,calc(100vw - 32px));max-width:none;max-height:min(82vh,760px);max-height:min(82dvh,760px);margin:auto;padding:0;border:1px solid rgba(194,163,107,.5);background:#0C171B;color:var(--ivory);box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.arch-dialog::backdrop{background:rgba(4,8,10,.74);backdrop-filter:blur(3px)}
+.arch-dialog[open]{animation:fade .35s ease both}
+.arch-dialog-in{display:flex;flex-direction:column;max-height:min(82vh,760px);max-height:min(82dvh,760px)}
+.arch-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 12px 14px 22px;border-bottom:1px solid var(--line)}
+.arch-dialog-t{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;min-width:0}
+.arch-dialog-t .script{color:var(--gold);font-size:18px}
+.arch-dialog-t h2{margin:0;font-size:20px;font-weight:400;letter-spacing:3px;color:var(--ivory)}
+.arch-dialog-n{font-size:13px;color:var(--muted);letter-spacing:1px}
+.arch-close{flex:0 0 auto;width:44px;height:44px;border:0;background:transparent;color:var(--gold);font-size:20px;line-height:1;cursor:pointer}
+.arch-close:hover{color:var(--gold-pale)}
+.arch-dialog-body{overflow-y:auto;overscroll-behavior:contain;padding:6px 22px 20px;-webkit-overflow-scrolling:touch}
+.arch-month{margin-top:16px}
+.arch-month-h{display:flex;align-items:center;gap:12px;margin:0 0 4px;font-size:14px;font-weight:400;letter-spacing:3px;color:var(--gold)}
+.arch-month-h .leader{flex:1;height:1px;background:var(--line)}
+.arch-month-n{font-size:12px;letter-spacing:1px;color:var(--muted)}
+.arch-row-dlg{min-height:56px;padding:0 4px}
+@media (max-width:420px){
+  .arch-row{gap:10px;padding:0 2px}
+  .arch-row .lbl{font-size:15px;letter-spacing:.5px}
+  .arch-row .aud{margin-left:8px;padding:2px 7px}
+  .arch-dialog-head{padding:14px 6px 12px 16px}
+  .arch-dialog-body{padding:4px 16px 16px}
+  .arch-dialog-t h2{font-size:18px}
+}
