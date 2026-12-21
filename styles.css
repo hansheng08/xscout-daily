@@ -411,3 +411,19 @@ button{font:inherit}
 }
 @media (prefers-reduced-motion:reduce){.ic-chev,.ch-toggle{transition:none}}
 
+
+/* ---------- 帳號大頭照（首頁追蹤名單＋各期卡片作者列） ---------- */
+.av{flex:0 0 auto;display:inline-block;border-radius:50%;object-fit:cover;background:#0E1C22;box-shadow:0 0 0 1px rgba(194,163,107,.55),0 0 0 3px rgba(194,163,107,.08)}
+.av-mono{display:inline-flex;align-items:center;justify-content:center;color:var(--gold);font-size:15px;letter-spacing:0;line-height:1}
+.av-acct{width:38px;height:38px}
+.av-card{width:34px;height:34px}
+.ic-head{align-items:center;gap:12px}
+@media (max-width:420px){
+  .av-acct{width:36px;height:36px}
+  .av-card{width:32px;height:32px}
+  .ic-head{gap:10px}
+}
+@media (min-width:1024px){
+  .av-card{width:36px;height:36px}
+  .ic-head{gap:18px}
+}
