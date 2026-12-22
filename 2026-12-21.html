@@ -75,6 +75,7 @@
       <input class="ap-seek" data-ap-seek type="range" min="0" max="513.288" step="0.1" value="0" aria-label="播放進度">
       <span class="ap-time" data-ap-dur aria-hidden="true">08:33</span>
     </div>
+    <button type="button" class="ap-now" data-ap-now hidden disabled aria-label="前往正在播放的貼文"><span class="dot" aria-hidden="true"></span><span class="lbl" data-ap-now-lbl>正在播放</span><span class="sep" aria-hidden="true">·</span><span class="who" data-ap-now-who>開場導讀</span><span class="go" data-ap-now-go hidden>前往本則 ↓</span></button>
   </div>
   <script>
 (function () {
@@ -287,8 +288,165 @@
     } catch (e) {}
   }
 
+  /* per-item "play from here" buttons + top player now-playing sync */
+  var nowBtn = root.querySelector('[data-ap-now]');
+  var nowLbl = root.querySelector('[data-ap-now-lbl]');
+  var nowWho = root.querySelector('[data-ap-now-who]');
+  var nowGo = root.querySelector('[data-ap-now-go]');
+  var pendingSeek = null;
+  var chapters = [];
+  function initChapters() {
+    if (chapters.length) return;
+    chapters = Array.prototype.map.call(document.querySelectorAll('[data-ic-play]'), function (btn) {
+      var start = parseFloat(btn.getAttribute('data-start') || '');
+      var textEl = btn.querySelector('[data-ip-t]');
+      var ch = {
+        pid: btn.getAttribute('data-pid') || '',
+        start: isFinite(start) ? start : 0,
+        label: btn.getAttribute('data-label') || '',
+        timeText: textEl ? textEl.textContent : '',
+        btn: btn,
+        card: btn.closest ? btn.closest('details.item-card') : null,
+        textEl: textEl
+      };
+      btn.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        jumpAndPlay(ch);
+      });
+      btn.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter' || ev.key === ' ') {
+          ev.preventDefault();
+          ev.stopPropagation();
+          jumpAndPlay(ch);
+        }
+      });
+      return ch;
+    }).sort(function (a, b) { return a.start - b.start; });
+    syncChapters();
+  }
+
+  function activeChapter(t) {
+    if (!chapters.length || !isFinite(t)) return null;
+    var cur = null;
+    for (var i = 0; i < chapters.length; i++) {
+      if (t + 0.15 >= chapters[i].start) cur = chapters[i];
+      else break;
+    }
+    return cur;
+  }
+
+  function syncChapters() {
+    if (!chapters.length) return;
+    var t = seeking ? parseFloat(seek.value) : (pendingSeek !== null ? pendingSeek : (resumeTo !== null && audio.currentTime < 0.1 ? resumeTo : audio.currentTime));
+    var playing = !audio.paused && !audio.ended;
+    var engaged = playing || t > 0.5 || resumeTo !== null || pendingSeek !== null;
+    var cur = engaged ? activeChapter(t) : null;
+
+    for (var i = 0; i < chapters.length; i++) {
+      var c = chapters[i];
+      var isAct = cur === c;
+      if (c.card) {
+        c.card.classList.toggle('is-nowplaying', isAct);
+        c.card.classList.toggle('is-playing', isAct && playing);
+      }
+      c.btn.setAttribute('aria-pressed', (isAct && playing) ? 'true' : 'false');
+      if (c.textEl) {
+        c.textEl.textContent = isAct ? (playing ? '播放中' : '繼續') : c.timeText;
+      }
+    }
+
+    if (nowBtn && nowWho && nowLbl && nowGo) {
+      nowBtn.hidden = !engaged;
+      if (engaged) {
+        nowLbl.textContent = playing ? '正在播放' : '已暫停';
+        if (cur) {
+          nowWho.textContent = cur.label;
+          nowGo.hidden = false;
+          nowBtn.setAttribute('data-target', cur.pid);
+          nowBtn.setAttribute('aria-label', '正在播放 ' + cur.label + '，點擊前往本則');
+          nowBtn.disabled = false;
+        } else {
+          nowWho.textContent = '開場導讀';
+          nowGo.hidden = true;
+          nowBtn.removeAttribute('data-target');
+          nowBtn.setAttribute('aria-label', '開場導讀');
+          nowBtn.disabled = true;
+        }
+      }
+    }
+  }
+
+  function applyPendingSeek() {
+    if (pendingSeek === null) return;
+    var target = clampSeek(pendingSeek);
+    try {
+      audio.currentTime = target;
+      pendingSeek = null;
+    } catch (e) {}
+    paint();
+    syncChapters();
+  }
+
+  function jumpAndPlay(ch) {
+    var cur = activeChapter(audio.currentTime);
+    if (cur === ch && resumeTo === null && pendingSeek === null && audio.currentTime >= ch.start - 0.5) {
+      if (!audio.paused && !audio.ended) {
+        audio.pause();
+      } else {
+        var p0 = audio.play();
+        if (p0 && p0.catch) p0.catch(function () { setStatus('無法播放，請再點一次', true); });
+      }
+      syncChapters();
+      return;
+    }
+    resumeTo = null;
+    pendingSeek = ch.start;
+    if (audio.readyState >= 1) {
+      applyPendingSeek();
+    } else {
+      try { audio.currentTime = clampSeek(ch.start); } catch (e) {}
+    }
+    var p = audio.play();
+    if (p && p.then) {
+      p.then(function () { applyPendingSeek(); syncChapters(); }).catch(function () {
+        setStatus('無法播放，請再點一次', true);
+        syncChapters();
+      });
+    }
+    paint();
+    syncChapters();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initChapters);
+  } else {
+    initChapters();
+  }
+
+  if (nowBtn) {
+    nowBtn.addEventListener('click', function () {
+      var pid = nowBtn.getAttribute('data-target');
+      if (!pid) return;
+      var card = document.getElementById(pid);
+      if (!card) return;
+      var red = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      card.scrollIntoView({ behavior: red ? 'auto' : 'smooth', block: 'start' });
+    });
+  }
+
+  audio.addEventListener('loadedmetadata', function () { applyPendingSeek(); syncChapters(); });
+  audio.addEventListener('canplay', applyPendingSeek);
+  audio.addEventListener('timeupdate', syncChapters);
+  audio.addEventListener('play', syncChapters);
+  audio.addEventListener('pause', syncChapters);
+  audio.addEventListener('ended', syncChapters);
+  audio.addEventListener('seeked', syncChapters);
+  seek.addEventListener('input', syncChapters);
+
   setPlayingUI(false);
   paint();
+  syncChapters();
 })();
   </script>
 </section>
@@ -346,7 +504,7 @@
             <span class="ic-who"><span class="ic-author">Addy Osmani</span><span class="ic-sub">@addyosmani · 引用 · 12.20 09:00 台北</span></span>
           </span>
           <span class="ic-point">Addy Osmani 分享如何用 Claude Code 的 Stop Hook，在 Agent 嘗試宣告完成前自動執行快速測試、型別與 Lint 檢查，省去手動複製貼上錯誤訊息的麻煩。</span>
-          <span class="ic-more"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="ic-more has-play"><button type="button" class="ic-play" data-ic-play data-pid="p-01" data-start="90.4" data-label="01 Addy Osmani" aria-label="從 01 Addy Osmani 開始播放（01:30）" aria-pressed="false"><span class="ip-ico"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.4-6.8c.6-.4.6-1.3 0-1.7L9.6 4.3C8.9 3.9 8 4.4 8 5.2z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h3.4v15H7zM13.6 4.5H17v15h-3.4z"/></svg></span><span class="ip-t" data-ip-t>01:30</span></button><span class="ic-more-r"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
         </summary>
         <div class="ic-body">
         <div class="ic-bg"><span class="ic-lbl">背景</span><p>寫在 <code>CLAUDE.md</code> 的規則在長會話中常被忽略，改用 <code>.claude/settings.json</code> 的 Hook 才能強制生效。最大暗坑在於多數測試框架失敗時回傳 Exit Code 1，但 Claude Code 只有收到 Exit Code 2 才會把任務退回給 Claude 繼續修。</p></div>
@@ -365,7 +523,7 @@
             <span class="ic-who"><span class="ic-author">Thorsten Ball</span><span class="ic-sub">@thorstenball · 原創 · 12.20 17:21 台北</span></span>
           </span>
           <span class="ic-point">Thorsten Ball 預測 2027 年將全面浮現 AI 寫碼的二階效應：本機開發被視為重大資安風險、不逐行讀碼成為日常，測試與實作逐漸融合成「原始湯」，而無法讓 Agent 介入的軟體將顯得過時。</span>
-          <span class="ic-more"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="ic-more has-play"><button type="button" class="ic-play" data-ic-play data-pid="p-02" data-start="161.4" data-label="02 Thorsten Ball" aria-label="從 02 Thorsten Ball 開始播放（02:41）" aria-pressed="false"><span class="ip-ico"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.4-6.8c.6-.4.6-1.3 0-1.7L9.6 4.3C8.9 3.9 8 4.4 8 5.2z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h3.4v15H7zM13.6 4.5H17v15h-3.4z"/></svg></span><span class="ip-t" data-ip-t>02:41</span></button><span class="ic-more-r"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
         </summary>
         <div class="ic-body">
         <div class="ic-bg"><span class="ic-lbl">背景</span><p>他指出 2026 年已證明模型寫碼勝過人類，明年企業會意識到單純把工程師打字換成在 CLI 下提示詞遠遠不夠，連盯著工具呼叫細節與 Context Window 占比都會顯得荒謬，整個開發流程與組織架構必須跟著重組。</p></div>
@@ -384,7 +542,7 @@
             <span class="ic-who"><span class="ic-author">Lauren Tan</span><span class="ic-sub">@poteto · 原創 · 12.20 23:59 台北</span></span>
           </span>
           <span class="ic-point">Lauren Tan 提出一條極簡的 Agent 協作心法：每當你發現自己在糾正 Agent，就直接告訴它「shift left」（把防線往左移）。</span>
-          <span class="ic-more"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="ic-more has-play"><button type="button" class="ic-play" data-ic-play data-pid="p-03" data-start="235.8" data-label="03 Lauren Tan" aria-label="從 03 Lauren Tan 開始播放（03:56）" aria-pressed="false"><span class="ip-ico"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.4-6.8c.6-.4.6-1.3 0-1.7L9.6 4.3C8.9 3.9 8 4.4 8 5.2z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h3.4v15H7zM13.6 4.5H17v15h-3.4z"/></svg></span><span class="ip-t" data-ip-t>03:56</span></button><span class="ic-more-r"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
         </summary>
         <div class="ic-body">
         <div class="ic-bg"><span class="ic-lbl">背景</span><p>「Shift Left」在軟體工程中代表將驗證與除錯提前到流程最早期，越早攔截成本越低；Dex Horthy 隨後引用呼應，強調不該把所有回饋都留到最後人工 Review 階段才處理。</p></div>
@@ -403,7 +561,7 @@
             <span class="ic-who"><span class="ic-author">Dex Horthy</span><span class="ic-sub">@dexhorthy · 長串 · 12.21 03:00 台北</span></span>
           </span>
           <span class="ic-point">Dex Horthy 指出「測試寫越多，軟體反而越脆弱」，並推薦透過 Property-Based Testing（屬性測試，驗證系統必須滿足的高階規則而非單一固定案例）來取代鎖死實作細節的傳統測試。</span>
-          <span class="ic-more"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="ic-more has-play"><button type="button" class="ic-play" data-ic-play data-pid="p-04" data-start="283.7" data-label="04 Dex Horthy" aria-label="從 04 Dex Horthy 開始播放（04:44）" aria-pressed="false"><span class="ip-ico"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.4-6.8c.6-.4.6-1.3 0-1.7L9.6 4.3C8.9 3.9 8 4.4 8 5.2z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h3.4v15H7zM13.6 4.5H17v15h-3.4z"/></svg></span><span class="ip-t" data-ip-t>04:44</span></button><span class="ic-more-r"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
         </summary>
         <div class="ic-body">
         <div class="ic-bg"><span class="ic-lbl">背景</span><p>他在討論串回覆中進一步補充 AI 協作下的痛點：過去熟練重構工具的工程師調整測試還算輕鬆，但現在的 AI 模型普遍抗拒修改既有測試，結果為了不弄壞舊測試而堆出過多複雜度。</p></div>
@@ -422,7 +580,7 @@
             <span class="ic-who"><span class="ic-author">Dex Horthy</span><span class="ic-sub">@dexhorthy · 原創 · 12.21 05:28 台北</span></span>
           </span>
           <span class="ic-point">Dex Horthy 分享上手 Factory（Droid）平台的實戰巧思：開一個專屬的夥伴會話，賦予 <code>FACTORY_API_KEY</code> 並請它搭配官方文件與 OpenAPI 規格，協助配置環境、Connector 與外掛。</span>
-          <span class="ic-more"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="ic-more has-play"><button type="button" class="ic-play" data-ic-play data-pid="p-05" data-start="329.0" data-label="05 Dex Horthy" aria-label="從 05 Dex Horthy 開始播放（05:29）" aria-pressed="false"><span class="ip-ico"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.4-6.8c.6-.4.6-1.3 0-1.7L9.6 4.3C8.9 3.9 8 4.4 8 5.2z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h3.4v15H7zM13.6 4.5H17v15h-3.4z"/></svg></span><span class="ip-t" data-ip-t>05:29</span></button><span class="ic-more-r"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
         </summary>
         <div class="ic-body">
         <div class="ic-bg"><span class="ic-lbl">背景</span><p>進階 Agent 平台往往具備大量自動化與企業控管功能，新手容易望之卻步；跑順後，Dex 甚至直接請同一個會話建立每日或每週的自動化任務，主動分析自己的使用紀錄與瓶頸並提出新功能建議。</p></div>
@@ -459,7 +617,7 @@
             <span class="ic-who"><span class="ic-author">寶玉</span><span class="ic-sub">@dotey · 原創 · 12.21 04:16 台北</span></span>
           </span>
           <span class="ic-point">寶玉分享最近在 Claude Code 的使用習慣改變：相較於派發 SubAgent，現在更常改用 Sub Session（獨立子會話）來處理並行任務，Codex 同樣支援這種做法。</span>
-          <span class="ic-more"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="ic-more has-play"><button type="button" class="ic-play" data-ic-play data-pid="p-06" data-start="377.2" data-label="06 寶玉" aria-label="從 06 寶玉 開始播放（06:17）" aria-pressed="false"><span class="ip-ico"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.4-6.8c.6-.4.6-1.3 0-1.7L9.6 4.3C8.9 3.9 8 4.4 8 5.2z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h3.4v15H7zM13.6 4.5H17v15h-3.4z"/></svg></span><span class="ip-t" data-ip-t>06:17</span></button><span class="ic-more-r"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
         </summary>
         <div class="ic-body">
         <div class="ic-bg"><span class="ic-lbl">背景</span><p>兩者最大差別在於可控性與透明度——Sub Session 的互動方式接近一般主會話，開發者可以隨時監控進度、中途追加提示詞，並即時調整所使用的模型類型與推理強度。</p></div>
@@ -478,7 +636,7 @@
             <span class="ic-who"><span class="ic-author">寶玉</span><span class="ic-sub">@dotey · 原創 · 12.21 06:28 台北</span></span>
           </span>
           <span class="ic-point">寶玉推薦給開發者的實用小工具：如果你的 Agent 需要抓取 X 貼文內容（連長篇 X Article 也支援），可以直接改用開源免費的 fxtwitter API。</span>
-          <span class="ic-more"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="ic-more has-play"><button type="button" class="ic-play" data-ic-play data-pid="p-07" data-start="417.4" data-label="07 寶玉" aria-label="從 07 寶玉 開始播放（06:57）" aria-pressed="false"><span class="ip-ico"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.4-6.8c.6-.4.6-1.3 0-1.7L9.6 4.3C8.9 3.9 8 4.4 8 5.2z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h3.4v15H7zM13.6 4.5H17v15h-3.4z"/></svg></span><span class="ip-t" data-ip-t>06:57</span></button><span class="ic-more-r"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
         </summary>
         <div class="ic-body">
         <div class="ic-bg"><span class="ic-lbl">背景</span><p>fxtwitter API 的速率限制為單一 IP 每分鐘 1,000 次請求，對一般個人自動化與 Agent 查詢場景相當充裕，而且整合門檻極低，只要告訴 Agent 透過 fxtwitter 請求即可。</p></div>
@@ -497,7 +655,7 @@
             <span class="ic-who"><span class="ic-author">寶玉</span><span class="ic-sub">@dotey · 引用 · 12.20 14:09 台北</span></span>
           </span>
           <span class="ic-point">寶玉轉評一段以 Astra 6.3 搭配 C++ 生成的 3D 影片實測，指出其成片品質已相當接近當年 Sora 的官方宣傳片，驗證了「用程式碼算影片」的潛力。</span>
-          <span class="ic-more"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="ic-more has-play"><button type="button" class="ic-play" data-ic-play data-pid="p-08" data-start="455.6" data-label="08 寶玉" aria-label="從 08 寶玉 開始播放（07:36）" aria-pressed="false"><span class="ip-ico"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.4-6.8c.6-.4.6-1.3 0-1.7L9.6 4.3C8.9 3.9 8 4.4 8 5.2z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h3.4v15H7zM13.6 4.5H17v15h-3.4z"/></svg></span><span class="ip-t" data-ip-t>07:36</span></button><span class="ic-more-r"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
         </summary>
         <div class="ic-body">
         <div class="ic-bg"><span class="ic-lbl">背景</span><p>所謂 C++ 3D 影片，是讓 AI 直接撰寫 C++ 程式碼，透過數學公式逐幀計算 3D 場景畫面與配樂並封裝成 MP4，全程不靠傳統影片生成模型反覆「抽卡」。</p></div>
