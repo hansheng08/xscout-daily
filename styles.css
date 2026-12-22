@@ -501,3 +501,13 @@ html.arch-lock,html.arch-lock body{overflow:hidden}
   .ic-more.has-play{padding-left:74px;max-width:900px}
 }
 @media (prefers-reduced-motion:reduce){.ic-play,.ic-play .ip-ico,.ap-now,.ap-now .go{transition:none}}
+
+/* ---------- 首頁追蹤帳號：關鍵字標籤 + 四段小標題 ---------- */
+.acct-in .acct-tags{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 2px;padding:0;list-style:none}
+.acct-tag{display:inline-flex;align-items:center;padding:3px 10px;border:1px solid rgba(194,163,107,.45);border-radius:999px;background:rgba(194,163,107,.05);color:var(--gold-pale);font-size:12px;letter-spacing:.5px;line-height:1.5;white-space:nowrap}
+.acct-dl{display:flex;flex-direction:column;gap:12px;width:100%;max-width:640px;margin:2px 0 4px}
+.acct-row{display:flex;flex-direction:column;gap:3px;padding-left:10px;border-left:1px solid rgba(194,163,107,.28)}
+.acct-dl dt{color:var(--gold);font-size:12px;letter-spacing:2px;line-height:1.6}
+.acct-dl dd{margin:0;color:var(--text-2);font-size:14px;line-height:1.85}
+@media (min-width:900px){.acct-dl{gap:14px}}
+
