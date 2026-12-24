@@ -58,6 +58,400 @@
   <div class="stat" role="listitem"><b data-count="4">4</b><span>個主題</span></div>
 </div>
 
+<section class="audio-brief" id="audio-brief" aria-label="晨間語音播報">
+  <div class="ap" data-audio-player data-date="2026-12-23" data-issue="No.05" data-duration="265.584">
+    <div class="ap-head">
+      <span class="ap-title"><span class="script" aria-hidden="true">morning audio</span><span class="ap-label">晨間語音播報 · Achird</span></span>
+      <span class="ap-status" data-ap-status aria-live="polite">點擊播放</span>
+    </div>
+    <audio preload="metadata" src="audio/2026-12-23.mp3"></audio>
+    <div class="ap-row">
+      <button type="button" class="ap-btn ap-skip" data-ap-back aria-label="倒退 15 秒"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg><span>15</span></button>
+      <button type="button" class="ap-btn ap-play" data-ap-play aria-label="播放晨間語音播報" aria-pressed="false"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.4-6.8c.6-.4.6-1.3 0-1.7L9.6 4.3C8.9 3.9 8 4.4 8 5.2z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h3.4v15H7zM13.6 4.5H17v15h-3.4z"/></svg></button>
+      <button type="button" class="ap-btn ap-skip" data-ap-fwd aria-label="快轉 15 秒"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2l5 4-5 4V7a6 6 0 1 0 6 6h2a8 8 0 1 1-8-8z"/></svg><span>15</span></button>
+      <span class="ap-spacer" aria-hidden="true"></span>
+      <button type="button" class="ap-btn ap-rate" data-ap-rate aria-label="播放速度 1 倍，點擊切換">1×</button>
+    </div>
+    <div class="ap-progress">
+      <span class="ap-time" data-ap-cur aria-hidden="true">00:00</span>
+      <input class="ap-seek" data-ap-seek type="range" min="0" max="265.584" step="0.1" value="0" aria-label="播放進度">
+      <span class="ap-time" data-ap-dur aria-hidden="true">04:26</span>
+    </div>
+  </div>
+  <script>
+(function () {
+  'use strict';
+  var root = document.querySelector('[data-audio-player]');
+  if (!root) return;
+  var audio = root.querySelector('audio');
+  var playBtn = root.querySelector('[data-ap-play]');
+  var backBtn = root.querySelector('[data-ap-back]');
+  var fwdBtn = root.querySelector('[data-ap-fwd]');
+  var rateBtn = root.querySelector('[data-ap-rate]');
+  var seek = root.querySelector('[data-ap-seek]');
+  var curEl = root.querySelector('[data-ap-cur]');
+  var durEl = root.querySelector('[data-ap-dur]');
+  var statusEl = root.querySelector('[data-ap-status]');
+  var date = root.getAttribute('data-date') || '';
+  var issueLabel = root.getAttribute('data-issue') || '';
+  var POS_KEY = 'xscout-audio-pos-' + date;
+  var RATE_KEY = 'xscout-audio-rate';
+  var RATES = [1, 1.25, 1.5, 2, 0.8];
+  var rateIdx = 0;
+  var seeking = false;
+  var lastSave = 0;
+  var resumeTo = null;
+  var metaDur = parseFloat(root.getAttribute('data-duration') || '');
+
+  function fmt(t) {
+    if (!isFinite(t) || t < 0) return '--:--';
+    t = Math.floor(t);
+    var m = Math.floor(t / 60), s = t % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function duration() {
+    var d = audio.duration;
+    if (isFinite(d) && d > 0) return d;
+    return isFinite(metaDur) && metaDur > 0 ? metaDur : NaN;
+  }
+  function setStatus(text, isErr) {
+    if (!statusEl) return;
+    statusEl.textContent = text;
+    statusEl.classList.toggle('is-error', !!isErr);
+  }
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+
+  function paint() {
+    var d = duration();
+    var t = seeking ? parseFloat(seek.value) : audio.currentTime;
+    var pct = (isFinite(d) && d > 0) ? Math.max(0, Math.min(100, t / d * 100)) : 0;
+    if (isFinite(d) && d > 0) { seek.max = String(d); }
+    if (!seeking) seek.value = String(t || 0);
+    seek.style.setProperty('--p', pct.toFixed(2) + '%');
+    seek.setAttribute('aria-valuetext', fmt(t) + ' / ' + fmt(d));
+    curEl.textContent = fmt(t);
+    durEl.textContent = fmt(d);
+  }
+  function setPlayingUI(playing) {
+    root.classList.toggle('is-playing', playing);
+    playBtn.setAttribute('aria-label', playing ? '暫停晨間語音播報' : '播放晨間語音播報');
+    playBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+  }
+  function savePos(force) {
+    var now = Date.now();
+    if (!force && now - lastSave < 2000) return;
+    lastSave = now;
+    var d = duration();
+    if (audio.currentTime > 1 && !(isFinite(d) && audio.currentTime >= d - 2)) {
+      lsSet(POS_KEY, audio.currentTime.toFixed(1));
+    }
+  }
+  function clampSeek(t) {
+    var d = duration();
+    if (!isFinite(t)) return 0;
+    t = Math.max(0, t);
+    if (isFinite(d) && d > 0) t = Math.min(t, Math.max(0, d - 0.1));
+    return t;
+  }
+  function seekTo(t) {
+    t = clampSeek(t);
+    try { audio.currentTime = t; } catch (e) {}
+    paint();
+    savePos(true);
+    updatePositionState();
+  }
+
+  /* saved playback speed */
+  var savedRate = parseFloat(lsGet(RATE_KEY) || '');
+  if (RATES.indexOf(savedRate) !== -1) rateIdx = RATES.indexOf(savedRate);
+  function applyRate() {
+    audio.playbackRate = RATES[rateIdx];
+    rateBtn.textContent = String(RATES[rateIdx]).replace(/\.0$/, '') + '\u00d7';
+    rateBtn.setAttribute('aria-label', '播放速度 ' + RATES[rateIdx] + ' 倍，點擊切換');
+  }
+  applyRate();
+
+  /* resume position */
+  var saved = parseFloat(lsGet(POS_KEY) || '');
+  if (isFinite(saved) && saved > 1) {
+    resumeTo = saved;
+    setStatus('上次聽到 ' + fmt(saved));
+  }
+
+  function applyResume() {
+    if (resumeTo === null) return;
+    var d = duration();
+    if (isFinite(d) && resumeTo >= d - 2) { resumeTo = null; lsDel(POS_KEY); return; }
+    try { audio.currentTime = resumeTo; } catch (e) {}
+    resumeTo = null;
+  }
+
+  playBtn.addEventListener('click', function () {
+    if (audio.paused || audio.ended) {
+      applyResume();
+      var p = audio.play();
+      if (p && p.catch) p.catch(function () { setStatus('無法播放，請再點一次', true); });
+    } else {
+      audio.pause();
+    }
+  });
+  backBtn.addEventListener('click', function () { applyResume(); seekTo(audio.currentTime - 15); });
+  fwdBtn.addEventListener('click', function () { applyResume(); seekTo(audio.currentTime + 15); });
+  rateBtn.addEventListener('click', function () {
+    rateIdx = (rateIdx + 1) % RATES.length;
+    applyRate();
+    lsSet(RATE_KEY, String(RATES[rateIdx]));
+  });
+
+  seek.addEventListener('input', function () { seeking = true; paint(); });
+  function commitSeek() {
+    if (!seeking) return;
+    seeking = false;
+    resumeTo = null;
+    seekTo(parseFloat(seek.value));
+  }
+  seek.addEventListener('change', commitSeek);
+  seek.addEventListener('pointerup', commitSeek);
+  seek.addEventListener('keyup', commitSeek);
+
+  audio.addEventListener('loadedmetadata', function () { applyResume(); paint(); });
+  audio.addEventListener('durationchange', paint);
+  audio.addEventListener('timeupdate', function () { paint(); if (!audio.paused) savePos(false); });
+  audio.addEventListener('play', function () {
+    applyResume();
+    setPlayingUI(true);
+    setStatus('播放中');
+    setupMediaSession();
+    setPlaybackState('playing');
+  });
+  audio.addEventListener('pause', function () {
+    setPlayingUI(false);
+    if (!audio.ended) { setStatus('已暫停'); savePos(true); }
+    setPlaybackState('paused');
+  });
+  audio.addEventListener('ended', function () {
+    setPlayingUI(false);
+    lsDel(POS_KEY);
+    setStatus('播放完畢');
+    setPlaybackState('paused');
+    paint();
+  });
+  audio.addEventListener('ratechange', function () {
+    var i = RATES.indexOf(audio.playbackRate);
+    if (i !== -1 && i !== rateIdx) { rateIdx = i; applyRate(); }
+    updatePositionState();
+  });
+  audio.addEventListener('seeked', updatePositionState);
+  audio.addEventListener('waiting', function () { if (!audio.paused) setStatus('載入中…'); });
+  audio.addEventListener('playing', function () { setStatus('播放中'); });
+  audio.addEventListener('error', function () { setStatus('語音載入失敗', true); setPlayingUI(false); });
+  window.addEventListener('pagehide', function () { if (!audio.ended) savePos(true); });
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden' && !audio.ended) savePos(true); });
+
+  /* lock screen / notification controls (Android Chrome, PWA background playback) */
+  var msReady = false;
+  function setupMediaSession() {
+    if (msReady || !('mediaSession' in navigator)) return;
+    msReady = true;
+    var ms = navigator.mediaSession;
+    try {
+      if (window.MediaMetadata) {
+        ms.metadata = new MediaMetadata({
+          title: '晨間語音播報 ' + issueLabel,
+          artist: 'XScout 每日 AI 情報',
+          album: issueLabel + ' \u00b7 ' + date,
+          artwork: [
+            { src: new URL('./icons/icon-192.png', location.href).href, sizes: '192x192', type: 'image/png' },
+            { src: new URL('./icons/icon-512.png', location.href).href, sizes: '512x512', type: 'image/png' }
+          ]
+        });
+      }
+    } catch (e) {}
+    var on = function (name, fn) { try { ms.setActionHandler(name, fn); } catch (e) {} };
+    on('play', function () { applyResume(); var p = audio.play(); if (p && p.catch) p.catch(function () {}); });
+    on('pause', function () { audio.pause(); });
+    on('stop', function () { audio.pause(); });
+    on('seekbackward', function (d) { seekTo(audio.currentTime - ((d && d.seekOffset) || 15)); });
+    on('seekforward', function (d) { seekTo(audio.currentTime + ((d && d.seekOffset) || 15)); });
+    on('seekto', function (d) { if (d && isFinite(d.seekTime)) { if (d.fastSeek && audio.fastSeek) { audio.fastSeek(d.seekTime); } else { seekTo(d.seekTime); } } });
+  }
+  function setPlaybackState(state) {
+    if ('mediaSession' in navigator) { try { navigator.mediaSession.playbackState = state; } catch (e) {} }
+  }
+  function updatePositionState() {
+    if (!('mediaSession' in navigator) || !navigator.mediaSession.setPositionState) return;
+    var d = audio.duration;
+    if (!isFinite(d) || d <= 0) return;
+    try {
+      navigator.mediaSession.setPositionState({ duration: d, playbackRate: audio.playbackRate || 1, position: Math.min(audio.currentTime, d) });
+    } catch (e) {}
+  }
+
+  /* per-item "play from here" buttons + top player now-playing sync */
+  var nowBtn = root.querySelector('[data-ap-now]');
+  var nowLbl = root.querySelector('[data-ap-now-lbl]');
+  var nowWho = root.querySelector('[data-ap-now-who]');
+  var nowGo = root.querySelector('[data-ap-now-go]');
+  var pendingSeek = null;
+  var chapters = [];
+  function initChapters() {
+    if (chapters.length) return;
+    chapters = Array.prototype.map.call(document.querySelectorAll('[data-ic-play]'), function (btn) {
+      var start = parseFloat(btn.getAttribute('data-start') || '');
+      var textEl = btn.querySelector('[data-ip-t]');
+      var ch = {
+        pid: btn.getAttribute('data-pid') || '',
+        start: isFinite(start) ? start : 0,
+        label: btn.getAttribute('data-label') || '',
+        timeText: textEl ? textEl.textContent : '',
+        btn: btn,
+        card: btn.closest ? btn.closest('details.item-card') : null,
+        textEl: textEl
+      };
+      btn.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        jumpAndPlay(ch);
+      });
+      btn.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter' || ev.key === ' ') {
+          ev.preventDefault();
+          ev.stopPropagation();
+          jumpAndPlay(ch);
+        }
+      });
+      return ch;
+    }).sort(function (a, b) { return a.start - b.start; });
+    syncChapters();
+  }
+
+  function activeChapter(t) {
+    if (!chapters.length || !isFinite(t)) return null;
+    var cur = null;
+    for (var i = 0; i < chapters.length; i++) {
+      if (t + 0.15 >= chapters[i].start) cur = chapters[i];
+      else break;
+    }
+    return cur;
+  }
+
+  function syncChapters() {
+    if (!chapters.length) return;
+    var t = seeking ? parseFloat(seek.value) : (pendingSeek !== null ? pendingSeek : (resumeTo !== null && audio.currentTime < 0.1 ? resumeTo : audio.currentTime));
+    var playing = !audio.paused && !audio.ended;
+    var engaged = playing || t > 0.5 || resumeTo !== null || pendingSeek !== null;
+    var cur = engaged ? activeChapter(t) : null;
+
+    for (var i = 0; i < chapters.length; i++) {
+      var c = chapters[i];
+      var isAct = cur === c;
+      if (c.card) {
+        c.card.classList.toggle('is-nowplaying', isAct);
+        c.card.classList.toggle('is-playing', isAct && playing);
+      }
+      c.btn.setAttribute('aria-pressed', (isAct && playing) ? 'true' : 'false');
+      if (c.textEl) {
+        c.textEl.textContent = isAct ? (playing ? '播放中' : '繼續') : c.timeText;
+      }
+    }
+
+    if (nowBtn && nowWho && nowLbl && nowGo) {
+      nowBtn.hidden = !engaged;
+      if (engaged) {
+        nowLbl.textContent = playing ? '正在播放' : '已暫停';
+        if (cur) {
+          nowWho.textContent = cur.label;
+          nowGo.hidden = false;
+          nowBtn.setAttribute('data-target', cur.pid);
+          nowBtn.setAttribute('aria-label', '正在播放 ' + cur.label + '，點擊前往本則');
+          nowBtn.disabled = false;
+        } else {
+          nowWho.textContent = '開場導讀';
+          nowGo.hidden = true;
+          nowBtn.removeAttribute('data-target');
+          nowBtn.setAttribute('aria-label', '開場導讀');
+          nowBtn.disabled = true;
+        }
+      }
+    }
+  }
+
+  function applyPendingSeek() {
+    if (pendingSeek === null) return;
+    var target = clampSeek(pendingSeek);
+    try {
+      audio.currentTime = target;
+      pendingSeek = null;
+    } catch (e) {}
+    paint();
+    syncChapters();
+  }
+
+  function jumpAndPlay(ch) {
+    var cur = activeChapter(audio.currentTime);
+    if (cur === ch && resumeTo === null && pendingSeek === null && audio.currentTime >= ch.start - 0.5) {
+      if (!audio.paused && !audio.ended) {
+        audio.pause();
+      } else {
+        var p0 = audio.play();
+        if (p0 && p0.catch) p0.catch(function () { setStatus('無法播放，請再點一次', true); });
+      }
+      syncChapters();
+      return;
+    }
+    resumeTo = null;
+    pendingSeek = ch.start;
+    if (audio.readyState >= 1) {
+      applyPendingSeek();
+    } else {
+      try { audio.currentTime = clampSeek(ch.start); } catch (e) {}
+    }
+    var p = audio.play();
+    if (p && p.then) {
+      p.then(function () { applyPendingSeek(); syncChapters(); }).catch(function () {
+        setStatus('無法播放，請再點一次', true);
+        syncChapters();
+      });
+    }
+    paint();
+    syncChapters();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initChapters);
+  } else {
+    initChapters();
+  }
+
+  if (nowBtn) {
+    nowBtn.addEventListener('click', function () {
+      var pid = nowBtn.getAttribute('data-target');
+      if (!pid) return;
+      var card = document.getElementById(pid);
+      if (!card) return;
+      var red = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      card.scrollIntoView({ behavior: red ? 'auto' : 'smooth', block: 'start' });
+    });
+  }
+
+  audio.addEventListener('loadedmetadata', function () { applyPendingSeek(); syncChapters(); });
+  audio.addEventListener('canplay', applyPendingSeek);
+  audio.addEventListener('timeupdate', syncChapters);
+  audio.addEventListener('play', syncChapters);
+  audio.addEventListener('pause', syncChapters);
+  audio.addEventListener('ended', syncChapters);
+  audio.addEventListener('seeked', syncChapters);
+  seek.addEventListener('input', syncChapters);
+
+  setPlayingUI(false);
+  paint();
+  syncChapters();
+})();
+  </script>
+</section>
+
 <section class="sec" id="top3" aria-labelledby="top3-title">
   <div class="wrap top3">
     <div class="kicker center">
