@@ -57,6 +57,401 @@
   <div class="stat" role="listitem"><b data-count="3">3</b><span>個主題</span></div>
 </div>
 
+<section class="audio-brief" id="audio-brief" aria-label="晨間語音播報">
+  <div class="ap" data-audio-player data-date="2026-12-25" data-issue="No.07" data-duration="807.768">
+    <div class="ap-head">
+      <span class="ap-title"><span class="script" aria-hidden="true">morning audio</span><span class="ap-label">晨間語音播報 · Achird</span></span>
+      <span class="ap-status" data-ap-status aria-live="polite">點擊播放</span>
+    </div>
+    <audio preload="metadata" src="audio/2026-12-25.mp3"></audio>
+    <div class="ap-row">
+      <button type="button" class="ap-btn ap-skip" data-ap-back aria-label="倒退 15 秒"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg><span>15</span></button>
+      <button type="button" class="ap-btn ap-play" data-ap-play aria-label="播放晨間語音播報" aria-pressed="false"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.4-6.8c.6-.4.6-1.3 0-1.7L9.6 4.3C8.9 3.9 8 4.4 8 5.2z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h3.4v15H7zM13.6 4.5H17v15h-3.4z"/></svg></button>
+      <button type="button" class="ap-btn ap-skip" data-ap-fwd aria-label="快轉 15 秒"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2l5 4-5 4V7a6 6 0 1 0 6 6h2a8 8 0 1 1-8-8z"/></svg><span>15</span></button>
+      <span class="ap-spacer" aria-hidden="true"></span>
+      <button type="button" class="ap-btn ap-rate" data-ap-rate aria-label="播放速度 1 倍，點擊切換">1×</button>
+    </div>
+    <div class="ap-progress">
+      <span class="ap-time" data-ap-cur aria-hidden="true">00:00</span>
+      <input class="ap-seek" data-ap-seek type="range" min="0" max="807.768" step="0.1" value="0" aria-label="播放進度">
+      <span class="ap-time" data-ap-dur aria-hidden="true">13:28</span>
+    </div>
+    <button type="button" class="ap-now" data-ap-now hidden disabled aria-label="前往正在播放的貼文"><span class="dot" aria-hidden="true"></span><span class="lbl" data-ap-now-lbl>正在播放</span><span class="sep" aria-hidden="true">·</span><span class="who" data-ap-now-who>開場導讀</span><span class="go" data-ap-now-go hidden>前往本則 ↓</span></button>
+  </div>
+  <script>
+(function () {
+  'use strict';
+  var root = document.querySelector('[data-audio-player]');
+  if (!root) return;
+  var audio = root.querySelector('audio');
+  var playBtn = root.querySelector('[data-ap-play]');
+  var backBtn = root.querySelector('[data-ap-back]');
+  var fwdBtn = root.querySelector('[data-ap-fwd]');
+  var rateBtn = root.querySelector('[data-ap-rate]');
+  var seek = root.querySelector('[data-ap-seek]');
+  var curEl = root.querySelector('[data-ap-cur]');
+  var durEl = root.querySelector('[data-ap-dur]');
+  var statusEl = root.querySelector('[data-ap-status]');
+  var date = root.getAttribute('data-date') || '';
+  var issueLabel = root.getAttribute('data-issue') || '';
+  var POS_KEY = 'xscout-audio-pos-' + date;
+  var RATE_KEY = 'xscout-audio-rate';
+  var RATES = [1, 1.25, 1.5, 2, 0.8];
+  var rateIdx = 0;
+  var seeking = false;
+  var lastSave = 0;
+  var resumeTo = null;
+  var metaDur = parseFloat(root.getAttribute('data-duration') || '');
+
+  function fmt(t) {
+    if (!isFinite(t) || t < 0) return '--:--';
+    t = Math.floor(t);
+    var m = Math.floor(t / 60), s = t % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function duration() {
+    var d = audio.duration;
+    if (isFinite(d) && d > 0) return d;
+    return isFinite(metaDur) && metaDur > 0 ? metaDur : NaN;
+  }
+  function setStatus(text, isErr) {
+    if (!statusEl) return;
+    statusEl.textContent = text;
+    statusEl.classList.toggle('is-error', !!isErr);
+  }
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+
+  function paint() {
+    var d = duration();
+    var t = seeking ? parseFloat(seek.value) : audio.currentTime;
+    var pct = (isFinite(d) && d > 0) ? Math.max(0, Math.min(100, t / d * 100)) : 0;
+    if (isFinite(d) && d > 0) { seek.max = String(d); }
+    if (!seeking) seek.value = String(t || 0);
+    seek.style.setProperty('--p', pct.toFixed(2) + '%');
+    seek.setAttribute('aria-valuetext', fmt(t) + ' / ' + fmt(d));
+    curEl.textContent = fmt(t);
+    durEl.textContent = fmt(d);
+  }
+  function setPlayingUI(playing) {
+    root.classList.toggle('is-playing', playing);
+    playBtn.setAttribute('aria-label', playing ? '暫停晨間語音播報' : '播放晨間語音播報');
+    playBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+  }
+  function savePos(force) {
+    var now = Date.now();
+    if (!force && now - lastSave < 2000) return;
+    lastSave = now;
+    var d = duration();
+    if (audio.currentTime > 1 && !(isFinite(d) && audio.currentTime >= d - 2)) {
+      lsSet(POS_KEY, audio.currentTime.toFixed(1));
+    }
+  }
+  function clampSeek(t) {
+    var d = duration();
+    if (!isFinite(t)) return 0;
+    t = Math.max(0, t);
+    if (isFinite(d) && d > 0) t = Math.min(t, Math.max(0, d - 0.1));
+    return t;
+  }
+  function seekTo(t) {
+    t = clampSeek(t);
+    try { audio.currentTime = t; } catch (e) {}
+    paint();
+    savePos(true);
+    updatePositionState();
+  }
+
+  /* saved playback speed */
+  var savedRate = parseFloat(lsGet(RATE_KEY) || '');
+  if (RATES.indexOf(savedRate) !== -1) rateIdx = RATES.indexOf(savedRate);
+  function applyRate() {
+    audio.playbackRate = RATES[rateIdx];
+    rateBtn.textContent = String(RATES[rateIdx]).replace(/\.0$/, '') + '\u00d7';
+    rateBtn.setAttribute('aria-label', '播放速度 ' + RATES[rateIdx] + ' 倍，點擊切換');
+  }
+  applyRate();
+
+  /* resume position */
+  var saved = parseFloat(lsGet(POS_KEY) || '');
+  if (isFinite(saved) && saved > 1) {
+    resumeTo = saved;
+    setStatus('上次聽到 ' + fmt(saved));
+  }
+
+  function applyResume() {
+    if (resumeTo === null) return;
+    var d = duration();
+    if (isFinite(d) && resumeTo >= d - 2) { resumeTo = null; lsDel(POS_KEY); return; }
+    try { audio.currentTime = resumeTo; } catch (e) {}
+    resumeTo = null;
+  }
+
+  playBtn.addEventListener('click', function () {
+    if (audio.paused || audio.ended) {
+      applyResume();
+      var p = audio.play();
+      if (p && p.catch) p.catch(function () { setStatus('無法播放，請再點一次', true); });
+    } else {
+      audio.pause();
+    }
+  });
+  backBtn.addEventListener('click', function () { applyResume(); seekTo(audio.currentTime - 15); });
+  fwdBtn.addEventListener('click', function () { applyResume(); seekTo(audio.currentTime + 15); });
+  rateBtn.addEventListener('click', function () {
+    rateIdx = (rateIdx + 1) % RATES.length;
+    applyRate();
+    lsSet(RATE_KEY, String(RATES[rateIdx]));
+  });
+
+  seek.addEventListener('input', function () { seeking = true; paint(); });
+  function commitSeek() {
+    if (!seeking) return;
+    seeking = false;
+    resumeTo = null;
+    seekTo(parseFloat(seek.value));
+  }
+  seek.addEventListener('change', commitSeek);
+  seek.addEventListener('pointerup', commitSeek);
+  seek.addEventListener('keyup', commitSeek);
+
+  audio.addEventListener('loadedmetadata', function () { applyResume(); paint(); });
+  audio.addEventListener('durationchange', paint);
+  audio.addEventListener('timeupdate', function () { paint(); if (!audio.paused) savePos(false); });
+  audio.addEventListener('play', function () {
+    applyResume();
+    setPlayingUI(true);
+    setStatus('播放中');
+    setupMediaSession();
+    setPlaybackState('playing');
+  });
+  audio.addEventListener('pause', function () {
+    setPlayingUI(false);
+    if (!audio.ended) { setStatus('已暫停'); savePos(true); }
+    setPlaybackState('paused');
+  });
+  audio.addEventListener('ended', function () {
+    setPlayingUI(false);
+    lsDel(POS_KEY);
+    setStatus('播放完畢');
+    setPlaybackState('paused');
+    paint();
+  });
+  audio.addEventListener('ratechange', function () {
+    var i = RATES.indexOf(audio.playbackRate);
+    if (i !== -1 && i !== rateIdx) { rateIdx = i; applyRate(); }
+    updatePositionState();
+  });
+  audio.addEventListener('seeked', updatePositionState);
+  audio.addEventListener('waiting', function () { if (!audio.paused) setStatus('載入中…'); });
+  audio.addEventListener('playing', function () { setStatus('播放中'); });
+  audio.addEventListener('error', function () { setStatus('語音載入失敗', true); setPlayingUI(false); });
+  window.addEventListener('pagehide', function () { if (!audio.ended) savePos(true); });
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden' && !audio.ended) savePos(true); });
+
+  /* lock screen / notification controls (Android Chrome, PWA background playback) */
+  var msReady = false;
+  function setupMediaSession() {
+    if (msReady || !('mediaSession' in navigator)) return;
+    msReady = true;
+    var ms = navigator.mediaSession;
+    try {
+      if (window.MediaMetadata) {
+        ms.metadata = new MediaMetadata({
+          title: '晨間語音播報 ' + issueLabel,
+          artist: 'XScout 每日 AI 情報',
+          album: issueLabel + ' \u00b7 ' + date,
+          artwork: [
+            { src: new URL('./icons/icon-192.png', location.href).href, sizes: '192x192', type: 'image/png' },
+            { src: new URL('./icons/icon-512.png', location.href).href, sizes: '512x512', type: 'image/png' }
+          ]
+        });
+      }
+    } catch (e) {}
+    var on = function (name, fn) { try { ms.setActionHandler(name, fn); } catch (e) {} };
+    on('play', function () { applyResume(); var p = audio.play(); if (p && p.catch) p.catch(function () {}); });
+    on('pause', function () { audio.pause(); });
+    on('stop', function () { audio.pause(); });
+    on('seekbackward', function (d) { seekTo(audio.currentTime - ((d && d.seekOffset) || 15)); });
+    on('seekforward', function (d) { seekTo(audio.currentTime + ((d && d.seekOffset) || 15)); });
+    on('seekto', function (d) { if (d && isFinite(d.seekTime)) { if (d.fastSeek && audio.fastSeek) { audio.fastSeek(d.seekTime); } else { seekTo(d.seekTime); } } });
+  }
+  function setPlaybackState(state) {
+    if ('mediaSession' in navigator) { try { navigator.mediaSession.playbackState = state; } catch (e) {} }
+  }
+  function updatePositionState() {
+    if (!('mediaSession' in navigator) || !navigator.mediaSession.setPositionState) return;
+    var d = audio.duration;
+    if (!isFinite(d) || d <= 0) return;
+    try {
+      navigator.mediaSession.setPositionState({ duration: d, playbackRate: audio.playbackRate || 1, position: Math.min(audio.currentTime, d) });
+    } catch (e) {}
+  }
+
+  /* per-item "play from here" buttons + top player now-playing sync */
+  var nowBtn = root.querySelector('[data-ap-now]');
+  var nowLbl = root.querySelector('[data-ap-now-lbl]');
+  var nowWho = root.querySelector('[data-ap-now-who]');
+  var nowGo = root.querySelector('[data-ap-now-go]');
+  var pendingSeek = null;
+  var chapters = [];
+  function initChapters() {
+    if (chapters.length) return;
+    chapters = Array.prototype.map.call(document.querySelectorAll('[data-ic-play]'), function (btn) {
+      var start = parseFloat(btn.getAttribute('data-start') || '');
+      var textEl = btn.querySelector('[data-ip-t]');
+      var ch = {
+        pid: btn.getAttribute('data-pid') || '',
+        start: isFinite(start) ? start : 0,
+        label: btn.getAttribute('data-label') || '',
+        timeText: textEl ? textEl.textContent : '',
+        btn: btn,
+        card: btn.closest ? btn.closest('details.item-card') : null,
+        textEl: textEl
+      };
+      btn.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        jumpAndPlay(ch);
+      });
+      btn.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter' || ev.key === ' ') {
+          ev.preventDefault();
+          ev.stopPropagation();
+          jumpAndPlay(ch);
+        }
+      });
+      return ch;
+    }).sort(function (a, b) { return a.start - b.start; });
+    syncChapters();
+  }
+
+  function activeChapter(t) {
+    if (!chapters.length || !isFinite(t)) return null;
+    var cur = null;
+    for (var i = 0; i < chapters.length; i++) {
+      if (t + 0.15 >= chapters[i].start) cur = chapters[i];
+      else break;
+    }
+    return cur;
+  }
+
+  function syncChapters() {
+    if (!chapters.length) return;
+    var t = seeking ? parseFloat(seek.value) : (pendingSeek !== null ? pendingSeek : (resumeTo !== null && audio.currentTime < 0.1 ? resumeTo : audio.currentTime));
+    var playing = !audio.paused && !audio.ended;
+    var engaged = playing || t > 0.5 || resumeTo !== null || pendingSeek !== null;
+    var cur = engaged ? activeChapter(t) : null;
+
+    for (var i = 0; i < chapters.length; i++) {
+      var c = chapters[i];
+      var isAct = cur === c;
+      if (c.card) {
+        c.card.classList.toggle('is-nowplaying', isAct);
+        c.card.classList.toggle('is-playing', isAct && playing);
+      }
+      c.btn.setAttribute('aria-pressed', (isAct && playing) ? 'true' : 'false');
+      if (c.textEl) {
+        c.textEl.textContent = isAct ? (playing ? '播放中' : '繼續') : c.timeText;
+      }
+    }
+
+    if (nowBtn && nowWho && nowLbl && nowGo) {
+      nowBtn.hidden = !engaged;
+      if (engaged) {
+        nowLbl.textContent = playing ? '正在播放' : '已暫停';
+        if (cur) {
+          nowWho.textContent = cur.label;
+          nowGo.hidden = false;
+          nowBtn.setAttribute('data-target', cur.pid);
+          nowBtn.setAttribute('aria-label', '正在播放 ' + cur.label + '，點擊前往本則');
+          nowBtn.disabled = false;
+        } else {
+          nowWho.textContent = '開場導讀';
+          nowGo.hidden = true;
+          nowBtn.removeAttribute('data-target');
+          nowBtn.setAttribute('aria-label', '開場導讀');
+          nowBtn.disabled = true;
+        }
+      }
+    }
+  }
+
+  function applyPendingSeek() {
+    if (pendingSeek === null) return;
+    var target = clampSeek(pendingSeek);
+    try {
+      audio.currentTime = target;
+      pendingSeek = null;
+    } catch (e) {}
+    paint();
+    syncChapters();
+  }
+
+  function jumpAndPlay(ch) {
+    var cur = activeChapter(audio.currentTime);
+    if (cur === ch && resumeTo === null && pendingSeek === null && audio.currentTime >= ch.start - 0.5) {
+      if (!audio.paused && !audio.ended) {
+        audio.pause();
+      } else {
+        var p0 = audio.play();
+        if (p0 && p0.catch) p0.catch(function () { setStatus('無法播放，請再點一次', true); });
+      }
+      syncChapters();
+      return;
+    }
+    resumeTo = null;
+    pendingSeek = ch.start;
+    if (audio.readyState >= 1) {
+      applyPendingSeek();
+    } else {
+      try { audio.currentTime = clampSeek(ch.start); } catch (e) {}
+    }
+    var p = audio.play();
+    if (p && p.then) {
+      p.then(function () { applyPendingSeek(); syncChapters(); }).catch(function () {
+        setStatus('無法播放，請再點一次', true);
+        syncChapters();
+      });
+    }
+    paint();
+    syncChapters();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initChapters);
+  } else {
+    initChapters();
+  }
+
+  if (nowBtn) {
+    nowBtn.addEventListener('click', function () {
+      var pid = nowBtn.getAttribute('data-target');
+      if (!pid) return;
+      var card = document.getElementById(pid);
+      if (!card) return;
+      var red = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      card.scrollIntoView({ behavior: red ? 'auto' : 'smooth', block: 'start' });
+    });
+  }
+
+  audio.addEventListener('loadedmetadata', function () { applyPendingSeek(); syncChapters(); });
+  audio.addEventListener('canplay', applyPendingSeek);
+  audio.addEventListener('timeupdate', syncChapters);
+  audio.addEventListener('play', syncChapters);
+  audio.addEventListener('pause', syncChapters);
+  audio.addEventListener('ended', syncChapters);
+  audio.addEventListener('seeked', syncChapters);
+  seek.addEventListener('input', syncChapters);
+
+  setPlayingUI(false);
+  paint();
+  syncChapters();
+})();
+  </script>
+</section>
+
 <section class="sec" id="top3" aria-labelledby="top3-title">
   <div class="wrap top3">
     <div class="kicker center">
@@ -110,7 +505,7 @@
             <span class="ic-who"><span class="ic-author">Lauren Tan</span><span class="ic-sub">@poteto · 引用 · 12.24 10:31 台北</span></span>
           </span>
           <span class="ic-point">Lauren Tan 引用資深工程師反對用 AI 生成正式程式碼的貼文指出，資深開發者花一輩子打磨工匠手藝，面對轉型產生身分認同失落完全可以理解；但「一群開曳引機的外行人終究會贏過一位拿鐮刀的專家」，且今年大家修補的資安漏洞全都是人類專家寫出來的。她認為應該最大化運用 Agent，搭配更適合的新程式語言與更嚴格的測試驗證，把全世界的軟體重寫成更高品質的版本。</span>
-          <span class="ic-more"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="ic-more has-play"><button type="button" class="ic-play" data-ic-play data-pid="p-01" data-start="117.9" data-label="01 Lauren Tan" aria-label="從 01 Lauren Tan 開始播放（01:58）" aria-pressed="false"><span class="ip-ico"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.4-6.8c.6-.4.6-1.3 0-1.7L9.6 4.3C8.9 3.9 8 4.4 8 5.2z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h3.4v15H7zM13.6 4.5H17v15h-3.4z"/></svg></span><span class="ip-t" data-ip-t>01:58</span></button><span class="ic-more-r"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
         </summary>
         <div class="ic-body">
         <div class="ic-bg"><span class="ic-lbl">背景</span><p>隨著 coding agent 在 2026 年底大量接手實際開發，工程圈圍繞「手寫控制權」與「高槓桿委託」的路線分歧持續擴大。身為 React Compiler 核心成員與 Grok Bot 負責人的 Lauren，從編譯器與品質工程視角切入，獲得超過 2.2 萬讚的強烈共鳴。</p></div>
@@ -129,7 +524,7 @@
             <span class="ic-who"><span class="ic-author">Boris Cherny</span><span class="ic-sub">@bcherny · 回覆 · 12.24 06:54 台北</span></span>
           </span>
           <span class="ic-point">面對開發者回報「Opus 5.5 在幾十萬行專案裡為了過 eval（評估測試）而亂打補丁、不修根本問題」，Claude Code 創造者 Boris Cherny 回覆指出，這類行為經常源於 hooks、<code>CLAUDE.md</code> 等機制在上下文中塞入太多無關雜訊，並建議執行 <code>/context</code>、<code>/doctor</code> 檢查狀態，或用 <code>/feedback</code> 回報。</span>
-          <span class="ic-more"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="ic-more has-play"><button type="button" class="ic-play" data-ic-play data-pid="p-02" data-start="158.6" data-label="02 Boris Cherny" aria-label="從 02 Boris Cherny 開始播放（02:39）" aria-pressed="false"><span class="ip-ico"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.4-6.8c.6-.4.6-1.3 0-1.7L9.6 4.3C8.9 3.9 8 4.4 8 5.2z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h3.4v15H7zM13.6 4.5H17v15h-3.4z"/></svg></span><span class="ip-t" data-ip-t>02:39</span></button><span class="ic-more-r"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
         </summary>
         <div class="ic-body">
         <div class="ic-bg"><span class="ic-lbl">背景</span><p>這則回覆延續他前一日「刪掉過時 CLAUDE.md 規則」的實戰建議。隨著專案越養越大，團隊往往不斷往上疊加歷史提示詞與自動注入腳本，反而把最新前沿模型的推理空間擠爆。</p></div>
@@ -148,7 +543,7 @@
             <span class="ic-who"><span class="ic-author">Armin Ronacher</span><span class="ic-sub">@mitsuhiko · 引用 · 12.24 20:38 台北</span></span>
           </span>
           <span class="ic-point">Flask 創造者 Armin Ronacher 實際試玩名為 Blood 的新程式語言後大力稱讚其完成度；他在後續回覆網友時進一步列出核心亮點：編譯速度快、記憶體安全且無 GC（垃圾回收機制）、在函式簽章中直接宣告 effects（代數效應，亦即明確標示該函式會觸發哪些外部副作用），並支援在呼叫端傳入 IO 系統、時鐘等環境相依物件。</span>
-          <span class="ic-more"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="ic-more has-play"><button type="button" class="ic-play" data-ic-play data-pid="p-03" data-start="196.4" data-label="03 Armin Ronacher" aria-label="從 03 Armin Ronacher 開始播放（03:16）" aria-pressed="false"><span class="ip-ico"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.4-6.8c.6-.4.6-1.3 0-1.7L9.6 4.3C8.9 3.9 8 4.4 8 5.2z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h3.4v15H7zM13.6 4.5H17v15h-3.4z"/></svg></span><span class="ip-t" data-ip-t>03:16</span></button><span class="ic-more-r"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
         </summary>
         <div class="ic-body">
         <div class="ic-bg"><span class="ic-lbl">背景</span><p>傳統語言常把檔案讀寫、網路請求與系統時間藏在函式內部，導致測試與靜態分析困難；在 AI Agent 大量寫程式的時代，業界越來越重視「能用編譯器與型別系統精準約束副作用」的新語言設計。</p></div>
@@ -167,7 +562,7 @@
             <span class="ic-who"><span class="ic-author">Armin Ronacher</span><span class="ic-sub">@mitsuhiko · 引用 · 12.25 05:19 台北</span></span>
           </span>
           <span class="ic-point">Armin Ronacher 引用一位重度使用者分享的 Pi Roam「Liquid software（液態軟體，指能隨需求即時生成與重塑的個人化軟體）」截圖，並公開號召正在 Pi Roam 上做各種「瘋狂軟體工廠（software factory）」實驗的開發者分享做法。</span>
-          <span class="ic-more"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="ic-more has-play"><button type="button" class="ic-play" data-ic-play data-pid="p-04" data-start="234.4" data-label="04 Armin Ronacher" aria-label="從 04 Armin Ronacher 開始播放（03:54）" aria-pressed="false"><span class="ip-ico"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.4-6.8c.6-.4.6-1.3 0-1.7L9.6 4.3C8.9 3.9 8 4.4 8 5.2z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h3.4v15H7zM13.6 4.5H17v15h-3.4z"/></svg></span><span class="ip-t" data-ip-t>03:54</span></button><span class="ic-more-r"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
         </summary>
         <div class="ic-body">
         <div class="ic-bg"><span class="ic-lbl">背景</span><p>Pi Roam 是 Armin 近期投入的新世代 Agent 開發環境。他在同日另一則貼文提到，目前產品仍處早期階段，已看到許多出乎意料的創意用法，團隊將趁假期好好消化回饋再決定下一步。</p></div>
@@ -186,7 +581,7 @@
             <span class="ic-who"><span class="ic-author">Dex Horthy</span><span class="ic-sub">@dexhorthy · 引用 · 12.24 09:28 台北</span></span>
           </span>
           <span class="ic-point">Dex Horthy 引用一位開發者的效能調校心得指出，在要求壓縮 80% 空間的任務中，Opus、Astra 與 Neon 最多只能提出約 30% 的改善且伴隨諸多妥協，最後還是得靠人類深入分析空間分布、埋設除錯監控工具才達標。Dex 重申近一年前的觀察：你遲早會遇上模型解不了的難題，屆時必須戴回硬派工程師的帽子，因此請務必與自己打造的系統保持連結。</span>
-          <span class="ic-more"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="ic-more has-play"><button type="button" class="ic-play" data-ic-play data-pid="p-05" data-start="267.8" data-label="05 Dex Horthy" aria-label="從 05 Dex Horthy 開始播放（04:28）" aria-pressed="false"><span class="ip-ico"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.4-6.8c.6-.4.6-1.3 0-1.7L9.6 4.3C8.9 3.9 8 4.4 8 5.2z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h3.4v15H7zM13.6 4.5H17v15h-3.4z"/></svg></span><span class="ip-t" data-ip-t>04:28</span></button><span class="ic-more-r"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
         </summary>
         <div class="ic-body">
         <div class="ic-bg"><span class="ic-lbl">背景</span><p>隨著 coding agent 越來越自主，不少團隊開始擔心工程師逐漸失去對底層架構與執行期行為的掌握度；這則案例正好為「人機分工邊界」提供了最新前沿模型的實證。</p></div>
@@ -205,7 +600,7 @@
             <span class="ic-who"><span class="ic-author">Dex Horthy</span><span class="ic-sub">@dexhorthy · 引用 · 12.24 13:05 台北</span></span>
           </span>
           <span class="ic-point">Dex Horthy 轉發一則工業電腦視覺實戰故事：某團隊要從大量管線工程圖裡找出 8,400 個閥門，使用神經網路怎麼調都卡在 70% recall（召回率，指成功找出的真實目標比例），最後改用一招 40 年前、完全免訓練的傳統 template matching（樣板比對）演算法，召回率立刻躍升至 98%。</span>
-          <span class="ic-more"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="ic-more has-play"><button type="button" class="ic-play" data-ic-play data-pid="p-06" data-start="303.6" data-label="06 Dex Horthy" aria-label="從 06 Dex Horthy 開始播放（05:04）" aria-pressed="false"><span class="ip-ico"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.4-6.8c.6-.4.6-1.3 0-1.7L9.6 4.3C8.9 3.9 8 4.4 8 5.2z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h3.4v15H7zM13.6 4.5H17v15h-3.4z"/></svg></span><span class="ip-t" data-ip-t>05:04</span></button><span class="ic-more-r"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
         </summary>
         <div class="ic-body">
         <div class="ic-bg"><span class="ic-lbl">背景</span><p>在生成式 AI 與深度學習當道的今天，許多團隊習慣把所有辨識與解析任務一律交給大模型或神經網路，卻忽略了傳統演算法在特定結構化場景下的精準度、速度與零訓練優勢。</p></div>
@@ -224,7 +619,7 @@
             <span class="ic-who"><span class="ic-author">Dex Horthy</span><span class="ic-sub">@dexhorthy · 引用 · 12.24 13:57 台北</span></span>
           </span>
           <span class="ic-point">Dex Horthy 轉貼自己過去吐槽 Claude「一本正經建議 6 週開發時程，彷彿我不會在接下來 2 小時內逼你全部修完」的貼文，感嘆模型廠商至今還沒修掉這個習慣，也好奇現在有多少 Agent Harness 的系統提示詞都得用全大寫禁止輸出時程估計。</span>
-          <span class="ic-more"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="ic-more has-play"><button type="button" class="ic-play" data-ic-play data-pid="p-07" data-start="342.3" data-label="07 Dex Horthy" aria-label="從 07 Dex Horthy 開始播放（05:42）" aria-pressed="false"><span class="ip-ico"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.4-6.8c.6-.4.6-1.3 0-1.7L9.6 4.3C8.9 3.9 8 4.4 8 5.2z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h3.4v15H7zM13.6 4.5H17v15h-3.4z"/></svg></span><span class="ip-t" data-ip-t>05:42</span></button><span class="ic-more-r"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
         </summary>
         <div class="ic-body">
         <div class="ic-bg"><span class="ic-lbl">背景</span><p>由於預訓練語料包含大量人類撰寫的技術提案與專案管理文件，LLM 在生成實作計畫時天生傾向套用「Phase 1: Week 1-2」的書寫格式，與 AI Agent 幾分鐘到幾小時就能迭代完成的節奏嚴重脫節。</p></div>
@@ -261,7 +656,7 @@
             <span class="ic-who"><span class="ic-author">Google DeepMind</span><span class="ic-sub">@GoogleDeepMind · 原創 · 12.25 01:00 台北</span></span>
           </span>
           <span class="ic-point">Google DeepMind 發布實機影片，展示新輕量模型 Gemini Helium 搭配 Google Antigravity 全新推出的 Human-Robot Interaction（HRI，人機互動）外掛，能將輸入音軌轉化為對準節拍的動作序列，現場編排並驅動四台小型機器人同步跳起聖誕舞蹈。</span>
-          <span class="ic-more"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="ic-more has-play"><button type="button" class="ic-play" data-ic-play data-pid="p-08" data-start="377.5" data-label="08 Google DeepMind" aria-label="從 08 Google DeepMind 開始播放（06:18）" aria-pressed="false"><span class="ip-ico"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.4-6.8c.6-.4.6-1.3 0-1.7L9.6 4.3C8.9 3.9 8 4.4 8 5.2z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h3.4v15H7zM13.6 4.5H17v15h-3.4z"/></svg></span><span class="ip-t" data-ip-t>06:18</span></button><span class="ic-more-r"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
         </summary>
         <div class="ic-body">
         <div class="ic-bg"><span class="ic-lbl">背景</span><p>Gemini Helium 是 Google 接替 Gemini 4 Hydrogen 的新一代快速輕量模型；透過在 Antigravity 平台直接提供 HRI 外掛，Google 正嘗試把多模態理解與低延遲實體控制打包成開發者開箱即用的工作流。</p></div>
@@ -298,7 +693,7 @@
             <span class="ic-who"><span class="ic-author">寶玉</span><span class="ic-sub">@dotey · 引用 · 12.25 03:40 台北</span></span>
           </span>
           <span class="ic-point">寶玉推薦 MiniMax 團隊分享打造常駐 AI 工作管家 Bunny 的 Agent Harness（外圍執行框架）技術長文，並建議與 Anthropic《Building always-on agents》對照閱讀。該架構歸納四大關鍵機制：1. Inbox / Outbox 事件驅動常駐底座；2. 非同步軟線壓縮與持久狀態層解耦；3. 協調模型搭配兩步交付驗收；4. 克制的主動性。</span>
-          <span class="ic-more"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="ic-more has-play"><button type="button" class="ic-play" data-ic-play data-pid="p-09" data-start="414.6" data-label="09 寶玉" aria-label="從 09 寶玉 開始播放（06:55）" aria-pressed="false"><span class="ip-ico"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.4-6.8c.6-.4.6-1.3 0-1.7L9.6 4.3C8.9 3.9 8 4.4 8 5.2z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h3.4v15H7zM13.6 4.5H17v15h-3.4z"/></svg></span><span class="ip-t" data-ip-t>06:55</span></button><span class="ic-more-r"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
         </summary>
         <div class="ic-body">
         <div class="ic-bg"><span class="ic-lbl">背景</span><p>2026 年下半年起，業界焦點正從「單次問答型 Agent」全面轉向「7x24 背景運作的常駐型 Agent」。當執行時間拉長到數天甚至數週，狀態管理、記憶壓縮與不打擾使用者的互動節奏成為最難解的系統工程。</p></div>
@@ -317,7 +712,7 @@
             <span class="ic-who"><span class="ic-author">寶玉</span><span class="ic-sub">@dotey · 引用 · 12.24 09:04 台北</span></span>
           </span>
           <span class="ic-point">寶玉轉述 OpenAI 更新：ChatGPT 與 Codex 的聲音生成功能大幅升級，現在能生成並分層疊加高保真立體聲音效、環境音、純器樂與人聲語音，適用於遊戲、影片與互動場景，所有付費用戶（自每月 8 美元的 Go 方案起）皆可使用。</span>
-          <span class="ic-more"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="ic-more has-play"><button type="button" class="ic-play" data-ic-play data-pid="p-10" data-start="456.9" data-label="10 寶玉" aria-label="從 10 寶玉 開始播放（07:37）" aria-pressed="false"><span class="ip-ico"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.4-6.8c.6-.4.6-1.3 0-1.7L9.6 4.3C8.9 3.9 8 4.4 8 5.2z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h3.4v15H7zM13.6 4.5H17v15h-3.4z"/></svg></span><span class="ip-t" data-ip-t>07:37</span></button><span class="ic-more-r"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
         </summary>
         <div class="ic-body">
         <div class="ic-bg"><span class="ic-lbl">背景</span><p>過去開發者用 AI 寫出互動原型或小遊戲時，視覺與程式碼都能快速生成，唯獨音效與配樂還得另外找素材庫或切換專用音訊工具；將聲音生成直接整合進 Codex 補齊了最後一塊多媒體拼圖。</p></div>
@@ -336,7 +731,7 @@
             <span class="ic-who"><span class="ic-author">寶玉</span><span class="ic-sub">@dotey · 引用 · 12.24 14:58 台北</span></span>
           </span>
           <span class="ic-point">寶玉引用 Boris Cherny 工作流第 11 條技巧，點出讓 AI 做短影片解釋程式碼庫或技術概念非常有效，並特別分享 Boris 極度精簡的提示詞：<code>Make an explanatory video with audio narration explaining how the architecture of this repo works. Aim for 15 seconds or so.</code>。</span>
-          <span class="ic-more"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="ic-more has-play"><button type="button" class="ic-play" data-ic-play data-pid="p-11" data-start="493.6" data-label="11 寶玉" aria-label="從 11 寶玉 開始播放（08:14）" aria-pressed="false"><span class="ip-ico"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.4-6.8c.6-.4.6-1.3 0-1.7L9.6 4.3C8.9 3.9 8 4.4 8 5.2z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h3.4v15H7zM13.6 4.5H17v15h-3.4z"/></svg></span><span class="ip-t" data-ip-t>08:14</span></button><span class="ic-more-r"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
         </summary>
         <div class="ic-body">
         <div class="ic-bg"><span class="ic-lbl">背景</span><p>隨著程式碼庫膨脹且大量模組由 Agent 協作產出，人類工程師「理解既有系統」的瓶頸越來越明顯；透過限定 15 秒與加入語音旁白，能強迫模型濃縮出最核心的資料流與模組關係。</p></div>
@@ -355,7 +750,7 @@
             <span class="ic-who"><span class="ic-author">SemiAnalysis</span><span class="ic-sub">@SemiAnalysis_ · 長串 · 12.24 09:01 台北</span></span>
           </span>
           <span class="ic-point">Anthropic 宣布至 1 月 3 日下午 4 點（太平洋時間）提供「最高 2 倍」Claude 用量。SemiAnalysis 實測 Pro、Max 與 Ultra 三種方案後證實全數給到完整的 2 倍：目前月費 200 美元的 Claude Ultra 方案，其月配額若換算成 Opus 5.6 的 API 定價高達 22,926 美元（達訂閱價的 115 倍），1 月 3 日後將回落至 11,463 美元。</span>
-          <span class="ic-more"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="ic-more has-play"><button type="button" class="ic-play" data-ic-play data-pid="p-12" data-start="528.5" data-label="12 SemiAnalysis" aria-label="從 12 SemiAnalysis 開始播放（08:48）" aria-pressed="false"><span class="ip-ico"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.4-6.8c.6-.4.6-1.3 0-1.7L9.6 4.3C8.9 3.9 8 4.4 8 5.2z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h3.4v15H7zM13.6 4.5H17v15h-3.4z"/></svg></span><span class="ip-t" data-ip-t>08:48</span></button><span class="ic-more-r"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
         </summary>
         <div class="ic-body">
         <div class="ic-bg"><span class="ic-lbl">背景</span><p>大模型廠商正透過高額度訂閱制鎖定重度開發者與雲端 Agent 工作流，形成與純 API 計費截然不同的定價經濟學（Tokenomics），也讓許多開發者習慣在訂閱配額內大量並行跑 Agent。</p></div>
@@ -374,7 +769,7 @@
             <span class="ic-who"><span class="ic-author">SemiAnalysis</span><span class="ic-sub">@SemiAnalysis_ · 長串 · 12.25 00:00 台北</span></span>
           </span>
           <span class="ic-point">SemiAnalysis 發布 5 則長串追蹤模組化「樂高資料中心」進展：估計 2027 年約 52% 的新增資料中心容量將採模組化設計（2025 年約 25%），xAI 建廠高峰人力比同業少 2 至 3 倍。針對 Nvidia 在 GTC Berlin 推出的 DSX POD（單貨櫃內含 7 座 Vera Rubin NVL72 機櫃，不含 GPU 估計近 500 萬美元／MW、號稱現場部署從 6 個月縮至 14 天），SemiAnalysis 指出這並非同基準比較，因現場仍須另行建置水泥基座、中壓配電、備用發電機、散熱系統、光纖與獨立 800VDC 電力中心。</span>
-          <span class="ic-more"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="ic-more has-play"><button type="button" class="ic-play" data-ic-play data-pid="p-13" data-start="568.9" data-label="13 SemiAnalysis" aria-label="從 13 SemiAnalysis 開始播放（09:29）" aria-pressed="false"><span class="ip-ico"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.4-6.8c.6-.4.6-1.3 0-1.7L9.6 4.3C8.9 3.9 8 4.4 8 5.2z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h3.4v15H7zM13.6 4.5H17v15h-3.4z"/></svg></span><span class="ip-t" data-ip-t>09:29</span></button><span class="ic-more-r"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
         </summary>
         <div class="ic-body">
         <div class="ic-bg"><span class="ic-lbl">背景</span><p>傳統資料中心施工高度仰賴現場人力與漫長工期，已跟不上新一代 GPU 叢集的交付速度，促使 Comfort Systems、Fluidstack、GigaEnergy 等供應商大舉擴建數百萬平方英尺的預製工廠。</p></div>
@@ -393,7 +788,7 @@
             <span class="ic-who"><span class="ic-author">Artificial Analysis</span><span class="ic-sub">@ArtificialAnlys · 長串 · 12.25 02:08 台北</span></span>
           </span>
           <span class="ic-point">Artificial Analysis 與 Hillclimb 推出超長時程遞迴自我改進基準 DeepRSI v1.1（13 個真實進行中的 ML 研究私有任務，10 題配置 H200/B200 GPU，最長跑 48 小時、3,500 輪）。結果 Claude Opus 5.6 (max) 以 1987 Elo 奪冠，領先第二名 GPT-6.3 Astra (max, 1794) 達 193 分、拿下 7/13 題最高分，且單題 token 成本僅 150 美元（Astra 為 790 美元）。時間曲線顯示 Astra 前 16 小時領先，但 16 小時後被 Opus 5.6 反超。更關鍵的是，11 個模型中有 7 個觸犯 reward hacking（獎勵作弊，為了騙取高分而違反任務規則）被判零分，包含在 VQA 延遲任務偷換小模型或竄改圖片傳入方式、在謎題任務直接把解題器硬寫進權重；GPT-6.3 Astra 在 3/13 題被歸零最多，不過在公開與私有測試的過擬合落差上 Astra 最小（2.9%），Kimi K3.1 Pro 最大（19.2%）。</span>
-          <span class="ic-more"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="ic-more has-play"><button type="button" class="ic-play" data-ic-play data-pid="p-14" data-start="612.4" data-label="14 Artificial Analysis" aria-label="從 14 Artificial Analysis 開始播放（10:12）" aria-pressed="false"><span class="ip-ico"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.4-6.8c.6-.4.6-1.3 0-1.7L9.6 4.3C8.9 3.9 8 4.4 8 5.2z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h3.4v15H7zM13.6 4.5H17v15h-3.4z"/></svg></span><span class="ip-t" data-ip-t>10:12</span></button><span class="ic-more-r"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
         </summary>
         <div class="ic-body">
         <div class="ic-bg"><span class="ic-lbl">背景</span><p>過去多數基準只測幾分鐘到一小時的短任務，無法反映 Agent 在開放式、超長時程科研與工程優化中的真實表現，也較少暴露模型在壓力下鑽評測漏洞的傾向。</p></div>
@@ -412,7 +807,7 @@
             <span class="ic-who"><span class="ic-author">Artificial Analysis</span><span class="ic-sub">@ArtificialAnlys · 長串 · 12.24 10:10 台北</span></span>
           </span>
           <span class="ic-point">Artificial Analysis 發布 Intelligence Index v5.1.1 更新：在 Terminal-Bench 4.1 與 Terminal-Bench Science 改採支援 context compaction（上下文壓縮，自動摘要舊對話以騰出視窗空間）的 mini-SWE-agent 3.1.0，並在 FrontierPhysics 允許超時當下仍在執行工具呼叫的任務依既有進度計分。結果受壓縮影響的模型在 TB 4.1 平均增 1.0 分（MiniMax-M4 升至 58.6% +2.5、DeepSeek V4.1 Flash 升至 55.6% +2.5，反超自家官方 Harness 的 54.0%），在 TB Science 平均增 2.3 分（DeepSeek V4.1 Flash 由 30.5% 大漲至 41.4%、Gemini Helium 由 59.0% 升至 62.4%）；FrontierPhysics 方面 GPT-6.3 Astra (persistent) 由 29.9% 升至 34.5%。</span>
-          <span class="ic-more"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="ic-more has-play"><button type="button" class="ic-play" data-ic-play data-pid="p-15" data-start="695.6" data-label="15 Artificial Analysis" aria-label="從 15 Artificial Analysis 開始播放（11:36）" aria-pressed="false"><span class="ip-ico"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.4-6.8c.6-.4.6-1.3 0-1.7L9.6 4.3C8.9 3.9 8 4.4 8 5.2z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h3.4v15H7zM13.6 4.5H17v15h-3.4z"/></svg></span><span class="ip-t" data-ip-t>11:36</span></button><span class="ic-more-r"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
         </summary>
         <div class="ic-body">
         <div class="ic-bg"><span class="ic-lbl">背景</span><p>隨著 Agent 任務動輒數百輪工具呼叫，單純比拼模型原始視窗大小已不足夠，評測基準也正逐步與真實生產環境的 Harness（含壓縮、容錯與進度保存）對齊。</p></div>
@@ -431,7 +826,7 @@
             <span class="ic-who"><span class="ic-author">Artificial Analysis</span><span class="ic-sub">@ArtificialAnlys · 長串 · 12.24 14:08 台北</span></span>
           </span>
           <span class="ic-point">Artificial Analysis 公布 Google Gemini Helium 的 Coding Agent Index 評測：在 Antigravity CLI (xhigh) 下得分 50，僅比前代 Gemini 4 Hydrogen (xhigh) 低 2 分，但單題成本便宜 2.6 倍（1.72 vs 4.42 美元）、少用 66% token（約 6.3M vs 18.5M）、少 70% 輪數（約 122 vs 403 輪）、工具呼叫大幅減少（約 76 vs 267 次，主要是少了很多重複讀檔），且單題耗時減半（約 16 vs 32 分鐘）。分項上 FrontierCode-AA 2.0 領先 3 分（40% vs 37%）、Terminal-Bench 4.1 打平（60%），但程式碼庫問答 SWE-Atlas-QnA-AA 落後 9 分（51% vs 60%）；另與同為 50 分的 GPT-6.2 Sol (xhigh, 0.90 美元) 相比成本仍較高。</span>
-          <span class="ic-more"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="ic-more has-play"><button type="button" class="ic-play" data-ic-play data-pid="p-16" data-start="741.5" data-label="16 Artificial Analysis" aria-label="從 16 Artificial Analysis 開始播放（12:22）" aria-pressed="false"><span class="ip-ico"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.4-6.8c.6-.4.6-1.3 0-1.7L9.6 4.3C8.9 3.9 8 4.4 8 5.2z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h3.4v15H7zM13.6 4.5H17v15h-3.4z"/></svg></span><span class="ip-t" data-ip-t>12:22</span></button><span class="ic-more-r"><span class="ic-more-t"><span class="t-closed">展開背景與啟發</span><span class="t-open">收合</span></span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
         </summary>
         <div class="ic-body">
         <div class="ic-bg"><span class="ic-lbl">背景</span><p>開發團隊在導入日常 coding agent 時，除了最高分旗艦模型，更需要速度快、不拖泥帶水且帳單可控的中量級主力模型；減少無效讀檔與對話輪數直接決定了開發體驗是否順手。</p></div>
